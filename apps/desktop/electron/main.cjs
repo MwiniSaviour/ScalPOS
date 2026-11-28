@@ -1,6 +1,7 @@
-const { app, BrowserWindow, shell } = require("electron");
+const { app, BrowserWindow, shell, dialog } = require("electron");
 const http = require("node:http");
 const path = require("node:path");
+const { DESKTOP_PORT, desktopBaseUrl } = require("./config.cjs");
 
 let server = null;
 let nextApp = null;
@@ -35,17 +36,25 @@ async function startNext() {
     });
   });
   await new Promise((resolve, reject) => {
-    server.once("error", reject);
-    server.listen(0, "127.0.0.1", resolve);
+    server.once("error", (error) => {
+      if (error.code === "EADDRINUSE") {
+        dialog.showErrorBox(
+          "ScalPOS",
+          `Port ${DESKTOP_PORT} is already in use. Close the other application and reopen ScalPOS.`,
+        );
+      }
+      reject(error);
+    });
+    server.listen(DESKTOP_PORT, "127.0.0.1", resolve);
   });
-  return `http://127.0.0.1:${server.address().port}`;
+  return desktopBaseUrl();
 }
 
 function toLocalUrl(raw) {
   if (!raw || !raw.startsWith(`${protocol}://`)) return null;
   if (!server) return null;
   const rest = raw.slice(protocol.length + 1).replace(/^\/+/, "");
-  return `http://127.0.0.1:${server.address().port}/${rest}`;
+  return `${desktopBaseUrl()}/${rest}`;
 }
 
 function createWindow() {
