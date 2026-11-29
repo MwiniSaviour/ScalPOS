@@ -281,6 +281,10 @@ textarea::placeholder {
   color: var(--placeholder);
 }
 
+input[type="date"]::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
 /* --------------------------------- utilities -------------------------------- */
 
 .no-scrollbar::-webkit-scrollbar {

@@ -1528,7 +1528,7 @@ export const usePos = create<PosState>()(
           kind: input.kind,
           amount: round2(amount),
           categoryId: input.kind === "expense" ? input.categoryId ?? null : null,
-          goalId: input.kind === "funds" ? input.goalId ?? null : null,
+          goalId: input.goalId ?? null,
           source: input.kind === "funds" ? input.source?.trim() || "Funds" : "",
           note: input.note?.trim() ?? "",
           method: input.method ?? "cash",
