@@ -27,7 +27,7 @@ async function startNext() {
   const handler = nextApp.getRequestHandler();
   server = http.createServer((req, res) => {
     void handler(req, res).catch((error) => {
-      console.error("[ScalPOS] request failed", error);
+      console.error("[ScalFin] request failed", error);
       if (!res.headersSent) {
         res.statusCode = 500;
         res.end("Internal error");
@@ -55,7 +55,7 @@ function createWindow() {
     minWidth: 1024,
     minHeight: 680,
     backgroundColor: "#0a0e17",
-    title: "ScalPOS",
+    title: "ScalFin",
     webPreferences: {
       preload: path.join(appDir(), "electron", "preload.cjs"),
       contextIsolation: true,
@@ -99,7 +99,7 @@ if (!gotLock) {
     try {
       base = await startNext();
     } catch (error) {
-      console.error("[ScalPOS] could not start the desktop app", error);
+      console.error("[ScalFin] could not start the desktop app", error);
       app.quit();
       return;
     }

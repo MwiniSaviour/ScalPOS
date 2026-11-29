@@ -10,6 +10,7 @@ import {
   Menu,
   MonitorDown,
   Moon,
+  Smartphone,
   Sun,
   X,
 } from "lucide-react";
@@ -26,6 +27,8 @@ import { RisingCurveInfographic } from "./rising-curve-hero";
 import { InteractiveRegisterDemo } from "./interactive-register-demo";
 import { OutcomesInfographic } from "./outcomes-infographic";
 
+const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.scalmint.pos";
 const WINDOWS_DOWNLOAD_URL =
   "https://github.com/MwiniSaviour/ScalPOS/releases/latest/download/ScalPOS-win-x64.exe";
 
@@ -107,9 +110,9 @@ export default function LandingScreen() {
               href="/"
               className="press flex items-center gap-2 focus:outline-none"
             >
-              <img src="/icon-512.png" alt="ScalPOS" className="size-7 rounded-lg" draggable={false} />
+              <img src="/icon-512.png" alt="ScalFin" className="size-7 rounded-lg" draggable={false} />
               <span className="text-[19px] font-bold tracking-tight text-white">
-                ScalPOS
+                ScalFin
               </span>
             </Link>
 
@@ -279,21 +282,37 @@ export default function LandingScreen() {
 
             <a
               href={WINDOWS_DOWNLOAD_URL}
-              className="press inline-flex items-center gap-1.5 rounded-lg bg-[#5850ec] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#4f46e5]"
+              className="press inline-flex items-center gap-1.5 rounded-lg border border-white/20 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10"
             >
               <MonitorDown className="size-4" />
-              Download for Windows
+              Windows POS
+            </a>
+
+            <a
+              href={PLAY_STORE_URL}
+              className="press inline-flex items-center gap-1.5 rounded-lg bg-[#5850ec] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#4f46e5]"
+            >
+              <Smartphone className="size-4" />
+              Get it on Play Store
             </a>
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex items-center gap-2.5 md:hidden">
+          <div className="flex items-center gap-2 md:hidden">
+            <a
+              href={PLAY_STORE_URL}
+              aria-label="Get ScalFin on Play Store"
+              className="press inline-flex items-center gap-1 rounded-lg bg-[#5850ec] px-2.5 py-1.5 text-xs font-semibold text-white"
+            >
+              <Smartphone className="size-3.5" />
+              Get app
+            </a>
             <a
               href={WINDOWS_DOWNLOAD_URL}
-              className="press inline-flex items-center gap-1 rounded-lg bg-[#5850ec] px-3 py-1.5 text-xs font-semibold text-white"
+              aria-label="Download ScalFin for Windows"
+              className="press inline-flex size-8 items-center justify-center rounded-lg border border-white/20 text-white"
             >
-              <MonitorDown className="size-3.5" />
-              Download
+              <MonitorDown className="size-4" />
             </a>
             <button
               type="button"
@@ -350,7 +369,14 @@ export default function LandingScreen() {
                 FAQ
               </a>
             </div>
-            <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-white/10 pt-4">
+            <a
+              href={PLAY_STORE_URL}
+              className="press mt-4 flex items-center justify-center gap-2 rounded-lg bg-[#5850ec] py-2.5 text-xs font-semibold text-white"
+            >
+              <Smartphone className="size-4" />
+              Get it on Play Store
+            </a>
+            <div className="mt-2.5 grid grid-cols-2 gap-2.5 border-t border-white/10 pt-4">
               <Link
                 href="/auth"
                 onClick={() => setMobileMenuOpen(false)}
@@ -366,7 +392,7 @@ export default function LandingScreen() {
                 }}
                 className="press flex items-center justify-center rounded-lg bg-[#5850ec] py-2 text-xs font-semibold text-white"
               >
-                Open POS
+                Open app
               </button>
             </div>
           </div>
@@ -379,13 +405,15 @@ export default function LandingScreen() {
       <section className="relative overflow-hidden bg-gradient-to-b from-[#151a3d] via-[#1c1642] to-[#0a0e17] pt-12 pb-16 text-white sm:pt-16 sm:pb-24">
         <div className="relative z-10 mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <h1 className="text-4xl font-extrabold leading-[1.1] tracking-[-0.03em] text-white sm:text-5xl md:text-[56px]">
-            The all-in-one point of sale platform for{" "}
-            <span className="text-[#f49cbb]">businesses</span>
+            Business and personal finance,{" "}
+            <span className="text-[#f49cbb]">in one account</span>
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-slate-200/85 sm:text-base">
-            Build a home for your register, inventory, and mobile money
-            collections — all under your own shop brand, online or offline.
+            ScalFin is an offline-first point of sale and business app, with
+            personal finance on mobile. Run retail, pharmacy, restaurant, or
+            salon work alongside your funds, expenses, budgets, and savings
+            goals. Each app has its own subscription and isolated data.
           </p>
 
           {/* Clean White Input Container + Solid Button (Matching Reference) */}
@@ -400,29 +428,29 @@ export default function LandingScreen() {
               type="text"
               value={heroInput}
               onChange={(e) => setHeroInput(e.target.value)}
-              placeholder="Enter your email or shop name"
-              aria-label="Enter your email or shop name"
+              placeholder="Enter your email or business name"
+              aria-label="Enter your email or business name"
               className="w-full flex-1 bg-transparent px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
             />
             <a
-              href={WINDOWS_DOWNLOAD_URL}
+              href={PLAY_STORE_URL}
               className="press inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#5850ec] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#4f46e5]"
             >
-              <MonitorDown className="size-4" />
-              Download for Windows
+              <Smartphone className="size-4" />
+              Get it on Play Store
             </a>
           </form>
 
           <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
             <a
-              href="https://github.com/MwiniSaviour/ScalPOS/releases/latest/download/ScalPOS-win-x64.exe"
+              href={WINDOWS_DOWNLOAD_URL}
               className="press inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/20"
             >
               <MonitorDown className="size-4" />
-              Download for Windows
+              Windows POS download
             </a>
             <span className="text-xs text-slate-300">
-              Offline desktop register — no browser needed
+              Personal finance is mobile only. Windows is for the business app.
             </span>
           </div>
         </div>
@@ -437,7 +465,7 @@ export default function LandingScreen() {
           3. ARCHITECTURAL METRICS & SOCIAL PROOF STRIP
          ===================================================================== */}
       <section
-        aria-label="Retail metrics"
+        aria-label="Product metrics"
         className="border-b border-line bg-surface"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -445,7 +473,7 @@ export default function LandingScreen() {
             {[
               {
                 value: fmtMoney(18400000) + "+",
-                label: "Annualized retail sales tracked",
+                label: "Annual sales tracked across apps",
               },
               {
                 value: "100%",
@@ -457,7 +485,7 @@ export default function LandingScreen() {
               },
               {
                 value: "₵120/yr",
-                label: "Standard yearly cloud plan",
+                label: "Standard plan per app, per year",
               },
             ].map((stat) => (
               <div
@@ -481,17 +509,81 @@ export default function LandingScreen() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-              Built for how retail counters actually work
+              Built for the way work actually happens
             </h2>
             <p className="mt-2.5 text-base text-ink2">
-              Every workflow—from offline barcode checkout and Mobile Money
-              reconciliation to customer credit ledgers—lives in one fast,
-              local-first application.
+              One account can hold a register, inventory, customer credit, and
+              daily reports for each business, or a personal finance app for
+              funds, expenses, budgets, and savings. Everything works offline
+              first and stays with its own app.
             </p>
           </div>
 
           {/* Asymmetric 12-Column Grid */}
           <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12">
+            <div className="flex flex-col justify-between rounded-2xl border border-line2 bg-surface p-6 sm:p-8 lg:col-span-12">
+              <div>
+                <p className="text-xs font-medium text-ink3">
+                  One account, many apps
+                </p>
+                <h3 className="mt-1.5 text-xl font-bold text-ink">
+                  Choose your business type. Each app keeps to itself.
+                </h3>
+                <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink2">
+                  Add a retail, pharmacy, restaurant, or salon business, or a
+                  personal finance app, then switch between them from one
+                  account. Every app has its own subscription and isolated
+                  data, so records never cross between them.
+                </p>
+              </div>
+              <div className="mt-6 flex flex-wrap gap-2 border-t border-line pt-5">
+                {[
+                  "Retail",
+                  "Pharmacy",
+                  "Restaurant",
+                  "Salon",
+                  "Personal finance (mobile)",
+                ].map((type) => (
+                  <span
+                    key={type}
+                    className="rounded-lg border border-line2 bg-surface2/60 px-3 py-1.5 text-xs font-medium text-ink2"
+                  >
+                    {type}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-between rounded-2xl border border-line2 bg-surface p-6 sm:p-8 lg:col-span-12">
+              <div>
+                <p className="text-xs font-medium text-ink3">
+                  Personal finance, on mobile
+                </p>
+                <h3 className="mt-1.5 text-xl font-bold text-ink">
+                  Keep your own money in view, away from the business ledger.
+                </h3>
+                <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink2">
+                  On your phone, track funds across accounts, record expenses,
+                  set monthly budgets, and follow savings goals. Personal
+                  finance is mobile only and billed separately from any
+                  business app.
+                </p>
+              </div>
+              <div className="mt-6 grid grid-cols-2 gap-3 border-t border-line pt-5 text-xs sm:grid-cols-4">
+                {[
+                  { label: "Funds", detail: "Balances in one place" },
+                  { label: "Expenses", detail: "Daily spending records" },
+                  { label: "Budgets", detail: "Monthly limits" },
+                  { label: "Savings", detail: "Goals with progress" },
+                ].map((item) => (
+                  <div key={item.label}>
+                    <p className="font-semibold text-ink">{item.label}</p>
+                    <p className="mt-0.5 text-ink3">{item.detail}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
             {/* Card 1 (7 Cols): Offline-First Architecture */}
             <div className="flex flex-col justify-between rounded-2xl border border-line2 bg-surface p-6 sm:p-8 lg:col-span-7">
               <div>
@@ -502,10 +594,10 @@ export default function LandingScreen() {
                   Works without internet. Syncs when signal returns.
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink2">
-                  Your catalog, orders, and customer balances are persisted on
-                  the device. Product photos are compressed to ≤512px WebP
-                  blobs in IndexedDB so the register never stalls when data or
-                  power fluctuates.
+                  Your catalog, orders, customer balances, and personal
+                  records are stored on the device. Product photos are
+                  compressed to ≤512px WebP blobs in IndexedDB, so the register
+                  keeps working when data or power fluctuates.
                 </p>
               </div>
 
@@ -597,9 +689,10 @@ export default function LandingScreen() {
                   Barcode scanner &amp; movement log
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink2">
-                  Scan barcodes with your phone camera. Every stock change
-                  records a reason: Purchase, Sale, Damage, Return, Count, or
-                  Opening.
+                  Scan barcodes and capture product photos with your phone
+                  camera. The mobile app is a portable register for faster
+                  checkout and adding new products. Every stock change records
+                  a reason: Purchase, Sale, Damage, Return, Count, or Opening.
                 </p>
               </div>
               <div className="mt-6 flex items-center justify-between border-t border-line pt-4 text-xs">
@@ -642,7 +735,7 @@ export default function LandingScreen() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 max-w-2xl">
             <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-              Test the register right here
+              Try the register right here
             </h2>
             <p className="mt-2 text-base text-ink2">
               Add items from the sample catalog, choose a tender method, and
@@ -663,11 +756,11 @@ export default function LandingScreen() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 max-w-2xl">
             <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-              Measurable outcomes across your shop
+              Measurable outcomes across your business
             </h2>
             <p className="mt-2 text-base text-ink2">
-              Replacing paper credit books and manual stock counts recovers
-              margin from week one.
+              Moving from paper credit books and manual stock counts gives you
+              clearer records and fewer losses.
             </p>
           </div>
 
@@ -684,11 +777,11 @@ export default function LandingScreen() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-              Used by shop owners across Ghana
+              Trusted by people who run businesses and personal finances
             </h2>
             <p className="mt-2 text-base text-ink2">
-              From neighborhood provision stores in Osu to electronics hubs in
-              Kumasi Adum.
+              Business owners and individuals use ScalFin to keep daily records
+              clear and close at hand.
             </p>
           </div>
 
@@ -730,12 +823,12 @@ export default function LandingScreen() {
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-xl">
               <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-                Simple yearly pricing in Ghana cedis
+                Simple yearly pricing, billed per app
               </h2>
               <p className="mt-2 text-base text-ink2">
-                Every shop starts with a full 7-day free trial — no card
-                needed. After that, pick a plan to keep using ScalPOS. Plans
-                bill yearly via Paystack.
+                Every app starts with a 7-day free trial — no card needed.
+                Each business or personal finance app has its own subscription,
+                and plans bill yearly via Paystack in Ghana cedis.
               </p>
             </div>
 
@@ -775,8 +868,8 @@ export default function LandingScreen() {
               <div>
                 <h3 className="text-lg font-bold text-ink">Standard</h3>
                 <p className="mt-1.5 text-sm text-ink2">
-                  For single-owner shops that want cloud backup and instant
-                  device recovery.
+                  For one business that needs offline checkout, cloud backup,
+                  and device recovery.
                 </p>
                 <div className="mt-6 flex items-baseline gap-1.5">
                   <span className="tabnum text-3xl font-extrabold tracking-tight text-ink">
@@ -789,8 +882,8 @@ export default function LandingScreen() {
 
                 <ul className="mt-6 space-y-2.5 border-t border-line pt-6 text-sm text-ink2">
                   {[
-                    "Full offline POS register & cart discounts",
-                    "Single owner cloud account",
+                    "Offline register, receipts, inventory & reports",
+                    "One business app, with isolated data",
                     "Unlimited products, sales & customers",
                     "Automatic cloud backup & restore",
                     "Paystack checkout (MoMo or Card)",
@@ -825,8 +918,8 @@ export default function LandingScreen() {
                   </span>
                 </div>
                 <p className="mt-1.5 text-sm text-ink2">
-                  For shops with cashiers, supervisors, or multiple counters
-                  needing real-time sync.
+                  For teams with cashiers, supervisors, or multiple counters
+                  that need real-time sync.
                 </p>
                 <div className="mt-6 flex items-baseline gap-1.5">
                   <span className="tabnum text-3xl font-extrabold tracking-tight text-ink">
@@ -980,12 +1073,13 @@ export default function LandingScreen() {
       <section className="bg-[#151a3d] py-16 text-white sm:py-20">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Set up your shop register in minutes
+            Set up your first app in minutes
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm text-slate-300 sm:text-base">
-            Every shop starts with a 7-day free trial — the full register,
-            inventory, receipts and cloud backup. Pick a plan when the trial
-            ends to keep selling.
+            Each app starts with a 7-day free trial — the full register,
+            inventory, receipts, and cloud backup for business, or funds,
+            expenses, budgets, and savings on mobile. Pick a plan when the
+            trial ends.
           </p>
 
           <form
@@ -999,28 +1093,35 @@ export default function LandingScreen() {
               type="text"
               value={ctaInput}
               onChange={(e) => setCtaInput(e.target.value)}
-              placeholder="Enter your shop name"
-              aria-label="Enter your shop name"
+              placeholder="Enter your business name"
+              aria-label="Enter your business name"
               className="w-full flex-1 bg-transparent px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
             />
             <a
-              href={WINDOWS_DOWNLOAD_URL}
+              href={PLAY_STORE_URL}
               className="press inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#5850ec] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#4f46e5]"
             >
-              <MonitorDown className="size-4" />
-              Download for Windows
+              <Smartphone className="size-4" />
+              Get it on Play Store
             </a>
           </form>
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-300">
             <a
-              href="https://github.com/MwiniSaviour/ScalPOS/releases/latest/download/ScalPOS-win-x64.exe"
+              href={PLAY_STORE_URL}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-3 py-2 font-semibold text-white transition-colors hover:bg-white/20"
+            >
+              <Smartphone className="size-4" />
+              <span>Get it on Play Store</span>
+            </a>
+            <a
+              href={WINDOWS_DOWNLOAD_URL}
               className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-3 py-2 font-semibold text-white transition-colors hover:bg-white/20"
             >
               <MonitorDown className="size-4" />
-              <span>Download for Windows</span>
+              <span>Windows POS download</span>
             </a>
-            <span className="text-slate-400">Desktop app that works offline</span>
+            <span className="text-slate-400">Personal finance is available on mobile only</span>
           </div>
 
           <div className="mt-5 flex items-center justify-center gap-6 text-xs text-slate-300">
@@ -1047,15 +1148,31 @@ export default function LandingScreen() {
           <div className="grid grid-cols-2 gap-8 md:grid-cols-5">
             <div className="col-span-2">
               <div className="flex items-center gap-2">
-                <img src="/icon-512.png" alt="ScalPOS" className="size-6 rounded-md" draggable={false} />
+                <img src="/icon-512.png" alt="ScalFin" className="size-6 rounded-md" draggable={false} />
                 <span className="text-base font-bold tracking-tight text-ink">
-                  ScalPOS
+                  ScalFin
                 </span>
               </div>
               <p className="mt-2.5 max-w-xs text-xs leading-relaxed text-ink3">
-                Offline-first point of sale for Ghanaian retail. Built for
-                phones, tablets, and counter desktops.
+                ScalFin by ScalMint. Offline-first business apps and personal
+                finance on mobile, each with its own subscription and data.
               </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <a
+                  href={PLAY_STORE_URL}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-line2 px-2.5 py-1.5 font-medium text-ink2 hover:border-accent hover:text-ink"
+                >
+                  <Smartphone className="size-3.5" />
+                  Get it on Play Store
+                </a>
+                <a
+                  href={WINDOWS_DOWNLOAD_URL}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-line2 px-2.5 py-1.5 font-medium text-ink2 hover:border-accent hover:text-ink"
+                >
+                  <MonitorDown className="size-3.5" />
+                  Windows POS
+                </a>
+              </div>
             </div>
 
             <div>
@@ -1179,7 +1296,7 @@ export default function LandingScreen() {
           </div>
 
           <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-line pt-6 text-xs text-ink3 sm:flex-row">
-            <p>© {new Date().getFullYear()} ScalPOS. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} ScalMint. All rights reserved.</p>
             <div className="flex items-center gap-4">
               <button
                 type="button"

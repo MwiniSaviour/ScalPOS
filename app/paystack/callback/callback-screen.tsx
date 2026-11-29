@@ -99,15 +99,15 @@ export default function PaystackCallbackScreen() {
     },
     confirmed: {
       title: "Payment confirmed",
-      body: "Your plan is active. Head back to ScalPOS → Plans & billing.",
+      body: "Your plan is active. Head back to ScalFin → Plans & billing.",
     },
     failed: {
       title: "Payment failed",
-      body: "No charge was made. Subscribe again from ScalPOS → Plans & billing.",
+      body: "No charge was made. Subscribe again from ScalFin → Plans & billing.",
     },
     openapp: {
-      title: "Finishing in ScalPOS",
-      body: "Payment received. Your plan activates next time you open ScalPOS.",
+      title: "Finishing in ScalFin",
+      body: "Payment received. Your plan activates next time you open ScalFin.",
     },
     unconfirmed: {
       title: "Still confirming",
@@ -143,12 +143,12 @@ export default function PaystackCallbackScreen() {
               </Button>
             ) : phase === "confirmed" || phase === "openapp" ? (
               <Button variant="primary" size="md" block icon={<Smartphone size={16} />} onClick={openApp}>
-                Open ScalPOS
+                Open ScalFin
               </Button>
             ) : phase === "failed" ? (
               <>
                 <Button variant="primary" size="md" block icon={<Smartphone size={16} />} onClick={openApp}>
-                  Open ScalPOS
+                  Open ScalFin
                 </Button>
                 <p className="text-center text-[12px] leading-4 text-ink3">You can retry the payment from Plans &amp; billing.</p>
               </>
@@ -158,7 +158,7 @@ export default function PaystackCallbackScreen() {
                   Try again
                 </Button>
                 <Button variant="ghost" size="md" block icon={<Smartphone size={16} />} onClick={openApp}>
-                  Open ScalPOS
+                  Open ScalFin
                 </Button>
               </>
             ) : null}

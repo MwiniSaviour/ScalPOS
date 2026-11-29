@@ -68,7 +68,7 @@ export function BusinessTypePicker({
       {showHeading && (
         <div className="mb-3">
           <h2 className="text-[17px] font-semibold tracking-[-0.01em] text-ink">
-            What will you use ScalPOS for?
+            What will you use ScalFin for?
           </h2>
           <p className="mt-0.5 text-[13px] leading-5 text-ink3">
             Pick the one that fits best. This sets the words and tools you see.
@@ -77,7 +77,7 @@ export function BusinessTypePicker({
       )}
       <div
         role="radiogroup"
-        aria-label="What will you use ScalPOS for?"
+        aria-label="What will you use ScalFin for?"
         className={cn("grid grid-cols-2 gap-2.5", className)}
       >
         {options.map((option) => {

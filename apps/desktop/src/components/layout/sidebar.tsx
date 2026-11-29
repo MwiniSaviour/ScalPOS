@@ -166,7 +166,7 @@ export function Sidebar({ isOpen, onClose }: { isOpen?: boolean; onClose?: () =>
         } lg:translate-x-0`}
       >
         <div className="flex h-16 items-center gap-2.5 border-b border-border px-6">
-          <Image src="/brandmark.png" alt="ScalPOS logo" width={32} height={32} unoptimized className="h-8 w-8 rounded-lg" />
+          <Image src="/brandmark.png" alt="ScalFin logo" width={32} height={32} unoptimized className="h-8 w-8 rounded-lg" />
           <span className="text-lg font-bold text-foreground">{APP_NAME}</span>
         </div>
 

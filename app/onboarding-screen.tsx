@@ -104,7 +104,7 @@ export default function OnboardingScreen() {
 
       <div className="shrink-0 pb-[calc(var(--nova-sab)+16px)]">
         <p className="mb-3 text-center text-[15px] font-semibold tracking-[-0.01em] text-ink/85">
-          ScalPOS
+          ScalFin
         </p>
         <Button
           block

@@ -20,13 +20,13 @@ export function AuthShell({
         <div className="mb-8 flex items-center justify-center gap-2.5">
           <Image
             src="/brandmark.png"
-            alt="ScalPOS logo"
+            alt="ScalFin logo"
             width={36}
             height={36}
             unoptimized
             className="h-9 w-9 rounded-lg"
           />
-          <span className="text-2xl font-extrabold tracking-tight text-foreground">ScalPOS</span>
+          <span className="text-2xl font-extrabold tracking-tight text-foreground">ScalFin</span>
         </div>
         <div className="rounded-2xl border border-border bg-card p-8 shadow-xl">
           <div className="mb-6 text-center">

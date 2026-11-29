@@ -19,14 +19,14 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://pos.scalmint.com"),
-  title: "ScalPOS",
-  description: "Point of sale for Ghanaian shops",
+  title: "ScalFin",
+  description: "Business point of sale and personal finance manager",
   icons: {
-    icon: "/icon-512.png",
+    icon: "/favicon.png",
   },
   appleWebApp: {
     capable: true,
-    title: "ScalPOS",
+    title: "ScalFin",
     statusBarStyle: "black-translucent",
   },
   other: {
@@ -34,26 +34,26 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: "ScalPOS",
-    title: "ScalPOS — Point of sale for Ghanaian shops",
+    siteName: "ScalFin",
+    title: "ScalFin — Business & Personal Finance",
     description:
-      "Offline-first point of sale for Ghanaian shops: register, inventory, customer credit, staff roles and reports, on any phone or counter device.",
+      "Offline-first point of sale and personal finance manager: register, inventory, customer credit, staff roles, budgets and savings goals.",
     url: "/",
     images: [
       {
-        url: "/icon-512.png",
+        url: "/icon-512-app.png",
         width: 512,
         height: 512,
-        alt: "ScalPOS",
+        alt: "ScalFin",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ScalPOS — Point of sale for Ghanaian shops",
+    title: "ScalFin — Business & Personal Finance",
     description:
-      "Offline-first point of sale for Ghanaian shops: register, inventory, customer credit, staff roles and reports.",
-    images: ["/icon-512.png"],
+      "Offline-first point of sale and personal finance manager for Ghana.",
+    images: ["/icon-512-app.png"],
   },
   robots: {
     index: true,

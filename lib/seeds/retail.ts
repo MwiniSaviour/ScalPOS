@@ -70,7 +70,7 @@ export function retailSeed(now: number): SeedBundle {
 
   const settings: Settings = {
     businessType: "retail",
-    shopName: "Bright Corner Stores",
+    shopName: "My Shop",
     address: "12 Osu Badu Street, Airport West, Accra",
     phone: "+233 24 555 1020",
     ownerId: "Owner",

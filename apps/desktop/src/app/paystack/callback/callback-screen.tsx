@@ -25,8 +25,8 @@ export default function PaystackCallbackScreen() {
         </h1>
         <p className="mt-2 text-sm text-muted">
           {failed
-            ? "No charge was made. You can retry the payment from ScalPOS → Plans & billing on your phone."
-            : "Open ScalPOS on your phone to see your plan go live. It usually activates within a minute."}
+            ? "No charge was made. You can retry the payment from ScalFin → Plans & billing on your phone."
+            : "Open ScalFin on your phone to see your plan go live. It usually activates within a minute."}
         </p>
         <button
           onClick={() => {
@@ -35,7 +35,7 @@ export default function PaystackCallbackScreen() {
           className="btn-primary mt-6 w-full"
         >
           <Smartphone size={16} />
-          Open ScalPOS
+          Open ScalFin
         </button>
         <Link href="/dashboard" className="btn-ghost mt-2 w-full">
           Go to dashboard

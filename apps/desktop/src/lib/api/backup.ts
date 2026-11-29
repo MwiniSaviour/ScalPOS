@@ -19,7 +19,7 @@ export async function exportBackup(): Promise<void> {
     fetchSuppliers(),
   ])
   const payload = {
-    app: "ScalPOS",
+    app: "ScalFin",
     format: "scalpos-backup-v1",
     exported_at: new Date().toISOString(),
     settings,

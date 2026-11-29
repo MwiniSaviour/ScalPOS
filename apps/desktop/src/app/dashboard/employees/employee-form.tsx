@@ -204,7 +204,7 @@ export function EmployeeForm({ staff, orgId, services, onSave, onClose }: Employ
                 inputMode="email"
               />
               <p className="mt-1 text-xs text-muted">
-                Sends a ScalPOS invite so this teammate can sync and sign in from their own device.
+                Sends a ScalFin invite so this teammate can sync and sign in from their own device.
               </p>
             </div>
           )}

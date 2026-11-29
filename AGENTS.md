@@ -1,4 +1,4 @@
-# Nova POS — AGENTS
+# ScalFin — AGENTS
 
 Ghana POS app. Next 16 + Tailwind 4 + Capacitor, static export (`--webpack` build). All screens are `"use client"`.
 
@@ -90,5 +90,5 @@ See DESIGN.md (tokens, radii, list-row anatomy, CTA rules, do-not list). THE can
 
 ## Capacitor
 
-Android project copied & rebranded (appId gg.novapos.app, resources Nova POS). After editing web code:
+Android project copied & rebranded (appId gg.novapos.app, resources ScalFin). After editing web code:
 `npm run build` then `./node_modules/.bin/cap sync android`.

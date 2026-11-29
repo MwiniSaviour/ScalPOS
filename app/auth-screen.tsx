@@ -81,7 +81,7 @@ export default function AuthScreen() {
   return (
     <div className="anim-fade flex min-h-dvh flex-col px-5 pt-10">
       <BrandMark />
-      <h1 className="mt-5 text-[26px]/7 font-bold tracking-[-0.02em] text-ink">Welcome to ScalPOS</h1>
+      <h1 className="mt-5 text-[26px]/7 font-bold tracking-[-0.02em] text-ink">Welcome to ScalFin</h1>
       <p className="mt-1 text-[15px] text-ink3">Sell, track stock and sync your whole team.</p>
 
       <div className="mt-6 rounded-2xl border border-line bg-surface p-4">
@@ -125,7 +125,7 @@ export default function AuthScreen() {
               onClick={() => setMode("shop")}
               data-testid="auth-signup-link"
             >
-              New to ScalPOS? Create a shop →
+              New to ScalFin? Create a shop →
             </Button>
             {!online && (
               <p className="mt-3 rounded-card bg-surface2 px-3 py-2 text-[14px] text-ink3">

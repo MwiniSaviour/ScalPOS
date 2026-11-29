@@ -1,4 +1,4 @@
-# Nova POS Backend (Supabase)
+# ScalFin Backend (Supabase)
 
 Multi-tenant backend foundation: Postgres 15 + RLS + Realtime + Storage.
 

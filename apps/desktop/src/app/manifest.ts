@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next"
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "ScalPOS",
-    short_name: "ScalPOS",
-    description: "Point of sale for Ghanaian shops",
+    name: "ScalFin — Business & Personal Finance",
+    short_name: "ScalFin",
+    description: "Business point of sale and personal finance",
     start_url: "/dashboard",
     display: "standalone",
     background_color: "#0f0f11",

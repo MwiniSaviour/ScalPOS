@@ -889,7 +889,7 @@ In `apps/desktop/electron-builder.yml`, add under `win:`:
 - [ ] **Step 4: Verify packaging config**
 
 Run: `cd apps/desktop && npm run electron:dist`
-Expected: build succeeds and `release/ScalPOS-win-x64.exe` embeds the new icon. (If a full NSIS build is unavailable in the environment, stop here after config verification and report the limitation.)
+Expected: build succeeds and `release/ScalFin-win-x64.exe` embeds the new icon. (If a full NSIS build is unavailable in the environment, stop here after config verification and report the limitation.)
 
 - [ ] **Step 5: Review the diff**
 

@@ -6,7 +6,7 @@ Scope: `apps/desktop/` (Electron) and additive changes to root `lib/`
 
 ## Context
 
-Nova POS ships two Next applications in one repository:
+ScalFin ships two Next applications in one repository:
 
 - The root app is the Capacitor/mobile POS. It is already offline-first: a zustand store persisted to `localStorage` (`nova-pos-v1`), an IndexedDB outbox (`nova-pos-outbox-v1`), Supabase realtime, a 30-second pull loop, Capacitor `Network` detection, and reconnect drains. It needs no behavioral changes.
 - `apps/desktop/` is the Electron POS with a different UI and a separate, weaker offline stack: IndexedDB `nova-desktop-offline`, a cached-`fetch` outbox, and a one-way `syncLocalToCloud()` bridge that pushes only products, customers, staff, packages and appointments. Offline sales and categories never reach the cloud.

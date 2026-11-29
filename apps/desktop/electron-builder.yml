@@ -1,6 +1,6 @@
 appId: com.scalmint.pos.desktop
-productName: ScalPOS
-artifactName: "ScalPOS-win-${arch}.${ext}"
+productName: ScalFin
+artifactName: "ScalFin-win-${arch}.${ext}"
 asar: false
 directories:
   output: release

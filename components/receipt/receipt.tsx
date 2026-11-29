@@ -134,7 +134,7 @@ export function receiptText(order: Order, settings?: Settings): string {
     }
     lines.push("");
   }
-  lines.push("ScalPOS receipt");
+  lines.push("ScalFin receipt");
   lines.push(order.id);
   lines.push(`${dateShort(order.createdAt)} ${timeOf(order.createdAt)}`);
   if (context) lines.push(context);

@@ -17,7 +17,7 @@ export const RISING_MILESTONES: CurveMilestone[] = [
     id: "start",
     title: "Start",
     description:
-      "Set up your catalog as you unpack stock. Add products with camera photos, barcodes, and prices in Ghana cedis on any phone or counter device.",
+      "Set up a business or personal finance app in minutes. Add products with photos and barcodes on your phone, or record your starting funds. Each app keeps its own data.",
     outcomeMetric: "2 min setup",
     color: "#60a5fa",
     glowColor: "rgba(96, 165, 250, 0.32)",
@@ -28,7 +28,7 @@ export const RISING_MILESTONES: CurveMilestone[] = [
     id: "sell",
     title: "Sell",
     description:
-      "Ring up walk-in and regular shoppers in seconds with tap-to-add tiles, barcode scanning, discounts, and Bluetooth thermal receipts—even offline.",
+      "Ring up sales with tap-to-add tiles, camera barcode scanning, discounts, and Bluetooth receipts. The mobile app is a portable register for faster checkout wherever you work.",
     outcomeMetric: "2.4s checkout",
     color: "#a78bfa",
     glowColor: "rgba(167, 139, 250, 0.32)",
@@ -39,7 +39,7 @@ export const RISING_MILESTONES: CurveMilestone[] = [
     id: "collect",
     title: "Collect",
     description:
-      "Use our built-in payments ledger to record Cash, MTN MoMo, Telecel Cash, and Card, split tenders, and track every cedi of customer credit.",
+      "Record Cash, Mobile Money, and Card payments, split tenders, and track customer credit. Daily reports show sales, payments, and the products that move fastest.",
     outcomeMetric: "98.6% collected",
     color: "#fb923c",
     glowColor: "rgba(251, 146, 60, 0.32)",
@@ -50,7 +50,7 @@ export const RISING_MILESTONES: CurveMilestone[] = [
     id: "scale",
     title: "Scale",
     description:
-      "Grow your business to the next level with Owner, Supervisor, and Cashier roles, low-stock alerts, multi-device sync, and live sales reports.",
+      "Add more apps to one account — retail, pharmacy, restaurant, salon, or personal finance — and switch between them at any time. Each app has its own subscription.",
     outcomeMetric: "+34% net margin",
     color: "#34d399",
     glowColor: "rgba(52, 211, 153, 0.36)",
@@ -66,7 +66,8 @@ export type HeroPreviewTabId =
   | "inventory"
   | "customers"
   | "reports"
-  | "staff";
+  | "staff"
+  | "finance";
 
 export type HeroPreviewTab = {
   id: HeroPreviewTabId;
@@ -82,6 +83,7 @@ export const HERO_PREVIEW_TABS: HeroPreviewTab[] = [
   { id: "customers", label: "Customers", route: "/customers" },
   { id: "reports", label: "Reports", route: "/reports" },
   { id: "staff", label: "Staff", route: "/staff" },
+  { id: "finance", label: "Personal finance", route: "/home" },
 ];
 
 export type DemoProduct = {
@@ -229,7 +231,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: "t1",
     quote:
-      "Before ScalPOS, customers who bought on part-payment were written in a notebook that got torn or misplaced. In our first six weeks we recovered over ₵3,800 in outstanding balances, and evening cash counting dropped from 45 minutes to under 3.",
+      "Before ScalFin, customers who bought on part-payment were written in a notebook that got torn or misplaced. In our first six weeks we recovered over ₵3,800 in outstanding balances, and evening cash counting dropped from 45 minutes to under 3.",
     name: "Ama Serwaa Mensah",
     role: "Owner",
     shopName: "Provisions shop",
@@ -240,7 +242,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: "t2",
     quote:
-      "In Adum, mobile data can drop right when five customers are waiting to pay via MTN MoMo and cash. ScalPOS never stalls—cashiers scan barcodes with the phone camera, print the Bluetooth receipt immediately, and everything syncs once signal returns.",
+      "In Adum, mobile data can drop right when five customers are waiting to pay via MTN MoMo and cash. ScalFin never stalls—cashiers scan barcodes with the phone camera, print the Bluetooth receipt immediately, and everything syncs once signal returns.",
     name: "Kwame Boateng",
     role: "Managing Director",
     shopName: "Adum Tech Hub",
@@ -281,33 +283,43 @@ export type FaqItem = {
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: "faq-1",
-    q: "Does ScalPOS work without internet or mobile data?",
-    a: "Yes. ScalPOS is offline-first. Your product catalog, compressed WebP product photos (stored in IndexedDB), customer balances, and order history live directly on your device. You can ring up sales, scan barcodes, adjust stock, and print Bluetooth receipts without a connection. On cloud plans, changes queue in an offline outbox and sync automatically when data returns.",
+    q: "Does ScalFin work without internet or mobile data?",
+    a: "Yes. ScalFin is offline-first. Your catalog, orders, customer balances, and order history are stored on the device, and product photos are compressed and kept locally. You can ring up sales, scan barcodes, adjust stock, and print Bluetooth receipts without a connection. On cloud plans, changes queue in an offline outbox and sync automatically when data returns.",
   },
   {
     id: "faq-2",
-    q: "How do MTN MoMo, split payments, and credit sales work?",
-    a: "At checkout (/pay), you can record full payments in Cash (with automatic change calculation), Mobile Money (with transaction reference logging such as MTN-TX001), or Card. If a customer pays partly in Cash and partly via MoMo, add both payment lines to the same order. For partial payments or credit purchases, attach the customer profile and ScalPOS tracks the unpaid balance until settled.",
+    q: "How do payments, split tenders, and customer credit work?",
+    a: "At checkout (/pay), you can record a full payment in Cash (with automatic change calculation), Mobile Money (with a transaction reference), or Card. If a customer pays partly in Cash and partly by Mobile Money, add both lines to the same order. For part-paid or credit sales, attach a customer profile and ScalFin tracks the unpaid balance until it is settled.",
   },
   {
     id: "faq-3",
     q: "Do I need dedicated POS hardware or barcode scanners?",
-    a: "No. ScalPOS runs on any Android phone, tablet, or desktop browser. Your device camera scans barcodes and captures product photos. For printed receipts, pair any standard 58mm or 80mm Bluetooth ESC/POS thermal printer, or share digital receipts directly with customers.",
+    a: "No. The mobile app runs on Android phones and tablets, and the Windows app is available for the business side. Your device camera scans barcodes and captures product photos. For printed receipts, pair a standard 58mm or 80mm Bluetooth ESC/POS thermal printer, or share digital receipts directly with customers.",
   },
   {
     id: "faq-4",
     q: "What happens if two staff members edit the same product while offline?",
-    a: "On the Enterprise plan, if two devices modify the same record while offline, ScalPOS flags the discrepancy in the Sync Conflicts view (/conflicts) so the shop owner can compare both versions and choose the correct record without losing a single sale.",
+    a: "On the Enterprise plan, if two devices change the same record while offline, ScalFin flags the difference in the Sync Conflicts view (/conflicts) so the owner can compare both versions and choose the right record without losing a sale.",
   },
   {
     id: "faq-5",
-    q: "How do the 7-day free trial and yearly Paystack billing work?",
-    a: "Every new shop gets a 7-day free trial with the full app, no card needed. When the trial ends, ScalPOS locks until you pick a plan — Standard is ₵120/year (₵10/month) and Enterprise is ₵360/year (₵30/month), billed yearly via Paystack in Ghana cedis. The app keeps working offline once subscribed, and you can keep renewal on Manual (default) or enable Auto-renew.",
+    q: "How does billing work across multiple apps?",
+    a: "Every app starts with a 7-day free trial, with no card needed. Each business or personal finance app has its own subscription, so you only pay for the apps you use. Standard is ₵120/year (₵10/month) and Enterprise is ₵360/year (₵30/month), billed yearly via Paystack in Ghana cedis. Renewal can be Manual (default) or Auto-renew.",
   },
   {
     id: "faq-6",
-    q: "How is my shop ledger backed up if I change phones?",
-    a: "You can export a complete JSON backup of your categories, products, customers, orders, settings, and stock movements from the More screen (/more) at any time. Standard and Enterprise plans also maintain continuous cloud backups so you can sign in and restore your shop onto a new device in seconds.",
+    q: "How is my data backed up if I change phones?",
+    a: "You can export a complete JSON backup of your categories, products, customers, orders, settings, and stock movements from More (/more) at any time. Standard and Enterprise plans also maintain cloud backups so you can sign in and restore your data on a new device.",
+  },
+  {
+    id: "faq-7",
+    q: "Can one account hold more than one business?",
+    a: "Yes. One ScalFin account can hold multiple businesses and apps. When you create an app, choose its type: retail, pharmacy, restaurant, salon, or personal finance. Switch between them from one account. Every app has its own subscription and isolated data, so records from one business never mix with another.",
+  },
+  {
+    id: "faq-8",
+    q: "Is personal finance available on desktop?",
+    a: "Personal finance is mobile only. On your phone, you can track funds, record expenses, set budgets, and follow savings goals. The Windows download is for the point-of-sale and business app. Sign in on mobile to use your personal finance app.",
   },
 ];
 
@@ -319,7 +331,7 @@ export type ComparisonRow = {
 
 export const PLAN_COMPARISON: ComparisonRow[] = [
   {
-    feature: "Offline POS register, cart & discounts",
+    feature: "Offline register, receipts, inventory & reports",
     standard: true,
     enterprise: true,
   },
@@ -372,5 +384,15 @@ export const PLAN_COMPARISON: ComparisonRow[] = [
     feature: "Counter & desktop access",
     standard: "1 active device",
     enterprise: "Unlimited counters & desktop",
+  },
+  {
+    feature: "Multiple apps on one account, with isolated data",
+    standard: "Billed per app",
+    enterprise: "Billed per app",
+  },
+  {
+    feature: "Personal finance app (mobile only)",
+    standard: "Separate subscription",
+    enterprise: "Separate subscription",
   },
 ];

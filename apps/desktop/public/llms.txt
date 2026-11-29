@@ -1,11 +1,13 @@
-# ScalPOS
+# ScalFin
 
-> ScalPOS is an offline-first point of sale for Ghanaian shops, built for phones,
-> tablets and counter desktops. It runs the register, inventory, customer credit
-> ledger, staff roles and reports on the device — syncing to the cloud only when
-> signal returns. Payments are recorded against a built-in ledger (Cash, MTN
-> MoMo, Telecel Cash, Card, split tenders, customer credit), and yearly cloud
-> plans are billed through Paystack.
+> ScalFin is an offline-first app by ScalMint for Ghanaian businesses and personal
+> finances. On mobile it runs a point-of-sale register, inventory, customer credit
+> ledger, staff roles, reports, and personal finance tools for funds, expenses,
+> budgets and savings goals. The desktop application is for business and
+> point-of-sale use only. One account can hold multiple businesses or apps; each
+> has its own subscription and isolated data. Cloud sync is optional, and payments
+> are recorded against a built-in ledger (Cash, MTN MoMo, Telecel Cash, Card,
+> split tenders, customer credit). Yearly plans are billed through Paystack.
 
 ## Product
 
@@ -15,17 +17,21 @@
   Return, Count, Opening) and low-stock alerts.
 - **Customer credit** — attach part-paid sales to a customer, track the running
   balance owed, and record repayments.
-- **Staff roles** — Owner, Supervisor and Cashier permissions on the same shop.
+- **Staff roles** — Owner, Supervisor and Cashier permissions per business app.
 - **Reports** — sales, payment mix, staff activity and stock on the same day the
   counter closes.
-- **Cloud plans** — yearly Paystack billing with a 7-day free trial, no card
-  needed to start.
+- **Personal finance (mobile only)** — funds, expenses, categories, monthly
+  budgets, activities and savings goals with optional notes and dates.
+- **Multiple businesses** — one account holds several apps; each has its own
+  subscription and isolated data. Switching apps does not merge records.
+- **Cloud plans** — optional sync and backup with yearly Paystack billing and a
+  7-day free trial; no card needed to start.
 
 ## Pricing
 
-- **Standard — GHS 120/year (GHS 10/month).** Single-owner shop: full offline
-  register and cart discounts, cloud backup and restore, Paystack checkout
-  (MoMo or Card), manual yearly renewal.
+- **Standard — GHS 120/year (GHS 10/month).** Single-owner business app: full
+  offline register and cart discounts, cloud backup and restore, Paystack
+  checkout (MoMo or Card), manual yearly renewal.
 - **Enterprise — GHS 360/year (GHS 30/month).** Everything in Standard, plus
   Owner/Supervisor/Cashier roles, real-time multi-device sync, conflict
   resolution, remote owner sale and low-stock alerts, desktop and multi-counter
@@ -38,11 +44,12 @@
   Paystack checkout (requires sign-in).
 - [Register](/dashboard/pos): The live till — products, cart, tenders and receipt.
 - [Sign in](/auth/login): Existing customer sign-in.
-- [Create an account](/auth/register): New shop registration.
+- [Create an account](/auth/register): New business registration.
 - [Legal & privacy](/legal): Terms of service, privacy notice and refund policy.
 - [Data deletion](/data-deletion): How to request deletion of your account data.
 
 ## Company
 
-ScalPOS is operated by ScalMint (www.scalmint.com), Accra, Ghana. Support:
-support@scalmint.com
+ScalFin is operated by ScalMint (www.scalmint.com), Accra, Ghana. Support:
+support@scalmint.com. Android app:
+https://play.google.com/store/apps/details?id=com.scalmint.pos

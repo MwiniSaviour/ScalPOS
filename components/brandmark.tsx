@@ -10,7 +10,7 @@ export function BrandMark({ className }: { className?: string }) {
   return (
     <img
       src="/brandmark.png"
-      alt="ScalPOS"
+      alt="ScalFin"
       className={cn("size-12 rounded-2xl", className)}
       draggable={false}
     />

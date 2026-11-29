@@ -1,4 +1,4 @@
-# Nova POS
+# ScalFin
 
 Offline-first point of sale for Ghanaian retail. Next.js 16 (static export) + Tailwind v4 + Capacitor 8 for Android. No server, no account — every sale, customer and product photo lives on the device.
 
