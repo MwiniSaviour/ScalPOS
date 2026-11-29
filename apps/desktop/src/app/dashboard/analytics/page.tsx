@@ -258,7 +258,7 @@ export default function AnalyticsPage() {
     const url = URL.createObjectURL(blob)
     const a = document.createElement("a")
     a.href = url
-    a.download = `scalpos-report-${periodLabel(period, from, to).replace(/\s/g, "-").toLowerCase()}.csv`
+    a.download = `scalfin-report-${periodLabel(period, from, to).replace(/\s/g, "-").toLowerCase()}.csv`
     a.click()
     URL.revokeObjectURL(url)
   }

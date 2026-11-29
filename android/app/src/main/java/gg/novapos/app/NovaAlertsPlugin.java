@@ -26,7 +26,7 @@ import java.util.Random;
 })
 public class NovaAlertsPlugin extends Plugin {
 
-    private static final String CHANNEL_ID = "nova-pos-alerts";
+    private static final String CHANNEL_ID = "scalfin-alerts";
     private final Random random = new Random();
 
     private boolean postsGranted() {
@@ -45,7 +45,7 @@ public class NovaAlertsPlugin extends Plugin {
         }
         NotificationChannel channel = new NotificationChannel(
             CHANNEL_ID,
-            "Nova POS alerts",
+            "ScalFin alerts",
             NotificationManager.IMPORTANCE_DEFAULT
         );
         channel.setDescription("Sales and low stock alerts");
