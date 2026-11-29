@@ -6,8 +6,7 @@ import { readConnection } from "@/lib/api/bootstrap";
 import { useEntitlement } from "@/lib/entitlement";
 import { dateShort } from "@/lib/format";
 import { usePos } from "@/lib/store";
-import { useAuth } from "@clerk/clerk-react";
-import { CloudOff, Download, LockKeyhole, RefreshCw, Trash2 } from "lucide-react";
+import { CloudOff, Download, LockKeyhole, RefreshCw } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -22,7 +21,6 @@ export function SubscriptionLock() {
   const refreshing = useEntitlement((s) => s.refreshing);
   const refresh = useEntitlement((s) => s.refresh);
   const [connected] = useState(() => readConnection() !== null);
-  const { isSignedIn } = useAuth();
 
   async function retry() {
     await refresh(true);
@@ -47,7 +45,8 @@ export function SubscriptionLock() {
           {expiresAt
             ? `The 7-day trial ended ${dateShort(expiresAt)}. `
             : ""}
-          Your shop data is still safe on this device. Subscribe to keep selling with ScalPOS.
+          Your data is still safe on this device. Subscribe to keep using all your apps —
+          business, personal finance, or both.
         </p>
 
         <div className="mt-6 rounded-2xl border border-line bg-surface p-4 text-left">
@@ -62,8 +61,8 @@ export function SubscriptionLock() {
           </div>
           <p className="mt-3 flex items-start gap-2 text-[12px]/5 text-ink3">
             <CloudOff className="mt-0.5 size-3.5 shrink-0" />
-            Paying needs an internet connection. Ask the shop owner to renew if you&rsquo;re a
-            cashier.
+            Paying needs an internet connection. Each app has its own plan — renew yours to
+            keep working here.
           </p>
         </div>
 
@@ -95,16 +94,6 @@ export function SubscriptionLock() {
           >
             Export a backup first
           </Button>
-          {isSignedIn && (
-            <Button
-              variant="ghost"
-              block
-              icon={<Trash2 className="size-4" />}
-              onClick={() => router.push("/account")}
-            >
-              Delete my account
-            </Button>
-          )}
         </div>
       </div>
       <Toaster />
