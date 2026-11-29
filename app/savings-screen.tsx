@@ -10,10 +10,11 @@ import {
   PiggyBank,
   Plus,
   Settings2,
+  Pencil,
   Target,
   Trash2,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button, IconButton } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/emptystate";
 import { Confirm } from "@/components/ui/confirm";
@@ -51,6 +52,12 @@ function daysBetween(from: number, to: number): number {
   return Math.round((startOfDay(to) - startOfDay(from)) / 86400000);
 }
 
+function displayDate(value: string): string {
+  if (!value) return "mm/dd/yyyy";
+  const [year, month, day] = value.split("-");
+  return `${month}/${day}/${year}`;
+}
+
 function DateRangeFields({
   start,
   end,
@@ -74,30 +81,34 @@ function DateRangeFields({
     <div className="grid grid-cols-2 gap-3">
       <label className="block">
         <span className="mb-1.5 block text-[13px] font-medium text-ink2">From</span>
-        <span className="flex h-12 items-center gap-1.5 rounded-xl border border-line2 bg-surface2 px-3">
+        <span className="relative flex h-12 items-center gap-2 rounded-xl border border-line2 bg-surface2 px-3">
           <CalendarDays className="size-4 shrink-0 text-ink3" />
+          <span className="tabnum flex-1 truncate text-[14px] text-ink">{displayDate(start)}</span>
+          <ChevronDown className="size-4 shrink-0 text-ink3" />
           <input
             type="date"
             value={start}
             onClick={openPicker}
             onChange={(event) => onStart(event.target.value)}
-            className="tabnum h-full w-full min-w-0 bg-transparent text-[14px] text-ink outline-none"
+            aria-label="From date"
+            className="absolute inset-0 cursor-pointer opacity-0"
           />
-          <ChevronDown className="size-4 shrink-0 text-ink3" />
         </span>
       </label>
       <label className="block">
         <span className="mb-1.5 block text-[13px] font-medium text-ink2">To</span>
-        <span className="flex h-12 items-center gap-1.5 rounded-xl border border-line2 bg-surface2 px-3">
+        <span className="relative flex h-12 items-center gap-2 rounded-xl border border-line2 bg-surface2 px-3">
           <CalendarDays className="size-4 shrink-0 text-ink3" />
+          <span className="tabnum flex-1 truncate text-[14px] text-ink">{displayDate(end)}</span>
+          <ChevronDown className="size-4 shrink-0 text-ink3" />
           <input
             type="date"
             value={end}
             onClick={openPicker}
             onChange={(event) => onEnd(event.target.value)}
-            className="tabnum h-full w-full min-w-0 bg-transparent text-[14px] text-ink outline-none"
+            aria-label="To date"
+            className="absolute inset-0 cursor-pointer opacity-0"
           />
-          <ChevronDown className="size-4 shrink-0 text-ink3" />
         </span>
       </label>
     </div>
@@ -116,7 +127,7 @@ function goalStatus(goal: FinanceGoal, now: number): { label: string; line: stri
   }
   if (!(now > 0) || !goal.endDate) {
     return {
-      label: `${fmtMoney(shortfall)} to go`,
+      label: "No end date",
       line: `${fmtMoney(shortfall)} left to reach this goal.`,
       tone: "neutral",
     };
@@ -125,7 +136,7 @@ function goalStatus(goal: FinanceGoal, now: number): { label: string; line: stri
   if (days < 0) {
     const overdue = Math.abs(days);
     return {
-      label: `Overdue ${overdue}d`,
+      label: `Overdue by ${overdue} day${overdue === 1 ? "" : "s"}`,
       line: `${fmtMoney(shortfall)} left — overdue by ${overdue} day${overdue === 1 ? "" : "s"}. Extend the date to keep this goal on track.`,
       tone: "danger",
     };
@@ -139,13 +150,13 @@ function goalStatus(goal: FinanceGoal, now: number): { label: string; line: stri
   }
   if (days <= 7) {
     return {
-      label: `Due in ${days}d`,
+      label: `${days} day${days === 1 ? "" : "s"} remaining`,
       line: `${fmtMoney(shortfall)} left — due in ${days} day${days === 1 ? "" : "s"}.`,
       tone: "warn",
     };
   }
   return {
-    label: `Due ${dateShort(goal.endDate)}`,
+    label: `${days} day${days === 1 ? "" : "s"} remaining`,
     line: `${fmtMoney(shortfall)} left to reach this goal by ${dateShort(goal.endDate)}.`,
     tone: "neutral",
   };
@@ -191,8 +202,6 @@ export default function SavingsScreen() {
   const [source, setSource] = useState("Allowance");
   const [contributionNote, setContributionNote] = useState("");
   const [contributionMode, setContributionMode] = useState<"add" | "subtract">("add");
-  const [contributionStart, setContributionStart] = useState("");
-  const [contributionEnd, setContributionEnd] = useState("");
 
   const total = goals.reduce((sum, goal) => sum + goal.balance, 0);
   const targetTotal = goals.reduce((sum, goal) => sum + goal.target, 0);
@@ -267,15 +276,15 @@ export default function SavingsScreen() {
       toast(adding ? "Enter an amount to add" : "Enter an amount to remove", "warn");
       return;
     }
-    saveFinanceEntry({
-      kind: adding ? "funds" : "expense",
-      amount: value,
-      goalId: payFor.id,
-      source: adding ? source : "",
-      note:
-        contributionNote.trim() ||
-        (adding ? `Added to ${payFor.name}` : `Removed from ${payFor.name}`),
-    });
+    if (adding) {
+      saveFinanceEntry({
+        kind: "funds",
+        amount: value,
+        goalId: payFor.id,
+        source,
+        note: contributionNote.trim() || `Added to ${payFor.name}`,
+      });
+    }
     upsertFinanceGoal({
       id: payFor.id,
       name: payFor.name,
@@ -283,8 +292,8 @@ export default function SavingsScreen() {
       color: payFor.color,
       balance: adding ? payFor.balance + value : Math.max(0, payFor.balance - value),
       note: payFor.note,
-      startDate: fromDateInput(contributionStart),
-      endDate: fromDateInput(contributionEnd),
+      startDate: payFor.startDate,
+      endDate: payFor.endDate,
     });
     toast(
       adding
@@ -395,8 +404,6 @@ export default function SavingsScreen() {
                     setSource(financeSources[0] ?? "Allowance");
                     setContributionNote("");
                     setContributionMode("add");
-                    setContributionStart(toDateInput(goal.startDate));
-                    setContributionEnd(toDateInput(goal.endDate));
                   }}
                   className="press w-full rounded-xl px-4 py-3 text-left hover:bg-surface2/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
@@ -577,7 +584,24 @@ export default function SavingsScreen() {
       <Sheet
         open={payFor !== null}
         onClose={() => setPayFor(null)}
-        title={payFor ? `Add to ${payFor.name}` : "Add money"}
+        title={
+          <span className="flex min-w-0 items-center gap-2">
+            <span className="truncate">{payFor ? `Add to ${payFor.name}` : "Add money"}</span>
+            {payFor && (
+              <IconButton
+                label="Edit goal"
+                onClick={() => {
+                  const goal = payFor;
+                  setPayFor(null);
+                  openGoal(goal);
+                }}
+                className="shrink-0 text-accent"
+              >
+                <Pencil className="size-[18px]" />
+              </IconButton>
+            )}
+          </span>
+        }
         footer={
           <Button block onClick={addMoney} icon={<Plus className="size-[18px]" />}>
             Update
@@ -695,15 +719,6 @@ export default function SavingsScreen() {
               toast(`${name} removed`, "warn");
             }}
           />
-          <div>
-            <p className="mb-1.5 text-[13px] font-medium text-ink2">Duration</p>
-            <DateRangeFields
-              start={contributionStart}
-              end={contributionEnd}
-              onStart={setContributionStart}
-              onEnd={setContributionEnd}
-            />
-          </div>
           <TextArea
             label="Note (optional)"
             value={contributionNote}
