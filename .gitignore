@@ -64,3 +64,5 @@ keystore.properties
 # Termux build scratch
 .tmp/
 .vercel
+
+sentry.txt
