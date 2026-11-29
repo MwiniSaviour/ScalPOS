@@ -7,7 +7,6 @@ import {
   CalendarDays,
   ChevronDown,
   ChevronRight,
-  Minus,
   PiggyBank,
   Plus,
   Settings2,
@@ -52,8 +51,6 @@ function daysBetween(from: number, to: number): number {
   return Math.round((startOfDay(to) - startOfDay(from)) / 86400000);
 }
 
-const AMOUNT_STEP = 10;
-
 function DateRangeFields({
   start,
   end,
@@ -77,28 +74,28 @@ function DateRangeFields({
     <div className="grid grid-cols-2 gap-3">
       <label className="block">
         <span className="mb-1.5 block text-[13px] font-medium text-ink2">From</span>
-        <span className="flex h-12 items-center gap-2 rounded-xl border border-line2 bg-surface2 px-3.5">
+        <span className="flex h-12 items-center gap-1.5 rounded-xl border border-line2 bg-surface2 px-3">
           <CalendarDays className="size-4 shrink-0 text-ink3" />
           <input
             type="date"
             value={start}
             onClick={openPicker}
             onChange={(event) => onStart(event.target.value)}
-            className="tabnum h-full w-full min-w-0 bg-transparent text-[15px] text-ink outline-none [&::-webkit-calendar-picker-indicator]:hidden"
+            className="tabnum h-full w-full min-w-0 bg-transparent text-[14px] text-ink outline-none"
           />
           <ChevronDown className="size-4 shrink-0 text-ink3" />
         </span>
       </label>
       <label className="block">
         <span className="mb-1.5 block text-[13px] font-medium text-ink2">To</span>
-        <span className="flex h-12 items-center gap-2 rounded-xl border border-line2 bg-surface2 px-3.5">
+        <span className="flex h-12 items-center gap-1.5 rounded-xl border border-line2 bg-surface2 px-3">
           <CalendarDays className="size-4 shrink-0 text-ink3" />
           <input
             type="date"
             value={end}
             onClick={openPicker}
             onChange={(event) => onEnd(event.target.value)}
-            className="tabnum h-full w-full min-w-0 bg-transparent text-[15px] text-ink outline-none [&::-webkit-calendar-picker-indicator]:hidden"
+            className="tabnum h-full w-full min-w-0 bg-transparent text-[14px] text-ink outline-none"
           />
           <ChevronDown className="size-4 shrink-0 text-ink3" />
         </span>
@@ -193,6 +190,7 @@ export default function SavingsScreen() {
   const [amount, setAmount] = useState("");
   const [source, setSource] = useState("Allowance");
   const [contributionNote, setContributionNote] = useState("");
+  const [contributionMode, setContributionMode] = useState<"add" | "subtract">("add");
   const [contributionStart, setContributionStart] = useState("");
   const [contributionEnd, setContributionEnd] = useState("");
 
@@ -264,38 +262,40 @@ export default function SavingsScreen() {
 
   function addMoney() {
     const value = Number(amount);
+    const adding = contributionMode === "add";
     if (!payFor || !Number.isFinite(value) || value <= 0) {
-      toast("Enter an amount to add", "warn");
+      toast(adding ? "Enter an amount to add" : "Enter an amount to remove", "warn");
       return;
     }
     saveFinanceEntry({
-      kind: "funds",
+      kind: adding ? "funds" : "expense",
       amount: value,
       goalId: payFor.id,
-      source,
-      note: contributionNote.trim() || `Added to ${payFor.name}`,
+      source: adding ? source : "",
+      note:
+        contributionNote.trim() ||
+        (adding ? `Added to ${payFor.name}` : `Removed from ${payFor.name}`),
     });
     upsertFinanceGoal({
       id: payFor.id,
       name: payFor.name,
       target: payFor.target,
       color: payFor.color,
-      balance: payFor.balance + value,
+      balance: adding ? payFor.balance + value : Math.max(0, payFor.balance - value),
       note: payFor.note,
       startDate: fromDateInput(contributionStart),
       endDate: fromDateInput(contributionEnd),
     });
-    toast(`${fmtMoney(value)} added to ${payFor.name}`, "ok");
+    toast(
+      adding
+        ? `${fmtMoney(value)} added to ${payFor.name}`
+        : `${fmtMoney(value)} removed from ${payFor.name}`,
+      "ok",
+    );
     setAmount("");
     setContributionNote("");
+    setContributionMode("add");
     setPayFor(null);
-  }
-
-  function stepAmount(direction: 1 | -1) {
-    const current = Number(amount);
-    const base = Number.isFinite(current) ? current : 0;
-    const next = Math.max(0, Math.round((base + direction * AMOUNT_STEP) * 100) / 100);
-    setAmount(next === 0 ? "" : String(next));
   }
 
   const payStatus = payFor ? goalStatus(payFor, now) : null;
@@ -394,6 +394,7 @@ export default function SavingsScreen() {
                     setAmount("");
                     setSource(financeSources[0] ?? "Allowance");
                     setContributionNote("");
+                    setContributionMode("add");
                     setContributionStart(toDateInput(goal.startDate));
                     setContributionEnd(toDateInput(goal.endDate));
                   }}
@@ -579,7 +580,7 @@ export default function SavingsScreen() {
         title={payFor ? `Add to ${payFor.name}` : "Add money"}
         footer={
           <Button block onClick={addMoney} icon={<Plus className="size-[18px]" />}>
-            Add money
+            Update
           </Button>
         }
       >
@@ -631,36 +632,50 @@ export default function SavingsScreen() {
               {payFor.note && <p className="mt-1 text-[12px] text-ink3">{payFor.note}</p>}
             </div>
           )}
-          <Input
-            label="Amount"
-            type="number"
-            inputMode="decimal"
-            value={amount}
-            onChange={(event) => setAmount(event.target.value)}
-            placeholder="0.00"
-            money
-            trailing={
-              <div className="flex shrink-0 items-center rounded-full border border-line2 bg-surface2 p-0.5">
-                <button
-                  type="button"
-                  onClick={() => stepAmount(-1)}
-                  disabled={Number(amount) <= 0}
-                  aria-label={`Decrease amount by ${AMOUNT_STEP} cedis`}
-                  className="press flex size-9 items-center justify-center rounded-full text-ink2 disabled:opacity-40"
-                >
-                  <Minus className="size-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => stepAmount(1)}
-                  aria-label={`Increase amount by ${AMOUNT_STEP} cedis`}
-                  className="press flex size-9 items-center justify-center rounded-full text-accent"
-                >
-                  <Plus className="size-4" />
-                </button>
-              </div>
-            }
-          />
+          <div className="flex items-end gap-2">
+            <Input
+              label="Amount"
+              className="min-w-0 flex-1"
+              type="number"
+              inputMode="decimal"
+              value={amount}
+              onChange={(event) => setAmount(event.target.value)}
+              placeholder="0.00"
+              money
+            />
+            <div
+              className="flex h-12 shrink-0 items-center gap-1 rounded-xl border border-line2 bg-surface2 p-1"
+              role="group"
+              aria-label="Update type"
+            >
+              <button
+                type="button"
+                aria-pressed={contributionMode === "add"}
+                onClick={() => setContributionMode("add")}
+                className={cn(
+                  "press flex size-10 items-center justify-center rounded-lg text-[19px] font-semibold",
+                  contributionMode === "add"
+                    ? "bg-accent text-accentink"
+                    : "text-ink3",
+                )}
+              >
+                +
+              </button>
+              <button
+                type="button"
+                aria-pressed={contributionMode === "subtract"}
+                onClick={() => setContributionMode("subtract")}
+                className={cn(
+                  "press flex size-10 items-center justify-center rounded-lg text-[19px] font-semibold",
+                  contributionMode === "subtract"
+                    ? "bg-accent text-accentink"
+                    : "text-ink3",
+                )}
+              >
+                −
+              </button>
+            </div>
+          </div>
           <Select
             label="Source"
             value={source}
