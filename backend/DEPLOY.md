@@ -1,4 +1,4 @@
-# Nova POS — Backend Deployment Guide
+# ScalFin — Backend Deployment Guide
 
 The backend is a **Supabase** project: Postgres + Row Level Security + Realtime + Storage,
 plus three Deno edge functions. The app stays fully offline-first without it — the backend

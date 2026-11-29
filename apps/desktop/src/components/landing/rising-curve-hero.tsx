@@ -42,7 +42,7 @@ export function RisingCurveInfographic({
           <svg
             viewBox="0 0 1200 280"
             className="h-[210px] w-full overflow-visible lg:h-[250px]"
-            aria-label="Rising retail trajectory across Start, Sell, Collect, and Scale"
+            aria-label="Rising business trajectory across Start, Sell, Collect, and Scale"
             role="img"
           >
             <defs>
@@ -201,7 +201,7 @@ export function RisingCurveInfographic({
         {/* Clean Text Tab Strip */}
         <div
           role="tablist"
-          aria-label="ScalPOS Workspace Views"
+          aria-label="ScalFin Workspace Views"
           className="no-scrollbar flex items-center justify-start gap-6 overflow-x-auto pb-4 sm:justify-center sm:gap-9"
         >
           {HERO_PREVIEW_TABS.map((tab) => {
@@ -233,10 +233,10 @@ export function RisingCurveInfographic({
             <div className="flex items-center gap-3 text-slate-400">
               <Clock className="size-4" />
               <span className="text-xs font-medium text-slate-300">
-                ScalPOS Register
+                ScalFin Register
               </span>
               <span className="hidden text-xs text-slate-500 md:inline">
-                · Live shop view
+                · Live business view
               </span>
             </div>
 
@@ -757,6 +757,54 @@ export function RisingCurveInfographic({
                     ))}
                   </div>
                 </div>
+              </div>
+            )}
+
+            {activeTab === "finance" && (
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {[
+                  {
+                    title: "Funds",
+                    value: fmtMoney(8420),
+                    body: "Track balances across your accounts in one place.",
+                  },
+                  {
+                    title: "Expenses",
+                    value: fmtMoney(1240),
+                    body: "Record everyday spending with a category for each entry.",
+                  },
+                  {
+                    title: "Budgets",
+                    value: "₵2,000 / mo",
+                    body: "Set a monthly limit and check your progress at a glance.",
+                  },
+                  {
+                    title: "Savings goals",
+                    value: "60% saved",
+                    body: "Follow progress toward a target and update it as you go.",
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.title}
+                    className="rounded-xl border border-white/10 bg-[#121a28] p-4"
+                  >
+                    <div className="flex items-baseline justify-between gap-3">
+                      <h4 className="text-sm font-semibold text-white">
+                        {item.title}
+                      </h4>
+                      <span className="tabnum text-sm font-bold text-emerald-400">
+                        {item.value}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-xs leading-relaxed text-slate-300">
+                      {item.body}
+                    </p>
+                  </div>
+                ))}
+                <p className="text-xs text-slate-400 md:col-span-2">
+                  Personal finance is mobile only, with its own subscription
+                  and data kept separate from your business apps.
+                </p>
               </div>
             )}
 

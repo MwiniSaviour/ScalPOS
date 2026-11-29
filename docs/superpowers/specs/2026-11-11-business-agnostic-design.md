@@ -1,4 +1,4 @@
-# Business-Agnostic Nova POS — Design
+# Business-Agnostic ScalFin — Design
 
 Date: 2026-11-11
 Scope: both apps — mobile (Next static-export SPA + Capacitor, root of repo) and desktop (`apps/desktop`, Next.js web).

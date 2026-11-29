@@ -248,7 +248,7 @@ export default function AccountScreen() {
           <h2 className="text-[15px] font-medium text-danger">Danger zone</h2>
           <Card className="mt-2.5 border-danger/30 p-4">
             <p className="text-[13px]/5 text-ink3">
-              Permanently delete your ScalPOS account and the data synced to our cloud. This
+              Permanently delete your ScalFin account and the data synced to our cloud. This
               can&rsquo;t be undone.
             </p>
             <Button

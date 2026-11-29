@@ -2,7 +2,7 @@ import Link from "next/link"
 import { Mail, Trash2 } from "lucide-react"
 
 export const metadata = {
-  title: "Delete your data — ScalPOS",
+  title: "Delete your data — ScalFin",
 }
 
 export default function DataDeletionPage() {
@@ -11,7 +11,7 @@ export default function DataDeletionPage() {
       <div className="mx-auto max-w-3xl px-6 py-10">
         <div className="flex items-center justify-between gap-3">
           <Link href="/" className="text-lg font-bold text-foreground">
-            ScalPOS
+            ScalFin
           </Link>
           <Link href="/" className="text-sm font-medium text-muted hover:text-foreground">
             Back to site
@@ -19,14 +19,16 @@ export default function DataDeletionPage() {
         </div>
 
         <h1 className="mt-8 text-3xl font-bold tracking-tight text-foreground">
-          Delete your ScalPOS data
+          Delete your ScalFin data
         </h1>
         <p className="mt-3 text-sm leading-6 text-text-secondary">
-          ScalPOS holds data for business profiles, personal finance profiles and multi-business
-          accounts. You can delete a profile in the app, delete the whole account, or ask us to do
-          it for you. The fastest route is <strong className="font-semibold text-foreground">More →
-          My account → Danger zone → Delete account</strong>. If you cannot open the app, email us
-          and we will handle the request within 30 days.
+          ScalFin holds data for business apps and multi-business accounts under one account.
+          Personal finance is available on mobile only. Each app has its own isolated data and
+          subscription. You can delete a single app in the mobile app, delete the whole account, or
+          ask us to do it for you. Deleting one business does not delete the others. The fastest
+          route is <strong className="font-semibold text-foreground">More → My account → Danger
+          zone → Delete account</strong>. If you cannot open the app, email us and we will handle
+          the request within 30 days.
         </p>
 
         <section className="mt-8 rounded-xl border border-border bg-card p-5">
@@ -39,9 +41,9 @@ export default function DataDeletionPage() {
                 If you can&rsquo;t open the app
               </h2>
               <ol className="mt-2 list-decimal space-y-1.5 pl-4 text-sm leading-6 text-text-secondary">
-                <li>Email us from the address linked to your ScalPOS account.</li>
+                <li>Email us from the address linked to your ScalFin account.</li>
                 <li>Use the subject line &ldquo;Data deletion request&rdquo;.</li>
-                <li>Tell us the profile or business name, and whether you want one profile or the whole account deleted.</li>
+                <li>Tell us the business or app name, and whether you want one app or the whole account deleted.</li>
               </ol>
               <a
                 href="mailto:support@scalmint.com?subject=Data%20deletion%20request"
@@ -57,16 +59,16 @@ export default function DataDeletionPage() {
         <section className="mt-6 rounded-xl border border-border bg-card p-5">
           <h2 className="text-base font-semibold text-foreground">What gets deleted</h2>
           <ul className="mt-2 list-disc space-y-1.5 pl-4 text-sm leading-6 text-text-secondary">
-            <li>Your account email, profile names, profile types and team invitations.</li>
+            <li>Your account email, app names, app types and team invitations.</li>
             <li>Business records synced to our cloud: products, categories, prices, stock, orders, payments, customers, suppliers and staff records.</li>
-            <li>Personal finance records synced to our cloud: funds, expenses, budgets, activities, savings goals, notes and dates.</li>
-            <li>Uploaded product photos that are stored with the selected profile.</li>
+            <li>Personal finance records synced to our cloud from the mobile app: funds, expenses, budgets, activities, savings goals, notes and dates.</li>
+            <li>Uploaded product photos that are stored with the selected app.</li>
           </ul>
           <p className="mt-3 text-sm leading-6 text-text-secondary">
             Data that has never left a device — including offline mobile data and local desktop
             data — must be removed through the app, by uninstalling it, or by clearing the
-            application storage on that device. Deleting one profile does not erase data held
-            under another business profile.
+            application storage on that device. Deleting one business or app does not erase data
+            held under another business or app.
           </p>
         </section>
 

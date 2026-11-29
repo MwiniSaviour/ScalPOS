@@ -145,7 +145,7 @@ export default function ShopCreateScreen() {
           />
           <div>
             <p className="mb-1.5 text-[13px] font-medium text-ink2">
-              What you&apos;ll use ScalPOS for
+              What you&apos;ll use ScalFin for
             </p>
             <button
               type="button"
@@ -256,7 +256,7 @@ export default function ShopCreateScreen() {
       </Card>
 
       <p className="mt-5 text-center text-[14px] text-ink3">
-        Have a ScalPOS account?{" "}
+        Have a ScalFin account?{" "}
         <button
           type="button"
           onClick={() => router.push("/connect")}

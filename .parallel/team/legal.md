@@ -6,7 +6,7 @@
 - `app/legal-screen.tsx` — new client screen: ScreenHeader "Legal" + Segmented tabs + document rendering.
 
 ## Gotchas applied
-- Placeholders: `[Nova POS operator legal entity], Accra, Ghana` used in all three contact sections (org still being incorporated); DPC registration published as "will be published here once the registration is complete" in privacy contact.
+- Placeholders: `[ScalFin operator legal entity], Accra, Ghana` used in all three contact sections (org still being incorporated); DPC registration published as "will be published here once the registration is complete" in privacy contact.
 - Statutes cited sparingly, no section numbers beyond two total: Data Protection Act, 2012 (Act 843) — privacy "Who we are"; Payment Systems and Services Act, 2019 (Act 987) — terms "Subscriptions" (Paystack licensing). ETA 758/772 intentionally not named to keep plain-language tone.
 - No invented cloud region for Supabase — "cloud-hosted on Supabase" only.
 - VAT wording per brief: "excluding taxes that Ghanaian law requires; tax is added at checkout where it applies."

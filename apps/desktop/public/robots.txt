@@ -1,5 +1,5 @@
-# ScalPOS — https://pos.scalmint.com
-# Offline-first point of sale for Ghanaian shops.
+# ScalFin — https://pos.scalmint.com
+# Offline-first point of sale and personal finance manager.
 
 User-agent: *
 Allow: /

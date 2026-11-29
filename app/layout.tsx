@@ -5,11 +5,11 @@ import { ClerkGate } from "@/components/shell/clerk-gate";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ScalPOS — Point of sale for Ghanaian shops",
-  description: "Offline-first point of sale for Ghanaian retail",
-  applicationName: "ScalPOS",
+  title: "ScalFin — Business & Personal Finance",
+  description: "Offline-first POS and personal finance manager for Ghana",
+  applicationName: "ScalFin",
   manifest: "/manifest.json",
-  icons: [{ rel: "icon", url: "/icon-512.png", type: "image/png" }],
+  icons: [{ rel: "icon", url: "/favicon.png", type: "image/png" }],
 };
 
 export const viewport: Viewport = {

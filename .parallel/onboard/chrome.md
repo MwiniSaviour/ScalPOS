@@ -1,4 +1,4 @@
-# Nova POS — dark-mode system-chrome fix report (chrome agent)
+# ScalFin — dark-mode system-chrome fix report (chrome agent)
 
 ## Files changed
 

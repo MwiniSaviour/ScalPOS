@@ -54,7 +54,7 @@ export function OrgGate({ children }: { children: React.ReactNode }) {
           <p className="mt-2 text-sm text-muted">
             This account isn&apos;t linked to a shop yet. Pick your shop type, create it,
             and start your 7-day free trial ΓÇö everything works right here on the desktop,
-            and you can connect the ScalPOS app on your phone later with the same account.
+            and you can connect the ScalFin app on your phone later with the same account.
           </p>
           <div className="mt-5 grid w-full grid-cols-2 gap-2">
             {SHOP_TYPE_OPTIONS.map((option) => {

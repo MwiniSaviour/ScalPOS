@@ -320,7 +320,7 @@ export function ReferralModal({ onClose }: { onClose: () => void }) {
   return (
     <ModalShell title="Referral program" onClose={onClose}>
       <p className="text-sm leading-6 text-muted">
-        Share ScalPOS with other shops. When they subscribe with your referral code, you earn a
+        Share ScalFin with other shops. When they subscribe with your referral code, you earn a
         commission. Referred shops also get their own onboarding perks.
       </p>
       <button
@@ -455,7 +455,7 @@ export function DemoModal({ onClose }: { onClose: () => void }) {
   return (
     <ModalShell title="Demo mode" onClose={onClose}>
       <p className="text-sm leading-6 text-muted">
-        Explore ScalPOS with sample products, customers and sales inside a private demo workspace.
+        Explore ScalFin with sample products, customers and sales inside a private demo workspace.
         Nothing in this preview touches your real shop&apos;s data.
       </p>
       {error && <p className="mt-3 text-sm text-danger">{error}</p>}

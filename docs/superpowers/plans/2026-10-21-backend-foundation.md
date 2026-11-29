@@ -1,8 +1,8 @@
-# Nova POS — Backend Foundation (Multi-User Sync) Implementation Plan
+# ScalFin — Backend Foundation (Multi-User Sync) Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Add a durable, industry-standard backend (Supabase Postgres + RLS + Realtime + Storage) and rewire Nova POS to sync multi-user, multi-device, offline-first, with conflict resolution, while keeping the app fully usable with no network.
+**Goal:** Add a durable, industry-standard backend (Supabase Postgres + RLS + Realtime + Storage) and rewire ScalFin to sync multi-user, multi-device, offline-first, with conflict resolution, while keeping the app fully usable with no network.
 
 **Architecture:** (1) A standalone `backend/` folder with Supabase migrations + RLS + edge functions + a seed script + tests. (2) A `lib/sync/` module in the Next.js app that wraps the backend in an offline-first queue (outbox + idempotent writes + exponential backoff + realtime subscriptions), reusing the existing `lib/staff.ts` role model and `lib/store.ts` persist blob. (3) A small `lib/api/` typed client. The web app keeps its local-first data model; sync is additive and reversible (env flag `NEXT_PUBLIC_SYNC_ENABLED`).
 

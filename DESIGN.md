@@ -1,4 +1,4 @@
-# Nova POS — Visual & Component Language
+# ScalFin — Visual & Component Language
 
 Deep-charcoal fintech aesthetic, Ghana cedi (₵). Copy tone: plain, warm, exact. No lorem, no half-states.
 

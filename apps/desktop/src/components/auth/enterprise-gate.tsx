@@ -99,7 +99,7 @@ export function EnterpriseGate({ children }: { children: React.ReactNode }) {
             Desktop access is an Enterprise feature
           </h1>
           <p className="mt-2 text-sm text-muted">
-            Your current plan runs the ScalPOS app on a single Android device. Enterprise adds
+            Your current plan runs the ScalFin app on a single Android device. Enterprise adds
             this desktop dashboard, cloud sync, and staff access.
           </p>
           <Link href="/dashboard/billing" className="btn-primary mt-6 w-full">

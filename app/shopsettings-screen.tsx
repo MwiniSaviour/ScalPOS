@@ -209,7 +209,7 @@ export default function ShopSettingsScreen() {
         open={typeOpen}
         onClose={() => setTypeOpen(false)}
         height="auto"
-        title="What will you use ScalPOS for?"
+        title="What will you use ScalFin for?"
       >
         <BusinessTypePicker
           value={settings.businessType}

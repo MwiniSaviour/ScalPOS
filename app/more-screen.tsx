@@ -170,10 +170,10 @@ export default function MoreScreen() {
       return;
     }
     const url = affiliateShareUrl(affiliateCode);
-    const text = `Run your shop with ScalPOS. Use my referral code ${affiliateCode} when you subscribe.`;
+    const text = `Run your shop with ScalFin. Use my referral code ${affiliateCode} when you subscribe.`;
     try {
       const mod = await import("@capacitor/share");
-      await mod.Share.share({ title: "ScalPOS", text, url });
+      await mod.Share.share({ title: "ScalFin", text, url });
       toast("Invite shared", "ok");
     } catch {
       try {
@@ -404,7 +404,7 @@ export default function MoreScreen() {
             tone="accent"
             icon={<Gift className="size-[18px]" />}
             label="Refer and earn"
-            sub={affiliateCode ? `Your code: ${affiliateCode}` : "20% one-time per Nova POS subscription"}
+            sub={affiliateCode ? `Your code: ${affiliateCode}` : "20% one-time per ScalFin subscription"}
             onClick={openReferral}
           />
           <a
@@ -421,7 +421,7 @@ export default function MoreScreen() {
                 More apps
               </span>
               <span className="block truncate text-[14px] text-ink3">
-                Tools from the ScalPOS team
+                Tools from the ScalFin team
               </span>
             </span>
           </a>
@@ -592,7 +592,7 @@ export default function MoreScreen() {
         <div className="space-y-4 pb-2">
           <p className="text-[14px] leading-5 text-ink2">
             Earn <span className="font-semibold text-ink">20% one-time</span> when a shop
-            you refer subscribes to Nova POS.
+            you refer subscribes to ScalFin.
           </p>
           <Input
             label="Your affiliate code"

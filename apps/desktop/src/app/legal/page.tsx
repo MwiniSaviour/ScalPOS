@@ -8,7 +8,7 @@ const TABS: { id: LegalDocId; label: string }[] = [
 ]
 
 export const metadata = {
-  title: "Legal — ScalPOS",
+  title: "Legal — ScalFin",
 }
 
 export default async function LegalPage({
@@ -27,7 +27,7 @@ export default async function LegalPage({
       <div className="mx-auto max-w-3xl px-6 py-10">
         <div className="flex items-center justify-between gap-3">
           <Link href="/" className="text-lg font-bold text-foreground">
-            ScalPOS
+            ScalFin
           </Link>
           <Link href="/" className="text-sm font-medium text-muted hover:text-foreground">
             Back to site

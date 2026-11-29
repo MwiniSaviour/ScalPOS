@@ -1,4 +1,4 @@
--- 0001_init.sql — Nova POS baseline schema
+-- 0001_init.sql — ScalFin baseline schema
 -- Multi-tenant: every domain row carries org_id -> orgs(id).
 
 create extension if not exists "uuid-ossp";

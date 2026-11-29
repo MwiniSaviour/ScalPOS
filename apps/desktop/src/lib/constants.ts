@@ -1,6 +1,6 @@
 import type { NavItem } from "./types"
 
-export const APP_NAME = "ScalPOS"
+export const APP_NAME = "ScalFin"
 
 export const STOCK_THRESHOLD = 10
 

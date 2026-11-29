@@ -72,7 +72,7 @@ export default function PinScreen() {
         </div>
         <div>
           <h1 className="text-xl font-semibold text-foreground">
-            {stage === "set" ? "Create your desktop PIN" : stage === "recover" ? "Add a recovery question" : "Unlock ScalPOS"}
+            {stage === "set" ? "Create your desktop PIN" : stage === "recover" ? "Add a recovery question" : "Unlock ScalFin"}
           </h1>
           <p className="mt-1 text-sm text-muted">
             {stage === "set"

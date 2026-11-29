@@ -22,9 +22,9 @@ export const LAST_BACKUP_KEY = "nova-pos-last-backup";
 export const GSI_CLIENT_KEY = "nova-pos-gsi-clientid";
 export const DRIVE_TOKEN_KEY = "nova-pos-drive-token";
 export const DRIVE_FILE_KEY = "nova-pos-drive-fileid";
-export const BACKUP_FILENAME = "ScalPOS-backup.json";
+export const BACKUP_FILENAME = "ScalFin-backup.json";
 /** pre-rebrand file name — still accepted on restore */
-export const BACKUP_FILENAME_LEGACY = "NovaPOS-backup.json";
+export const BACKUP_FILENAME_LEGACY = "ScalFin-backup.json";
 export const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.file";
 
 /* Google Identity Services token client (no server backend) */
@@ -178,7 +178,7 @@ export function parseBackupText(text: string): BackupPreview {
     /* handled below */
   }
   if (!doc || doc.app !== "nova-pos" || !doc.data || typeof doc.data !== "object" || !doc.data.state) {
-    throw new Error("That file is not a ScalPOS backup");
+    throw new Error("That file is not a ScalFin backup");
   }
   const schemaVersion =
     typeof doc.schemaVersion === "number"
@@ -510,7 +510,7 @@ function multipartBlob(meta: string, payload: string, boundary: string): Blob {
   return new Blob([head, body], { type: `multipart/related; boundary=${boundary}` });
 }
 
-/** Create or update the single ScalPOS-backup.json in the user's Drive. */
+/** Create or update the single ScalFin-backup.json in the user's Drive. */
 export async function uploadDriveBackup(json: string): Promise<{ id: string; updated: boolean }> {
   const existing = await findDriveBackup();
   const boundary = `nova_pos_backup_${Date.now().toString(36)}`;
@@ -553,7 +553,7 @@ export async function saveBackupFile(json: string): Promise<"shared" | "download
       directory: Directory.Documents,
     });
     const { Share } = await import("@capacitor/share");
-    await Share.share({ title: "ScalPOS backup", url: write.uri, dialogTitle: "Save your backup" });
+    await Share.share({ title: "ScalFin backup", url: write.uri, dialogTitle: "Save your backup" });
     return "shared";
   }
   const blob = new Blob([json], { type: "application/json" });

@@ -32,7 +32,7 @@ export function UseCaseScreen() {
         </IconButton>
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-[22px]/7 font-bold tracking-[-0.02em] text-ink">
-            Set up ScalPOS
+            Set up ScalFin
           </h1>
           <p className="text-[13px] text-ink3">One choice, then a few details</p>
         </div>

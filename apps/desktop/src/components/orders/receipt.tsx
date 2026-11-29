@@ -27,7 +27,7 @@ export function OrderReceipt({
 }) {
   const due = dueOf(sale)
   const paid = paidOf(sale)
-  const name = settings?.shop_name?.trim() || "ScalPOS"
+  const name = settings?.shop_name?.trim() || "ScalFin"
   const when = new Date(sale.sale_date)
   const restaurant = settings?.business_type === "restaurant"
 
