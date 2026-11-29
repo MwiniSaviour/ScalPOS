@@ -7,6 +7,7 @@ import {
   CalendarDays,
   ChevronDown,
   ChevronRight,
+  Minus,
   PiggyBank,
   Plus,
   Settings2,
@@ -603,8 +604,18 @@ export default function SavingsScreen() {
           </span>
         }
         footer={
-          <Button block onClick={addMoney} icon={<Plus className="size-[18px]" />}>
-            Update
+          <Button
+            block
+            onClick={addMoney}
+            icon={
+              contributionMode === "add" ? (
+                <Plus className="size-[18px]" />
+              ) : (
+                <Minus className="size-[18px]" />
+              )
+            }
+          >
+            {contributionMode === "add" ? "Add money" : "Remove money"}
           </Button>
         }
       >
