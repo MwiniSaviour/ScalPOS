@@ -116,9 +116,9 @@ public class BluetoothHidPlugin extends Plugin {
                     hid = (BluetoothHidDevice) proxy;
                     BluetoothHidDeviceAppSdpSettings sdp =
                         new BluetoothHidDeviceAppSdpSettings(
-                            "Nova POS Scanner",
-                            "Barcode keyboard for Nova POS",
-                            "Nova POS",
+                            "ScalFin Scanner",
+                            "Barcode keyboard for ScalFin",
+                            "ScalFin",
                             (byte) 0x41,
                             KEYBOARD_DESCRIPTOR);
                     boolean ok = hid.registerApp(
