@@ -36,15 +36,26 @@ function TokenBridge() {
     void (async () => {
       const token = await provider()
       if (!token) return
-      const res = await bootstrapOrg(false, token)
-      if (res.status !== "ok") return
+      const res = await bootstrapOrg(false, token).catch(() => null)
+      const cached = (() => {
+        try {
+          const raw = window.localStorage.getItem("desk-pos-shop-v1")
+          const parsed = raw ? JSON.parse(raw) : null
+          if (parsed?.user_id !== userId || !parsed?.shop?.id) return null
+          return { id: parsed.shop.id as string, name: parsed.shop.name as string | undefined }
+        } catch {
+          return null
+        }
+      })()
+      const orgId = res?.status === "ok" ? res.orgId : cached?.id
+      if (!orgId) return
       const existing = readConnection()
-      if (existing?.org_id === res.orgId) return
+      if (existing?.org_id === orgId) return
       writeConnection({
-        org_id: res.orgId,
+        org_id: orgId,
         user_id: userId,
         access_token: token,
-        org_name: existing?.org_name,
+        org_name: existing?.org_name ?? cached?.name,
       })
       window.dispatchEvent(new Event(CONNECTION_CHANGE_EVENT))
     })().catch(() => {})

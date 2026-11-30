@@ -39,7 +39,7 @@ export function SyncBridge({ signedIn }: { signedIn: boolean }) {
       }
       await armSync(conn)
       if (cancelled) return
-      await Promise.all([drainOutbox(), pullAll(conn)])
+      await Promise.all([drainOutbox(), pullAll(conn, true)])
       if (!window.localStorage.getItem("nova-pos-onboarded")) {
         window.localStorage.setItem("nova-pos-onboarded", "1")
       }

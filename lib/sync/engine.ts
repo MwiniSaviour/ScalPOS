@@ -41,6 +41,7 @@ import { cloudAccessAllowed } from "../entitlement";
 import { CLOUD_IMAGE_PREFIX, rememberCloudImage } from "../image-refs";
 import { getImageBlob, isLocalImageRef } from "../image-store";
 import type { Op } from "./types";
+import { mayPull } from "./pull-policy";
 import { pullSettings } from "./settings";
 import { businessKey } from "../businesses";
 
@@ -1171,9 +1172,9 @@ function mergeLocal<T extends { id: string } & Record<string, unknown>>(table: T
 
 // ---- pull ------------------------------------------------------------------
 
-export async function pullAll(conn: SyncConnection): Promise<number> {
+export async function pullAll(conn: SyncConnection, force = false): Promise<number> {
   if (isDemoMode()) return 0;
-  if (!cloudAccessAllowed()) return 0;
+  if (!mayPull(force, cloudAccessAllowed())) return 0;
   const c = await sb();
   if (!c) return 0;
   let count = 0;
