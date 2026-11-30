@@ -304,7 +304,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: "faq-5",
     q: "How does billing work across multiple apps?",
-    a: "Every app starts with a 7-day free trial, with no card needed. Each business or personal finance app has its own subscription, so you only pay for the apps you use. Standard is ₵120/year (₵10/month) and Enterprise is ₵360/year (₵30/month), billed yearly via Paystack in Ghana cedis. Renewal can be Manual (default) or Auto-renew.",
+    a: "Every app starts with a 7-day free trial, with no card needed. Each business or personal finance app has its own subscription, so you only pay for the apps you use. Standard is ₵120/year (₵10/month) and Enterprise is ₵360/year (₵30/month), billed yearly via Paystack  cedis. Renewal can be Manual (default) or Auto-renew.",
   },
   {
     id: "faq-6",

@@ -1,7 +1,7 @@
 {
   "name": "ScalFin \u2014 Business & Personal Finance",
   "short_name": "ScalFin",
-  "description": "Offline-first point of sale and personal finance manager for Ghana",
+  "description": "Offline-first point of sale and personal finance manager for everyone",
   "id": "pos",
   "start_url": "/",
   "display": "standalone",

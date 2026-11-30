@@ -75,7 +75,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
         body: [
           "Every new app receives a seven-day free trial. The standard plan is GHS 120 per year and the enterprise plan is GHS 360 per year. Each app is subscribed separately; a paid business app does not pay for another app unless that app is separately subscribed.",
           "Enterprise includes team accounts, cloud sync, backup and recovery, cross-device access and desktop access where available. The standard plan covers a single owner and offline register use. Full plan details are shown in the app and in the Subscription and Refund Policy, which forms part of these terms.",
-          "Payments are processed by Paystack, a licensed payment service provider. Subscriptions are paid once for twelve months and do not renew automatically. You decide whether to renew. Prices shown exclude taxes that Ghanaian law requires, and any applicable tax is added at checkout.",
+          "Payments are processed by Paystack, a licensed payment service provider. Subscriptions are paid once for twelve months and do not renew automatically. You decide whether to renew. Prices shown exclude taxes that applicable law requires, and any applicable tax is added at checkout.",
         ],
       },
       {
@@ -274,7 +274,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
       {
         heading: "Billing and payment",
         body: [
-          "Payment is processed once by Paystack for a twelve-month period. We do not store card numbers, card PINs or mobile money PINs. Prices shown exclude taxes that Ghanaian law requires; applicable tax is added at checkout.",
+          "Payment is processed once by Paystack for a twelve-month period. We do not store card numbers, card PINs or mobile money PINs. Prices shown exclude taxes that applicable law requires; applicable tax is added at checkout.",
           "There is no automatic renewal. When the period is nearing its end, the app may remind you, and you decide whether to pay again. If you do not renew, paid cloud features stop at expiry and the app may be locked until renewal.",
         ],
       },

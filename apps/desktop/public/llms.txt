@@ -1,13 +1,17 @@
 # ScalFin
 
-> ScalFin is an offline-first app by ScalMint for Ghanaian businesses and personal
-> finances. On mobile it runs a point-of-sale register, inventory, customer credit
-> ledger, staff roles, reports, and personal finance tools for funds, expenses,
-> budgets and savings goals. The desktop application is for business and
-> point-of-sale use only. One account can hold multiple businesses or apps; each
-> has its own subscription and isolated data. Cloud sync is optional, and payments
-> are recorded against a built-in ledger (Cash, MTN MoMo, Telecel Cash, Card,
-> split tenders, customer credit). Yearly plans are billed through Paystack.
+> ScalFin is an offline-first business and personal finance app by ScalMint.
+> The mobile app includes a point-of-sale register, inventory, customer credit,
+> staff roles, reports, and personal finance tools for funds, expenses, budgets
+> and savings goals. The desktop app is for business and point-of-sale use.
+> One account can hold multiple business or finance apps; each has its own
+> subscription and isolated data. Cloud sync is optional. Payments are recorded
+> in a built-in ledger (Cash, MTN MoMo, Telecel Cash, Card, split tenders,
+> customer credit). Yearly plans are billed through Paystack.
+>
+> ScalFin is the current name of the product previously called ScalPOS.
+> Get the mobile app at https://play.google.com/store/apps/details?id=com.scalmint.pos
+> and the web app at https://pos.scalmint.com.
 
 ## Product
 

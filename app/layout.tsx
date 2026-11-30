@@ -6,10 +6,17 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "ScalFin — Business & Personal Finance",
-  description: "Offline-first POS and personal finance manager for Ghana",
+  description: "Offline-first POS and personal finance manager for everyone",
   applicationName: "ScalFin",
   manifest: "/manifest.json",
   icons: [{ rel: "icon", url: "/favicon.png", type: "image/png" }],
+  keywords: [
+    "ScalFin", "ScalPOS", "point of sale", "POS", "personal finance", "budgeting",
+    "savings goals", "offline-first", "barcode scanning", "receipts", "inventory",
+  ],
+  alternates: { canonical: "/" },
+  other: { "llms-txt": "/llms.txt" },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {

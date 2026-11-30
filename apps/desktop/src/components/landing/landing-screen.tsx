@@ -428,8 +428,8 @@ export default function LandingScreen() {
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-slate-200/85 sm:text-base">
-            ScalFin is an offline-first point of sale and business app, with
-            personal finance on mobile. Run retail, pharmacy, restaurant, or
+            ScalFin, formerly ScalPOS, is an offline-first point of sale and
+            business app, with personal finance on mobile. Run retail, pharmacy, restaurant, or
             salon work alongside your funds, expenses, budgets, and savings
             goals. Each app has its own subscription and isolated data.
           </p>
@@ -843,7 +843,7 @@ export default function LandingScreen() {
               <p className="mt-2 text-base text-ink2">
                 Every app starts with a 7-day free trial — no card needed.
                 Each business or personal finance app has its own subscription,
-                and plans bill yearly via Paystack in Ghana cedis.
+                and plans bill yearly via Paystack  cedis.
               </p>
             </div>
 
