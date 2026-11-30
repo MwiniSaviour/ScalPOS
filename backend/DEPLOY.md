@@ -11,8 +11,7 @@ powers multi-user/multi-device sync, team roles, and cloud backup.
 1. Sign in at <https://supabase.com/dashboard> → **New project**
    - Name: `nova-pos`
    - Database password: save it in your password manager
-   - Region: pick the closest to your users (e.g. `Europe-West 1` for Ghana — Accra users
-     are usually served best by EU/Africa regions)
+   - Region: pick the region closest to your users
 2. Wait for the project to finish provisioning (~1 minute).
 
 ## 2. Install the Supabase CLI (done once)

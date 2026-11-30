@@ -29,9 +29,6 @@ export const metadata: Metadata = {
     title: "ScalFin",
     statusBarStyle: "black-translucent",
   },
-  other: {
-    "mobile-web-app-capable": "yes",
-  },
   openGraph: {
     type: "website",
     siteName: "ScalFin",
@@ -52,8 +49,17 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "ScalFin — Business & Personal Finance",
     description:
-      "Offline-first point of sale and personal finance manager for Ghana.",
+      "Offline-first point of sale and personal finance manager for everyone.",
     images: ["/icon-512-app.png"],
+  },
+  keywords: [
+    "ScalFin", "ScalPOS", "point of sale", "POS", "personal finance", "budgeting",
+    "savings goals", "offline-first", "barcode scanning", "receipts", "inventory",
+  ],
+  alternates: { canonical: "/" },
+  other: {
+    "mobile-web-app-capable": "yes",
+    "llms-txt": "/llms.txt",
   },
   robots: {
     index: true,
