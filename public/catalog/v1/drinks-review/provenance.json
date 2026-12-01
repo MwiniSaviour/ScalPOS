@@ -1,0 +1,1273 @@
+{
+  "reviewedAt": "2026-12-01",
+  "scope": "Reviewed drink rows only; unrelated retail goods unchanged.",
+  "limitations": [
+    "Public retailer images, not licensed manufacturer assets.",
+    "Latest packaging and Ghana-wide popularity not independently established.",
+    "Cached search previews may be lower resolution than published source images; padding to 600px does not create detail.",
+    "Stock and quotes are observations, not confirmed local distributor stock/cost.",
+    "Installer and catalogue version unchanged; existing shops are not automatically modified."
+  ],
+  "products": [
+    {
+      "catalogId": "retail-provision",
+      "sku": "GH-PROV-0001",
+      "name": "Coca-Cola 300ml PET",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 6.96,
+        "currency": "GHS",
+        "quotedUnit": "300ml",
+        "source": "https://konzoom.shop/products/melcom-coca-colacoke-pet-300ml",
+        "observedAt": "2026-12-01",
+        "availability": "Back soon / out of stock",
+        "note": "Online asking price, not a supplier cost or guaranteed transaction price."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 1,
+      "image": {
+        "file": "images/GH-PROV-0001.webp",
+        "sourcePage": "https://konzoom.shop/products/melcom-coca-colacoke-pet-300ml",
+        "sourceImageUrl": "https://konzoom.shop/cdn/shop/files/95402a_uaRyA0O_1946x.webp?v=1785423090",
+        "retrieval": "existing repository asset",
+        "sourceDimensions": [
+          450,
+          450
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "93b45cc7b653a6b7afd4a1b0fe23098edad5cad3420492507577014cbb527619",
+        "sourceSha256": "55d466f9d989f936e30f4399c22c84cf8daec565cb2f47c04d2200fa6eaca256",
+        "depiction": "single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": ""
+    },
+    {
+      "catalogId": "retail-provision",
+      "sku": "GH-PROV-0002",
+      "name": "Fanta Orange 300ml PET",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 6.96,
+        "currency": "GHS",
+        "quotedUnit": "300ml",
+        "source": "https://konzoom.shop/products/melcom-fanta-orange-pet-300ml",
+        "observedAt": "2026-12-01",
+        "availability": "Back soon / out of stock",
+        "note": "Online asking price, not a supplier cost or guaranteed transaction price."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 1,
+      "image": {
+        "file": "images/GH-PROV-0002.webp",
+        "sourcePage": "https://konzoom.shop/products/melcom-fanta-orange-pet-300ml",
+        "sourceImageUrl": "https://konzoom.shop/cdn/shop/files/95404a_Hl4wAjW_1946x.webp?v=1785423092",
+        "retrieval": "existing repository asset",
+        "sourceDimensions": [
+          450,
+          450
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "b2a8de0f4f098ad1bb462b1bbb46ef48fdda979be7fe13c97974c0d83b93a980",
+        "sourceSha256": "26200691f745b4338ab4a015293b404f2e150db2389cbbe5e8bc9a670b3c6ad1",
+        "depiction": "single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": ""
+    },
+    {
+      "catalogId": "retail-provision",
+      "sku": "GH-PROV-0003",
+      "name": "Sprite 330ml Can",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 10.04,
+        "currency": "GHS",
+        "quotedUnit": "330ml",
+        "source": "https://konzoom.shop/products/melcom-sprite-can-330ml",
+        "observedAt": "2026-12-01",
+        "availability": "Back soon / out of stock",
+        "note": "Online asking price, not a supplier cost or guaranteed transaction price."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 1,
+      "image": {
+        "file": "images/GH-PROV-0003.webp",
+        "sourcePage": "https://konzoom.shop/products/melcom-sprite-can-330ml",
+        "sourceImageUrl": "https://konzoom.shop/cdn/shop/files/X807a_1946x.webp?v=1785423466",
+        "retrieval": "existing repository asset",
+        "sourceDimensions": [
+          450,
+          450
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "ee64876ba67053b03e51476d0b80ce09a9b55cdee0cd07dffd43306709fa4d1d",
+        "sourceSha256": "a5172146e138e4458991ce6ead80da612efea7804c966d2ec7b12616ded491fe",
+        "depiction": "single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": ""
+    },
+    {
+      "catalogId": "retail-provision",
+      "sku": "GH-PROV-0004",
+      "name": "Coca-Cola 330ml Can",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 9.32,
+        "currency": "GHS",
+        "quotedUnit": "330ml",
+        "source": "https://konzoom.shop/products/melcom-coca-colacoke-330ml",
+        "observedAt": "2026-12-01",
+        "availability": "Back soon / out of stock",
+        "note": "Online asking price, not a supplier cost or guaranteed transaction price."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 1,
+      "image": {
+        "file": "images/GH-PROV-0004.webp",
+        "sourcePage": "https://konzoom.shop/products/melcom-coca-colacoke-330ml",
+        "sourceImageUrl": "https://konzoom.shop/cdn/shop/files/X584a_1946x.webp?v=1785423203",
+        "retrieval": "existing repository asset",
+        "sourceDimensions": [
+          450,
+          450
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "ca67e2465c33a26dc22e709b7de1d89673ecef7098948ed6abdeae235e05539f",
+        "sourceSha256": "7c9852e9c2b2cac3d5bf6a77efe77c1396294f34ac51c463486e53661729f081",
+        "depiction": "single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": ""
+    },
+    {
+      "catalogId": "retail-provision",
+      "sku": "GH-PROV-0005",
+      "name": "Malta Guinness 330ml PET",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 11.22,
+        "currency": "GHS",
+        "quotedUnit": "330ml",
+        "source": "https://konzoom.shop/products/melcom-malta-guinness-pet-330ml",
+        "observedAt": "2026-12-01",
+        "availability": "Back soon / out of stock",
+        "note": "Online asking price, not a supplier cost or guaranteed transaction price."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 1,
+      "image": {
+        "file": "images/GH-PROV-0005.webp",
+        "sourcePage": "https://konzoom.shop/products/melcom-malta-guinness-pet-330ml",
+        "sourceImageUrl": "https://konzoom.shop/cdn/shop/files/67737a_1946x.webp?v=1785423245",
+        "retrieval": "existing repository asset",
+        "sourceDimensions": [
+          450,
+          450
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "1e7317f6570dd5b2cf6bca1284463ef0638df37746f9817974b28d805e301aaf",
+        "sourceSha256": "f17562de637e8132f98ef421ff790ae675845968a1a859e9ccff8d61d6a9fa56",
+        "depiction": "single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": ""
+    },
+    {
+      "catalogId": "retail-provision",
+      "sku": "GH-PROV-0006",
+      "name": "Malta Guinness 330ml Can",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 13.64,
+        "currency": "GHS",
+        "quotedUnit": "330ml",
+        "source": "https://konzoom.shop/products/melcom-malta-guinness-can-330ml",
+        "observedAt": "2026-12-01",
+        "availability": "Back soon / out of stock",
+        "note": "Online asking price, not a supplier cost or guaranteed transaction price."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 1,
+      "image": {
+        "file": "images/GH-PROV-0006.webp",
+        "sourcePage": "https://konzoom.shop/products/melcom-malta-guinness-can-330ml",
+        "sourceImageUrl": "https://konzoom.shop/cdn/shop/files/D997a_1946x.webp?v=1785423295",
+        "retrieval": "existing repository asset",
+        "sourceDimensions": [
+          450,
+          450
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "f716779810bd42b6087de30ec00451ab3d35ff62186dc36a6550c7c2fba4b480",
+        "sourceSha256": "a1f5dd873ae0628df1483912e5cc6829ea12bf919d2633ad7f6a14ce1b65fefb",
+        "depiction": "single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": ""
+    },
+    {
+      "catalogId": "retail-provision",
+      "sku": "GH-PROV-0008",
+      "name": "Club Lager Premium 330ml",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 15.89,
+        "currency": "GHS",
+        "quotedUnit": "330ml",
+        "source": "https://konzoom.shop/products/melcom-club-lager-premium-mini-beer-330ml",
+        "observedAt": "2026-12-01",
+        "availability": "Back soon / out of stock",
+        "note": "Online asking price, not a supplier cost or guaranteed transaction price."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 1,
+      "image": {
+        "file": "images/GH-PROV-0008.webp",
+        "sourcePage": "https://www.amoragh.com/products/club-lager-premium-mini-beer-330ml-24-pack",
+        "sourceImageUrl": "https://www.amoragh.com/storage/products/grocery/beverages/club-larger-mini-beer.jpg",
+        "retrieval": "image-search cached preview; full-size source not downloadable in this environment",
+        "sourceDimensions": [
+          1080,
+          1080
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "8908ff36c35fdca40fd4bfd93493ca6b7f8508eaafd31ea1be38826153f0f082",
+        "sourceSha256": "f2f90cda8b040e5a83c6d65bd29671d35fc3c812424b76dc97b69444621a7265",
+        "depiction": "single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": ""
+    },
+    {
+      "catalogId": "retail-provision",
+      "sku": "GH-PROV-0009",
+      "name": "Ceres Orange Juice 1L",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 38.33,
+        "currency": "GHS",
+        "quotedUnit": "1L",
+        "source": "https://konzoom.shop/products/ceres-fruit-juice-orange",
+        "observedAt": "2026-12-01",
+        "availability": "Back soon / out of stock",
+        "note": "Online asking price, not a supplier cost or guaranteed transaction price."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 1,
+      "image": {
+        "file": "images/GH-PROV-0009.webp",
+        "sourcePage": "https://konzoom.shop/products/ceres-fruit-juice-orange",
+        "sourceImageUrl": "https://konzoom.shop/cdn/shop/products/ceres-orange_1946x.jpg?v=1640172698",
+        "retrieval": "existing repository asset",
+        "sourceDimensions": [
+          562,
+          757
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "460e5ed5a0d036aeee173a23453c367d15e7360fa887d00cc1a8db80f572630b",
+        "sourceSha256": "5840d14a85a81489059a5f6b07ef8be259d60fb3616209d7c1f897bbb83469ac",
+        "depiction": "single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": ""
+    },
+    {
+      "catalogId": "retail-provision",
+      "sku": "GH-PROV-0010",
+      "name": "Bullet Energy Drink 250ml",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 12.61,
+        "currency": "GHS",
+        "quotedUnit": "250ml",
+        "source": "https://konzoom.shop/products/melcom-bullet-energy-drink-original-250ml",
+        "observedAt": "2026-12-01",
+        "availability": "Back soon / out of stock",
+        "note": "Online asking price, not a supplier cost or guaranteed transaction price."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 1,
+      "image": {
+        "file": "images/GH-PROV-0010.webp",
+        "sourcePage": "https://konzoom.shop/products/melcom-bullet-energy-drink-original-250ml",
+        "sourceImageUrl": "https://konzoom.shop/cdn/shop/files/N037a_1445x.webp?v=1785423179",
+        "retrieval": "image-search cached preview; full-size source not downloadable in this environment",
+        "sourceDimensions": [
+          450,
+          450
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "f88e2c48cb558cf5c404bd9c3d238f728bdb76b7010162ddf0655fd5574546d8",
+        "sourceSha256": "e7a2c97085193dc7d39676357891e2593988a7cbc403ba4f177b94fa640fae0d",
+        "depiction": "single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": ""
+    },
+    {
+      "catalogId": "retail-provision",
+      "sku": "GH-PROV-0011",
+      "name": "Nero Prime Water 750ml",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 2.53,
+        "currency": "GHS",
+        "quotedUnit": "750ml",
+        "source": "https://konzoom.shop/products/melcom-nero-prime-water-750ml",
+        "observedAt": "2026-12-01",
+        "availability": "Back soon / out of stock",
+        "note": "Online asking price, not a supplier cost or guaranteed transaction price."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 1,
+      "image": {
+        "file": "images/GH-PROV-0011.webp",
+        "sourcePage": "https://konzoom.shop/products/melcom-nero-prime-water-750ml",
+        "sourceImageUrl": "https://konzoom.shop/cdn/shop/files/184368_1946x.webp?v=1785423415",
+        "retrieval": "existing repository asset",
+        "sourceDimensions": [
+          450,
+          450
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "7a4703bf67724fe1ca3b77b587ef3829b6329cf439af40a70556a55484df4033",
+        "sourceSha256": "a00c027346137b77e163922a453b5c7df9a412bd8222b805e8681758bac0bfc2",
+        "depiction": "single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": ""
+    },
+    {
+      "catalogId": "retail-wholesale",
+      "sku": "GH-WHO-0001",
+      "name": "Coca-Cola 300ml PET 12-Pack",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 74,
+        "currency": "GHS",
+        "quotedUnit": "12 x 300ml",
+        "source": "https://jiji.com.gh/accra-metropolitan/meals-and-drinks/coca-cola-coke-pet-300ml-12-pack-wholesale-A31EUaDBaMSJ5Qjbr1qEymHK.html",
+        "observedAt": "2026-12-01",
+        "availability": "Available listing; stock not independently confirmed",
+        "note": "Marketplace asking price, not an official distributor tariff."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 12,
+      "image": {
+        "file": "images/GH-WHO-0001.webp",
+        "sourcePage": "https://konzoom.shop/products/melcom-coca-colacoke-pet-300ml",
+        "sourceImageUrl": "https://konzoom.shop/cdn/shop/files/95402a_uaRyA0O_1946x.webp?v=1785423090",
+        "retrieval": "existing repository asset",
+        "sourceDimensions": [
+          450,
+          450
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "93b45cc7b653a6b7afd4a1b0fe23098edad5cad3420492507577014cbb527619",
+        "sourceSha256": "55d466f9d989f936e30f4399c22c84cf8daec565cb2f47c04d2200fa6eaca256",
+        "depiction": "representative single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": "Marketplace asking price, not an official distributor tariff."
+    },
+    {
+      "catalogId": "retail-wholesale",
+      "sku": "GH-WHO-0002",
+      "name": "Coca-Cola 330ml Can 24-Pack Carton",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 240,
+        "currency": "GHS",
+        "quotedUnit": "24 x 330ml",
+        "source": "https://jiji.com.gh/accra-metropolitan/meals-and-drinks/coca-cola-330ml-can-iconic-refreshing-taste-for-24-pack-wholesale-A5V62DqF2NfOahHyusel4PZd.html",
+        "observedAt": "2026-12-01",
+        "availability": "Available listing; stock not independently confirmed",
+        "note": "Marketplace asking price, not an official distributor tariff."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 24,
+      "image": {
+        "file": "images/GH-WHO-0002.webp",
+        "sourcePage": "https://konzoom.shop/products/melcom-coca-colacoke-330ml",
+        "sourceImageUrl": "https://konzoom.shop/cdn/shop/files/X584a_1946x.webp?v=1785423203",
+        "retrieval": "existing repository asset",
+        "sourceDimensions": [
+          450,
+          450
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "ca67e2465c33a26dc22e709b7de1d89673ecef7098948ed6abdeae235e05539f",
+        "sourceSha256": "7c9852e9c2b2cac3d5bf6a77efe77c1396294f34ac51c463486e53661729f081",
+        "depiction": "representative single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": "Marketplace asking price, not an official distributor tariff."
+    },
+    {
+      "catalogId": "retail-wholesale",
+      "sku": "GH-WHO-0004",
+      "name": "Coca-Cola 1.5L 6-Pack Carton",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 145,
+        "currency": "GHS",
+        "quotedUnit": "6 x 1.5L",
+        "source": "https://jiji.com.gh/east-legon/meals-and-drinks/coke-1-5lx6-68GRJnQF3Xpy68AiD8LoWYKy.html",
+        "observedAt": "2026-12-01",
+        "availability": "Available listing; stock not independently confirmed",
+        "note": "Marketplace asking price, not an official distributor tariff."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 6,
+      "image": {
+        "file": "images/GH-WHO-0004.webp",
+        "sourcePage": "https://konzoom.shop/products/coca-cola-original-taste-1-5l",
+        "sourceImageUrl": "https://konzoom.shop/cdn/shop/products/20221224_230821_0000_1445x.jpg?v=1672146487",
+        "retrieval": "image-search cached preview; full-size source not downloadable in this environment",
+        "sourceDimensions": [
+          1024,
+          1024
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "9fa3a63eb9b533a250568f244de4608684eeac410f20cc58c11d108ee714060d",
+        "sourceSha256": "e78b43639784374ec75111568ff659c945c56789fb52ad61d6671806aa0a158e",
+        "depiction": "representative single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": "Marketplace asking price, not an official distributor tariff."
+    },
+    {
+      "catalogId": "retail-wholesale",
+      "sku": "GH-WHO-0005",
+      "name": "Sprite 330ml Can 24-Pack Carton",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 240,
+        "currency": "GHS",
+        "quotedUnit": "24 x 330ml",
+        "source": "https://jiji.com.gh/accra-metropolitan/meals-and-drinks/sprite-330ml-can-crisp-lemon-lime-flavor-for-24-pack-wholesale-tB2HOUzEFCZxDSYRYm5UeJHC.html",
+        "observedAt": "2026-12-01",
+        "availability": "Available listing; stock not independently confirmed",
+        "note": "Marketplace asking price, not an official distributor tariff."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 24,
+      "image": {
+        "file": "images/GH-WHO-0005.webp",
+        "sourcePage": "https://konzoom.shop/products/melcom-sprite-can-330ml",
+        "sourceImageUrl": "https://konzoom.shop/cdn/shop/files/X807a_1946x.webp?v=1785423466",
+        "retrieval": "existing repository asset",
+        "sourceDimensions": [
+          450,
+          450
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "ee64876ba67053b03e51476d0b80ce09a9b55cdee0cd07dffd43306709fa4d1d",
+        "sourceSha256": "a5172146e138e4458991ce6ead80da612efea7804c966d2ec7b12616ded491fe",
+        "depiction": "representative single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": "Marketplace asking price, not an official distributor tariff."
+    },
+    {
+      "catalogId": "retail-wholesale",
+      "sku": "GH-WHO-0009",
+      "name": "Fanta Orange 330ml Can 24-Pack Case",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 330,
+        "currency": "GHS",
+        "quotedUnit": "24 x 330ml",
+        "source": "https://jiji.com.gh/accra-metropolitan/meals-and-drinks/fanta-orange-24x330ml-jMYdswEFaGL2pnYqpC9KTWfL.html",
+        "observedAt": "2026-12-01",
+        "availability": "Available listing; stock not independently confirmed",
+        "note": "Marketplace asking price, not an official distributor tariff."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 24,
+      "image": {
+        "file": "images/GH-WHO-0009.webp",
+        "sourcePage": "https://jiji.com.gh/accra-metropolitan/meals-and-drinks/fanta-orange-24x330ml-jMYdswEFaGL2pnYqpC9KTWfL.html",
+        "sourceImageUrl": "https://pictures-ghana.jijistatic.net/61831790_MTYwMC02ODktZDNkZTY3NTcyZS0x.webp",
+        "retrieval": "existing repository asset",
+        "sourceDimensions": [
+          620,
+          267
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "558339ed24a24f6437dc5231dffd7f2cecc3d7d0de8ec94bc1cda28783ac48ef",
+        "sourceSha256": "3b3bfa34f066a86fdd8f8a56b334aa58ff6b37e5675e171a857add099a5b1a87",
+        "depiction": "outer pack",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": "Marketplace asking price, not an official distributor tariff."
+    },
+    {
+      "catalogId": "retail-wholesale",
+      "sku": "GH-WHO-0010",
+      "name": "Malta Guinness 330ml Can 12-Pack",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 134,
+        "currency": "GHS",
+        "quotedUnit": "12 x 330ml",
+        "source": "https://jiji.com.gh/accra-metropolitan/meals-and-drinks/malta-guinness-330ml-can-malt-non-alcoholic-malt-12-pack-wholesale-mkAiOPpdc6BRG1a6RtaLTMDH.html",
+        "observedAt": "2026-12-01",
+        "availability": "Available listing; stock not independently confirmed",
+        "note": "Marketplace asking price, not an official distributor tariff."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 12,
+      "image": {
+        "file": "images/GH-WHO-0010.webp",
+        "sourcePage": "https://konzoom.shop/products/melcom-malta-guinness-can-330ml",
+        "sourceImageUrl": "https://konzoom.shop/cdn/shop/files/D997a_1946x.webp?v=1785423295",
+        "retrieval": "existing repository asset",
+        "sourceDimensions": [
+          450,
+          450
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "f716779810bd42b6087de30ec00451ab3d35ff62186dc36a6550c7c2fba4b480",
+        "sourceSha256": "a1f5dd873ae0628df1483912e5cc6829ea12bf919d2633ad7f6a14ce1b65fefb",
+        "depiction": "representative single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": "Marketplace asking price, not an official distributor tariff."
+    },
+    {
+      "catalogId": "retail-wholesale",
+      "sku": "GH-WHO-0011",
+      "name": "Malta Guinness 330ml Can 24-Pack",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 245,
+        "currency": "GHS",
+        "quotedUnit": "24 x 330ml",
+        "source": "https://jiji.com.gh/east-legon/meals-and-drinks/guinness-malt-can-24-in-a-pack-kPg7rdMnF0UhcRTHW05osCOz.html",
+        "observedAt": "2026-12-01",
+        "availability": "Available listing; stock not independently confirmed",
+        "note": "Marketplace asking price, not an official distributor tariff."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 24,
+      "image": {
+        "file": "images/GH-WHO-0011.webp",
+        "sourcePage": "https://ghanaprovisions.com/products/24-pack-malta-guinness-can24-x-330ml",
+        "sourceImageUrl": "https://ghanaprovisions.com/cdn/shop/products/malta-guinness-can_large.jpg?v=1632394467",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "sourceDimensions": [
+          480,
+          480
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "99958484c7febfecf4de21f552d7619eba917f53103d53294c900d0452bbd64c",
+        "sourceSha256": "e0c5d4f660ef7966753cf264bab38536cb6459876e1950700fe771bd8e31c8f0",
+        "depiction": "outer pack",
+        "review": "Visually reviewed wrapped multipack; source confirms exact named pack count/volume. Latest manufacturer label not certified.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle.",
+        "packAssetId": "GH-PACK-0013"
+      },
+      "notes": "Marketplace asking price, not an official distributor tariff."
+    },
+    {
+      "catalogId": "retail-wholesale",
+      "sku": "GH-WHO-0012",
+      "name": "Beta Malt 330ml 12-Pack",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 120,
+        "currency": "GHS",
+        "quotedUnit": "12 x 330ml",
+        "source": "https://www.amoragh.com/products/beta-malt-330ml-12-pack",
+        "observedAt": "2026-12-01",
+        "availability": "Available listing; stock not independently confirmed",
+        "note": "Amora lists GHS120; GhFruit separately lists GHS95 for 12 x 330ml. No blended or derived price."
+      },
+      "sellerSku": "PROD-12P",
+      "barcode": null,
+      "packCount": 12,
+      "image": {
+        "file": "images/GH-WHO-0012.webp",
+        "sourcePage": "https://www.amoragh.com/products/beta-malt-330ml-12-pack",
+        "sourceImageUrl": "https://www.amoragh.com/storage/products/grocery/beverages/beta-malt.jpg",
+        "retrieval": "image-search cached preview; full-size source not downloadable in this environment",
+        "sourceDimensions": [
+          1080,
+          1080
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "8d965afd2e9170538a27b829fd70759c5cb2b3c4401b3988b75bf86bda13d50a",
+        "sourceSha256": "e2df2f7b86f529484793355eafecd07c9f6208967384a5c28dcf3eecb3b8ab30",
+        "depiction": "representative single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": "Amora lists GHS120; GhFruit separately lists GHS95 for 12 x 330ml. No blended or derived price.",
+      "alternatePriceObservations": [
+        {
+          "price": 95,
+          "currency": "GHS",
+          "quotedUnit": "12 x 330ml",
+          "source": "https://ghfruit.com/product/beta-malt-330ml-pack-of-12/",
+          "observedAt": "2026-12-01",
+          "note": "Different retailer asking price; not averaged."
+        }
+      ]
+    },
+    {
+      "catalogId": "retail-provision",
+      "sku": "GH-PROV-0101",
+      "name": "Voltic Natural Mineral Water 500ml",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 2.53,
+        "currency": "GHS",
+        "quotedUnit": "500ml",
+        "source": "https://konzoom.shop/products/melcom-voltic-mineral-water-500ml",
+        "observedAt": "2026-12-01",
+        "availability": "Back soon / out of stock",
+        "note": "Online asking price, not a supplier cost or guaranteed transaction price."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 1,
+      "image": {
+        "file": "images/GH-PROV-0101.webp",
+        "sourcePage": "https://konzoom.shop/products/melcom-voltic-mineral-water-500ml",
+        "sourceImageUrl": "https://konzoom.shop/cdn/shop/files/91194_1445x.webp?v=1785423523",
+        "retrieval": "image-search cached preview; full-size source not downloadable in this environment",
+        "sourceDimensions": [
+          450,
+          450
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "c3c633e2b813a64bd4ce6b863f33639b328df785db2f9df0775695fb8805c55b",
+        "sourceSha256": "5a8bf73651ffa2ef425423e72cf571c98c8caf08b5abe0430bc2d83b7320ee41",
+        "depiction": "single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": ""
+    },
+    {
+      "catalogId": "retail-provision",
+      "sku": "GH-PROV-0102",
+      "name": "Voltic Natural Mineral Water 750ml",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 3.25,
+        "currency": "GHS",
+        "quotedUnit": "750ml",
+        "source": "https://konzoom.shop/products/melcom-voltic-mineral-water-750ml",
+        "observedAt": "2026-12-01",
+        "availability": "Back soon / out of stock",
+        "note": "Online asking price, not a supplier cost or guaranteed transaction price."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 1,
+      "image": {
+        "file": "images/GH-PROV-0102.webp",
+        "sourcePage": "https://melcom.com/voltic-mineral-water-750ml.html",
+        "sourceImageUrl": "https://melcom.com/media/catalog/product/cache/d0e1b0d5c74d14bfa9f7dd43ec52d082/6/0/60853_3_.png",
+        "retrieval": "image-search cached preview; full-size source not downloadable in this environment",
+        "sourceDimensions": [
+          600,
+          600
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "22b75eab2df1f692b4e2853d1fc88d183a6064dba3543f0d8ccdc5abff0b5326",
+        "sourceSha256": "8952fcaba4a071f44a57bb980f84504559fb443affd9dd4b47835ca121289e75",
+        "depiction": "single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": ""
+    },
+    {
+      "catalogId": "retail-provision",
+      "sku": "GH-PROV-0103",
+      "name": "Voltic Natural Mineral Water 1.5L",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 6.34,
+        "currency": "GHS",
+        "quotedUnit": "1.5L",
+        "source": "https://konzoom.shop/products/melcom-voltic-mineral-water-1-5ltr",
+        "observedAt": "2026-12-01",
+        "availability": "Back soon / out of stock",
+        "note": "Online asking price, not a supplier cost or guaranteed transaction price."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 1,
+      "image": {
+        "file": "images/GH-PROV-0103.webp",
+        "sourcePage": "https://konzoom.shop/products/voltic-mineral-drinking-water",
+        "sourceImageUrl": "https://konzoom.shop/cdn/shop/files/voltic_1.5l_357f4275-6e0d-4775-98ef-ff5607c73ffa_1445x.jpg?v=1716535354",
+        "retrieval": "image-search cached preview; full-size source not downloadable in this environment",
+        "sourceDimensions": [
+          1024,
+          1024
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "694cfe90043492ade19e4b6637a91b16e2876c2b854cdb15cee5883d071b037c",
+        "sourceSha256": "64b4bd8776f08b83bf8e23f23c7e175a1c7d6f57c5df4c007c2ec0c875fec764",
+        "depiction": "single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": ""
+    },
+    {
+      "catalogId": "retail-provision",
+      "sku": "GH-PROV-0104",
+      "name": "Beta Malt 330ml PET",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 10.56,
+        "currency": "GHS",
+        "quotedUnit": "330ml",
+        "source": "https://konzoom.shop/products/melcom-beta-malt-drink-pet-bottle-330ml",
+        "observedAt": "2026-12-01",
+        "availability": "Back soon / out of stock",
+        "note": "Online asking price, not a supplier cost or guaranteed transaction price."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 1,
+      "image": {
+        "file": "images/GH-PROV-0104.webp",
+        "sourcePage": "https://www.amoragh.com/products/beta-malt-330ml-12-pack",
+        "sourceImageUrl": "https://www.amoragh.com/storage/products/grocery/beverages/beta-malt.jpg",
+        "retrieval": "image-search cached preview; full-size source not downloadable in this environment",
+        "sourceDimensions": [
+          1080,
+          1080
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "8d965afd2e9170538a27b829fd70759c5cb2b3c4401b3988b75bf86bda13d50a",
+        "sourceSha256": "e2df2f7b86f529484793355eafecd07c9f6208967384a5c28dcf3eecb3b8ab30",
+        "depiction": "single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": ""
+    },
+    {
+      "catalogId": "retail-provision",
+      "sku": "GH-PROV-0105",
+      "name": "Bel-Malt Original 330ml Can",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 10.56,
+        "currency": "GHS",
+        "quotedUnit": "330ml",
+        "source": "https://konzoom.shop/products/melcom-bel-malt-original-can-drink-330ml",
+        "observedAt": "2026-12-01",
+        "availability": "Back soon / out of stock",
+        "note": "Online asking price, not a supplier cost or guaranteed transaction price."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 1,
+      "image": {
+        "file": "images/GH-PROV-0105.webp",
+        "sourcePage": "https://konzoom.shop/products/melcom-bel-malt-original-can-drink-330ml",
+        "sourceImageUrl": "https://konzoom.shop/cdn/shop/files/113958_1_1445x.png?v=1785424205",
+        "retrieval": "image-search cached preview; full-size source not downloadable in this environment",
+        "sourceDimensions": [
+          600,
+          600
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "b927d6f9339626edfa93a1fe2d7ef1f0ff71de98485414ca074e36a9d3b5ecf6",
+        "sourceSha256": "ce7ef9a5903e0fc743d3aca8aabb6c72820ad57cf5a5e8b9dd6b58657a6c9e63",
+        "depiction": "single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": ""
+    },
+    {
+      "catalogId": "retail-provision",
+      "sku": "GH-PROV-0106",
+      "name": "Rush Energy Drink 350ml PET",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 5.41,
+        "currency": "GHS",
+        "quotedUnit": "350ml",
+        "source": "https://konzoom.shop/products/melcom-rush-energy-drink-350ml",
+        "observedAt": "2026-12-01",
+        "availability": "Back soon / out of stock",
+        "note": "Online asking price, not a supplier cost or guaranteed transaction price."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 1,
+      "image": {
+        "file": "images/GH-PROV-0106.webp",
+        "sourcePage": "https://ghanaflagsupermarket.com/product/rush-energy-drink-350ml/",
+        "sourceImageUrl": "https://ghanaflagsupermarket.com/wp-content/uploads/2022/11/RUSH-ENERGY-DRINK-350ML.jpg",
+        "retrieval": "image-search cached preview; full-size source not downloadable in this environment",
+        "sourceDimensions": [
+          500,
+          500
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "cb809dfdcb9e5f448aba145e0e49bc4311fef8da417b48613604019dc785014b",
+        "sourceSha256": "7db44e2f187a401b7a0d803de9916f690803e2a5180dc0e9135f7c9e08c6b9c4",
+        "depiction": "single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": ""
+    },
+    {
+      "catalogId": "retail-provision",
+      "sku": "GH-PROV-0107",
+      "name": "Storm Energy Drink 500ml PET",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 9.22,
+        "currency": "GHS",
+        "quotedUnit": "500ml",
+        "source": "https://konzoom.shop/products/melcom-storm-energy-drink-500ml",
+        "observedAt": "2026-12-01",
+        "availability": "Back soon / out of stock",
+        "note": "Online asking price, not a supplier cost or guaranteed transaction price."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 1,
+      "image": {
+        "file": "images/GH-PROV-0107.webp",
+        "sourcePage": "https://konzoom.shop/products/storm-energy-drink-500ml",
+        "sourceImageUrl": "https://konzoom.shop/cdn/shop/files/storm_energy_1445x.jpg?v=1713430127",
+        "retrieval": "image-search cached preview; full-size source not downloadable in this environment",
+        "sourceDimensions": [
+          1024,
+          1024
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "6b4fa7c51cd4e0cde24251e73fcc10c987b4c219475fae6ed409a3f4e5e1d5de",
+        "sourceSha256": "30e8e6743cf29ae01caf8d50bb671d5040ab50e288fe2b681281cec942ed95fd",
+        "depiction": "single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": ""
+    },
+    {
+      "catalogId": "retail-provision",
+      "sku": "GH-PROV-0108",
+      "name": "Ceres Apple Juice 1L",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 39.99,
+        "currency": "GHS",
+        "quotedUnit": "1L",
+        "source": "https://konzoom.shop/products/ceres-fruit-juice-apple",
+        "observedAt": "2026-12-01",
+        "availability": "Back soon / out of stock",
+        "note": "Online asking price, not a supplier cost or guaranteed transaction price."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 1,
+      "image": {
+        "file": "images/GH-PROV-0108.webp",
+        "sourcePage": "https://konzoom.shop/products/ceres-fruit-juice-apple",
+        "sourceImageUrl": "https://konzoom.shop/cdn/shop/products/ceres-apple_1445x.jpg?v=1640172697",
+        "retrieval": "image-search cached preview; full-size source not downloadable in this environment",
+        "sourceDimensions": [
+          562,
+          757
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "e44e1addabd5f99ae53b35e396e4595890f771d543cea99ec64928cceaa11f96",
+        "sourceSha256": "42a576138d4efe0e97ee355bb56af6419c7cccb5d55ee1eea22fc664a3188319",
+        "depiction": "single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": ""
+    },
+    {
+      "catalogId": "retail-wholesale",
+      "sku": "GH-WHO-0101",
+      "name": "Bel Aqua 500ml 15-Pack",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 35,
+        "currency": "GHS",
+        "quotedUnit": "15 x 500ml",
+        "source": "https://www.amoragh.com/products/bel-aqua-500ml-15-pack",
+        "observedAt": "2026-12-01",
+        "availability": "Out of stock",
+        "note": "Online asking price, not a supplier cost or guaranteed transaction price."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 15,
+      "image": {
+        "file": "images/GH-WHO-0101.webp",
+        "sourcePage": "https://www.amoragh.com/products/bel-aqua-500ml-15-pack",
+        "sourceImageUrl": "https://www.amoragh.com/storage/products/grocery/beverages/bel-aqua-500ml.jpg",
+        "retrieval": "image-search cached preview; full-size source not downloadable in this environment",
+        "sourceDimensions": [
+          1080,
+          1080
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "390006f8e8069b62a76a33c3844751ee21bf3a6d229e9f146109deef1396a63a",
+        "sourceSha256": "b9a75de032d4517db927f8beacfb7719e60aa89cb02c584779c3fb21f464298c",
+        "depiction": "representative single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": ""
+    },
+    {
+      "catalogId": "retail-wholesale",
+      "sku": "GH-WHO-0102",
+      "name": "Voltic Natural Mineral Water 500ml 15-Pack",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 32,
+        "currency": "GHS",
+        "quotedUnit": "15 x 500ml",
+        "source": "https://www.amoragh.com/products/voltic-natural-mineral-water-500ml-x15",
+        "observedAt": "2026-12-01",
+        "availability": "Out of stock",
+        "note": "Online asking price, not a supplier cost or guaranteed transaction price."
+      },
+      "sellerSku": "AG-2443-D7W5C",
+      "barcode": null,
+      "packCount": 15,
+      "image": {
+        "file": "images/GH-WHO-0102.webp",
+        "sourcePage": "https://www.bancenow.com/shop/voltic-500ml-15-bottles/",
+        "sourceImageUrl": "https://www.bancenow.com/wp-content/uploads/2022/08/VOLTIC-500ml-15-BOTTLES-.png",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "sourceDimensions": [
+          408,
+          355
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "b47d233d6ab3044b6160943dac470f774506893f2e3d17e8363e54f5a08f306b",
+        "sourceSha256": "dd7738646edcbb0ef792c401571a6992aa875fd3947d84ab6f754d17da2909bf",
+        "depiction": "outer pack",
+        "review": "Visually reviewed wrapped multipack; source confirms exact named pack count/volume. Latest manufacturer label not certified.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle.",
+        "packAssetId": "GH-PACK-0007"
+      },
+      "notes": ""
+    },
+    {
+      "catalogId": "retail-wholesale",
+      "sku": "GH-WHO-0103",
+      "name": "Voltic Natural Mineral Water 1.5L 12-Pack",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 118,
+        "currency": "GHS",
+        "quotedUnit": "12 x 1.5L",
+        "source": "https://www.amoragh.com/products/voltic-natural-mineral-water-15l-x12",
+        "observedAt": "2026-12-01",
+        "availability": "Out of stock",
+        "note": "Online asking price, not a supplier cost or guaranteed transaction price."
+      },
+      "sellerSku": "AG-2443-XS0LK",
+      "barcode": null,
+      "packCount": 12,
+      "image": {
+        "file": "images/GH-WHO-0103.webp",
+        "sourcePage": "https://konzoom.shop/products/voltic-mineral-drinking-water",
+        "sourceImageUrl": "https://konzoom.shop/cdn/shop/files/voltic_1.5l_357f4275-6e0d-4775-98ef-ff5607c73ffa_1445x.jpg?v=1716535354",
+        "retrieval": "image-search cached preview; full-size source not downloadable in this environment",
+        "sourceDimensions": [
+          1024,
+          1024
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "694cfe90043492ade19e4b6637a91b16e2876c2b854cdb15cee5883d071b037c",
+        "sourceSha256": "64b4bd8776f08b83bf8e23f23c7e175a1c7d6f57c5df4c007c2ec0c875fec764",
+        "depiction": "representative single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": ""
+    },
+    {
+      "catalogId": "retail-wholesale",
+      "sku": "GH-WHO-0104",
+      "name": "Kalyppo Multifruit 250ml 24-Pack",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 250,
+        "currency": "GHS",
+        "quotedUnit": "24 x 250ml",
+        "source": "https://www.amoragh.com/products/kalyppo-multifruit-juice-250ml-24-pack",
+        "observedAt": "2026-12-01",
+        "availability": "Available",
+        "note": "High online quote; confirm locally before use. Do not substitute 200ml or Frutimix."
+      },
+      "sellerSku": "AG-2443-MPKDG",
+      "barcode": null,
+      "packCount": 24,
+      "image": {
+        "file": "images/GH-WHO-0104.webp",
+        "sourcePage": "https://www.amoragh.com/products/kalyppo-multifruit-juice-250ml-24-pack",
+        "sourceImageUrl": "https://www.amoragh.com/storage/products/grocery/beverages/kalyppo-multifruit.jpg",
+        "retrieval": "image-search cached preview; full-size source not downloadable in this environment",
+        "sourceDimensions": [
+          1080,
+          1080
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "fc59a928ca7b86242a59d560cf3a54075dd837783e4374b7033fde0d375c7c3d",
+        "sourceSha256": "01c1ca8f1afcdac5d7352d016b03fafcb0b6f3edbe6962b7780ab73da82ec6ff",
+        "depiction": "representative single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": "High online quote; confirm locally before use. Do not substitute 200ml or Frutimix."
+    },
+    {
+      "catalogId": "retail-wholesale",
+      "sku": "GH-WHO-0105",
+      "name": "Rush Energy Drink 350ml PET 12-Pack",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 58,
+        "currency": "GHS",
+        "quotedUnit": "12 x 350ml",
+        "source": "https://www.amoragh.com/products/rush-energy-drink-350ml-12-pack",
+        "observedAt": "2026-12-01",
+        "availability": "Out of stock",
+        "note": "Page prose says can, but product image is a PET bottle; confirm container with supplier."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 12,
+      "image": {
+        "file": "images/GH-WHO-0105.webp",
+        "sourcePage": "https://ghanaflagsupermarket.com/product/rush-energy-drink-350ml/",
+        "sourceImageUrl": "https://ghanaflagsupermarket.com/wp-content/uploads/2022/11/RUSH-ENERGY-DRINK-350ML.jpg",
+        "retrieval": "image-search cached preview; full-size source not downloadable in this environment",
+        "sourceDimensions": [
+          500,
+          500
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "cb809dfdcb9e5f448aba145e0e49bc4311fef8da417b48613604019dc785014b",
+        "sourceSha256": "7db44e2f187a401b7a0d803de9916f690803e2a5180dc0e9135f7c9e08c6b9c4",
+        "depiction": "representative single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": "Page prose says can, but product image is a PET bottle; confirm container with supplier."
+    },
+    {
+      "catalogId": "retail-wholesale",
+      "sku": "GH-WHO-0106",
+      "name": "Club Lager Premium 330ml Bottle 24-Pack",
+      "observedAt": "2026-12-01",
+      "priceObservation": {
+        "price": 480,
+        "currency": "GHS",
+        "quotedUnit": "24 x 330ml",
+        "source": "https://www.amoragh.com/products/club-lager-premium-mini-beer-330ml-24-pack",
+        "observedAt": "2026-12-01",
+        "availability": "Available",
+        "note": "Alcoholic lager. Listing includes bottles; confirm returnable-container/deposit terms."
+      },
+      "sellerSku": null,
+      "barcode": null,
+      "packCount": 24,
+      "image": {
+        "file": "images/GH-WHO-0106.webp",
+        "sourcePage": "https://www.amoragh.com/products/club-lager-premium-mini-beer-330ml-24-pack",
+        "sourceImageUrl": "https://www.amoragh.com/storage/products/grocery/beverages/club-larger-mini-beer.jpg",
+        "retrieval": "image-search cached preview; full-size source not downloadable in this environment",
+        "sourceDimensions": [
+          1080,
+          1080
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "8908ff36c35fdca40fd4bfd93493ca6b7f8508eaafd31ea1be38826153f0f082",
+        "sourceSha256": "f2f90cda8b040e5a83c6d65bd29671d35fc3c812424b76dc97b69444621a7265",
+        "depiction": "representative single unit",
+        "review": "Visually reviewed for brand, variant, visible size where readable, clean background, clipping and watermarks. No claim of latest manufacturer packaging.",
+        "rights": "Publicly displayed retailer imagery; reuse permission not established.",
+        "processing": "White-margin trim and white padding only; no label redraw or watermark removal. 600px output may upscale cached source."
+      },
+      "notes": "Alcoholic lager. Listing includes bottles; confirm returnable-container/deposit terms."
+    }
+  ]
+}

@@ -65,4 +65,8 @@ keystore.properties
 .tmp/
 .vercel
 
+# Local catalogue research (curated assets are kept under public/catalog)
+/.venv/
+/image-search/
+
 sentry.txt
