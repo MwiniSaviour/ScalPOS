@@ -16,7 +16,7 @@ import {
 import {
   AccountModal,
   BackupModal,
-  DemoModal,
+  TemplateModal,
   ReferralModal,
   ShopSettingsModal,
 } from "@/components/profile/modals"
@@ -133,8 +133,8 @@ export default function MorePage() {
           />
           <Row
             icon={<Sparkles size={18} />}
-            label="Demo mode"
-            sub="Try the app with sample data; your real shop is untouched"
+            label="Starter templates"
+            sub="Load real Ghanaian products and photos into your shop"
             onClick={() => setShowDemo(true)}
           />
         </Section>
@@ -153,7 +153,7 @@ export default function MorePage() {
       {showShop && <ShopSettingsModal onClose={() => setShowShop(false)} />}
       {showReferral && <ReferralModal onClose={() => setShowReferral(false)} />}
       {showBackup && <BackupModal onClose={() => setShowBackup(false)} />}
-      {showDemo && <DemoModal onClose={() => setShowDemo(false)} />}
+      {showDemo && <TemplateModal onClose={() => setShowDemo(false)} />}
     </>
   )
 }

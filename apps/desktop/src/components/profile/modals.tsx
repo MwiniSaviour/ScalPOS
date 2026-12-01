@@ -14,7 +14,10 @@ import {
   saveAffiliateRef,
 } from "@/lib/affiliate"
 import { exportBackup } from "@/lib/api/backup"
-import { enterDemoMode, exitDemoMode, isDemoModeActive } from "@/lib/api/demo"
+import { installCatalogDesktop } from "@/lib/api/catalog"
+import { useBusinessType } from "@/lib/terms"
+import type { CatalogId } from "@pos/catalog/types"
+import catalogManifest from "../../../public/catalog/v1/catalogs.json"
 
 export const ROLE_LABEL: Record<string, string> = {
   owner: "Owner",
@@ -413,72 +416,90 @@ export function BackupModal({ onClose }: { onClose: () => void }) {
   )
 }
 
-export function DemoModal({ onClose }: { onClose: () => void }) {
-  const { userId } = useAuth()
-  const [demoActive, setDemoActive] = useState<boolean | null>(null)
+export function TemplateModal({ onClose }: { onClose: () => void }) {
+  const businessType = useBusinessType()
+  const [subtype, setSubtype] = useState<"provision" | "wholesale">(() => {
+    try {
+      const raw = window.localStorage.getItem("scalpos-retail-subtype")
+      return raw === "wholesale" ? "wholesale" : "provision"
+    } catch {
+      return "provision"
+    }
+  })
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const active = userId ? demoActive : false
+  const [done, setDone] = useState<string | null>(null)
 
-  useEffect(() => {
-    if (!userId) return
-    let alive = true
-    isDemoModeActive(userId)
-      .then((v) => {
-        if (alive) setDemoActive(v)
-      })
-      .catch((e: unknown) => {
-        if (alive) setError(e instanceof Error ? e.message : "Could not check demo mode")
-      })
-    return () => {
-      alive = false
-    }
-  }, [userId])
+  const templates = catalogManifest.catalogs.filter(
+    (c) => c.businessType === businessType,
+  )
+  const selected =
+    templates.find(
+      (c) =>
+        c.retailSubtype ===
+        (businessType === "retail" ? subtype : null),
+    ) ?? templates[0]
 
-  async function toggle() {
-    if (!userId) {
-      setError("Sign in first to try demo mode.")
+  async function install() {
+    if (!selected) {
+      setError("No starter template is available for this shop type.")
       return
     }
     setBusy(true)
     setError(null)
+    setDone(null)
     try {
-      if (active) exitDemoMode(userId)
-      else await enterDemoMode(userId)
-      window.location.reload()
+      const result = await installCatalogDesktop(selected.id as CatalogId)
+      if (result.failed.length) {
+        setError(`Installed ${result.created} products, ${result.failed.length} failed.`)
+      } else {
+        setDone(`Installed ${result.created} products with matching photos.`)
+      }
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not update demo mode")
+      setError(e instanceof Error ? e.message : "Could not load the template")
+    } finally {
       setBusy(false)
     }
   }
 
   return (
-    <ModalShell title="Demo mode" onClose={onClose}>
+    <ModalShell title="Starter templates" onClose={onClose}>
       <p className="text-sm leading-6 text-muted">
-        Explore ScalFin with sample products, customers and sales inside a private demo workspace.
-        Nothing in this preview touches your real shop&apos;s data.
+        Load real Ghanaian products, prices and matching photos into your shop. Only
+        products and categories are added — no sales, customers or money figures.
+        Everything is yours to edit or delete.
       </p>
-      {error && <p className="mt-3 text-sm text-danger">{error}</p>}
-      {userId && demoActive === null ? (
-        <p className="mt-4 text-sm text-muted">Checking…</p>
-      ) : active ? (
-        <>
-          <p className="mt-4 rounded-lg bg-sidebar-hover/60 px-3 py-2 text-xs text-muted">
-            Demo mode is currently on.
-          </p>
-          <button
-            onClick={() => void toggle()}
-            disabled={busy}
-            className="mt-3 w-full rounded-lg border border-border py-2.5 text-sm font-medium text-foreground hover:bg-sidebar-hover disabled:opacity-50"
-          >
-            {busy ? "Preparing…" : "Exit demo mode"}
-          </button>
-        </>
-      ) : (
-        <button onClick={() => void toggle()} disabled={busy} className="btn-primary mt-4 w-full">
-          {busy ? "Preparing…" : "Enter demo mode"}
-        </button>
+      {businessType === "retail" && (
+        <div className="mt-4 flex gap-2">
+          {(["provision", "wholesale"] as const).map((value) => (
+            <button
+              key={value}
+              onClick={() => {
+                setSubtype(value)
+                try {
+                  window.localStorage.setItem("scalpos-retail-subtype", value)
+                } catch {}
+              }}
+              className={`flex-1 rounded-lg border px-3 py-2 text-sm font-medium ${
+                subtype === value
+                  ? "border-primary bg-sidebar-hover text-foreground"
+                  : "border-border text-muted hover:bg-sidebar-hover"
+              }`}
+            >
+              {value === "provision" ? "Provision shop" : "Wholesaler"}
+            </button>
+          ))}
+        </div>
       )}
+      {error && <p className="mt-3 text-sm text-danger">{error}</p>}
+      {done && <p className="mt-3 text-sm text-accent">{done}</p>}
+      <button
+        onClick={() => void install()}
+        disabled={busy || !selected}
+        className="btn-primary mt-4 w-full"
+      >
+        {busy ? "Loading…" : `Load ${selected?.label ?? "template"}`}
+      </button>
     </ModalShell>
   )
 }

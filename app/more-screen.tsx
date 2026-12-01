@@ -25,8 +25,10 @@ import {
 } from "@/lib/api/bootstrap";
 import { useSettings, usePos } from "@/lib/store";
 import { useEntitlement, planAllowsEnterprise } from "@/lib/entitlement";
-import { isDemoMode, enableDemo, exitDemo } from "@/lib/demo";
-import { demoBusinessTypes } from "@/lib/seed";
+import { isDemoMode, exitDemo } from "@/lib/demo";
+import { installCatalog } from "@/lib/catalog/install";
+import type { CatalogId } from "@/lib/catalog/types";
+import catalogManifest from "@/public/catalog/v1/catalogs.json";
 import { listConflicts } from "@/lib/sync/outbox";
 import {
   affiliateShareUrl,
@@ -68,10 +70,21 @@ export default function MoreScreen() {
   const status = useEntitlement((s) => s.status);
   const plan = useEntitlement((s) => s.plan);
   const enterprise = planAllowsEnterprise(status, plan);
-  const [demoOpen, setDemoOpen] = useState(false);
-  const [demo] = useState(() => isDemoMode());
-  const demoTypes = demoBusinessTypes();
-  const [demoType, setDemoType] = useState<BusinessType>("retail");
+  const [templateOpen, setTemplateOpen] = useState(false);
+  const [legacyDemo] = useState(() => isDemoMode());
+  const [legacyExitOpen, setLegacyExitOpen] = useState(false);
+  const [installing, setInstalling] = useState(false);
+  const [templateId, setTemplateId] = useState<CatalogId>("retail-provision");
+  const templates = catalogManifest.catalogs.filter(
+    (c) => c.businessType === settings.businessType,
+  );
+  const preferredTemplate =
+    templates.find(
+      (c) => c.retailSubtype === (settings.retailSubtype ?? "provision"),
+    ) ?? templates[0];
+  const activeTemplateId = templates.some((t) => t.id === templateId)
+    ? templateId
+    : ((preferredTemplate?.id as CatalogId) ?? "retail-provision");
   const [signoutOpen, setSignoutOpen] = useState(false);
   const [conflictCount, setConflictCount] = useState(0);
   const [conn, setConn] = useState<SyncConnection | null>(() => readConnection());
@@ -363,12 +376,21 @@ export default function MoreScreen() {
             sub="Full backup, restore and export"
             href="/backup"
           />
+          {legacyDemo && (
+            <RowAction
+              icon={<AlertTriangle className="size-[18px]" />}
+              tone="accent"
+              label="Exit old demo mode"
+              sub="One-time cleanup — restore your saved shop data"
+              onClick={() => setLegacyExitOpen(true)}
+            />
+          )}
           <RowAction
             icon={<RefreshCcw className="size-[18px]" />}
-            tone={demo ? "accent" : "neutral"}
-            label={demo ? "Exit demo mode" : "Load demo data"}
-            sub={demo ? "Restore your real shop data" : "Try the app with sample products & sales"}
-            onClick={() => setDemoOpen(true)}
+            tone="neutral"
+            label="Load starter template"
+            sub="Real Ghanaian products, prices and photos — yours to edit"
+            onClick={() => setTemplateOpen(true)}
           />
         </Card>
       </section>
@@ -656,43 +678,79 @@ export default function MoreScreen() {
         confirmLabel="Sign out"
       />
 
-      {demo ? (
-        <Confirm
-          open={demoOpen}
-          onClose={() => setDemoOpen(false)}
-          onConfirm={() => exitDemo()}
-          tone="danger"
-          title="Exit demo mode?"
-          body="Changes made in demo mode will be discarded and your real shop data — saved on this device before the demo — will be restored."
-          confirmLabel="Restore my data"
-        />
-      ) : (
-        <Sheet
-          open={demoOpen}
-          onClose={() => setDemoOpen(false)}
-          title="Load demo data"
-          footer={
-            <Button
-              block
-              onClick={() => {
-                enableDemo(demoType);
-              }}
-            >
-              Load {businessTypeLabel(demoType)} demo
-            </Button>
-          }
-        >
-          <BusinessTypePicker
-            value={demoType}
-            onChange={setDemoType}
-            values={demoTypes}
+      <Confirm
+        open={legacyExitOpen}
+        onClose={() => setLegacyExitOpen(false)}
+        onConfirm={() => exitDemo()}
+        tone="danger"
+        title="Exit old demo mode?"
+        body="This restores the shop data you saved before the old demo was loaded. Starter templates no longer replace your data."
+        confirmLabel="Restore my data"
+      />
+
+      <Sheet
+        open={templateOpen}
+        onClose={() => setTemplateOpen(false)}
+        title="Load starter template"
+        footer={
+          <Button
+            block
+            loading={installing}
+            onClick={() => {
+              setInstalling(true);
+              void installCatalog(activeTemplateId)
+                .then((result) => {
+                  if (result.failed.length) {
+                    toast(
+                      `Installed ${result.created} products, ${result.failed.length} failed`,
+                      "warn",
+                    );
+                  } else {
+                    toast(`Installed ${result.created} products`, "ok");
+                  }
+                  setTemplateOpen(false);
+                })
+                .catch((error: unknown) => {
+                  toast(
+                    error instanceof Error ? error.message : "Could not load template",
+                    "error",
+                  );
+                })
+                .finally(() => setInstalling(false));
+            }}
+          >
+            Load {templates.find((t) => t.id === activeTemplateId)?.label ?? "template"}
+          </Button>
+        }
+      >
+        {settings.businessType === "retail" && (
+          <Segmented
+            value={settings.retailSubtype ?? "provision"}
+            onChange={(value) => {
+              const subtype = value as "provision" | "wholesale";
+              usePos.getState().updateSettings({ retailSubtype: subtype });
+              const match = catalogManifest.catalogs.find(
+                (c) => c.businessType === "retail" && c.retailSubtype === subtype,
+              );
+              if (match) setTemplateId(match.id as CatalogId);
+            }}
+            options={[
+              { value: "provision", label: "Provision shop" },
+              { value: "wholesale", label: "Wholesaler" },
+            ]}
           />
+        )}
+        <p className="mt-3 text-[13px] leading-5 text-ink3">
+          Only products and categories are added — with real Ghanaian prices,
+          barcodes where known and matching photos. Everything is yours to edit,
+          delete and keep. No sales, customers or money figures are created.
+        </p>
+        {templates.length === 0 && (
           <p className="mt-3 text-[13px] leading-5 text-ink3">
-            Demo data is for trying the app and never syncs to your cloud account.
-            Your real data is saved on this device first.
+            No starter template is available for this business type.
           </p>
-        </Sheet>
-      )}
+        )}
+      </Sheet>
     </div>
   );
 }

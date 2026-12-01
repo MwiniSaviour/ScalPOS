@@ -334,6 +334,8 @@ export type Settings = {
   theme: "dark" | "light";
   nextOrderNo: number;
   createdAt: number;
+  retailSubtype?: "provision" | "wholesale";
+  catalogVersions?: Record<string, string>;
   /** restaurant setup — absent for every other business type */
   restaurantConfig?: {
     /** dine-in tables (a takeaway-only food vendor has none) */

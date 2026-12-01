@@ -34,8 +34,6 @@ const MANAGED_KEYS = [
   "nova-pos-idmap-v1",
   "nova-pos-first-push-v1",
   "nova-pos-last-pull",
-  "nova-pos-demo-v1",
-  "nova-pos-demo-backup-v1",
   "nova-pos-theme",
 ] as const;
 

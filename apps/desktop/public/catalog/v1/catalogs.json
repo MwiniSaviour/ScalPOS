@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "catalogs": [
+    { "id": "retail-provision", "label": "Provision shop (pieces)", "businessType": "retail", "retailSubtype": "provision" },
+    { "id": "retail-wholesale", "label": "Wholesaler (bulk mineral drinks)", "businessType": "retail", "retailSubtype": "wholesale" },
+    { "id": "pharmacy", "label": "Pharmacy", "businessType": "pharmacy", "retailSubtype": null },
+    { "id": "restaurant", "label": "Restaurant", "businessType": "restaurant", "retailSubtype": null },
+    { "id": "salon", "label": "Salon", "businessType": "salon", "retailSubtype": null }
+  ]
+}
