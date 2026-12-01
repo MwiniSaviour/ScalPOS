@@ -30,15 +30,7 @@ function RootRoute() {
   const native = useNativeFlag();
   const router = useRouter();
   useEffect(() => {
-    if (native) {
-      router.replace("/home");
-      // failsafe: if the client navigation somehow doesn't land, clear the
-      // boot flag so the user isn't stuck on a blank screen.
-      const t = setTimeout(() => {
-        delete document.documentElement.dataset.novaBoot;
-      }, 5000);
-      return () => clearTimeout(t);
-    }
+    if (native) router.replace("/home");
   }, [native, router]);
   if (native) return null;
   return <LandingScreen />;
