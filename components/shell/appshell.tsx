@@ -13,6 +13,8 @@ import { PinGate } from "@/components/pin-gate";
 import { SubscriptionGate } from "./subscription-gate";
 import { appChrome } from "@/lib/appchrome";
 import { hasPin, sessionUnlocked, subscribeLock } from "@/lib/pin";
+import { useHasOnboarded } from "@/lib/first-run";
+import { shouldRevealApp } from "@/lib/boot";
 
 /** paints the window chrome (decor + bar zones) — no-op when unsupported */
 async function applyBarColor(color: string): Promise<void> {
@@ -99,12 +101,20 @@ function ChromeGate({
 
   const unlocked = useSyncExternalStore(subscribeLock, sessionUnlocked, () => false);
   const locked = hasPin() && !unlocked;
+  const route = normalizePath(usePathname());
+  const onboarded = useHasOnboarded();
   useEffect(() => {
-    // boot-hide flag served its purpose (native launch suppressed the landing
-    // SSR paint) — clear it only once we're past the landing route, so a slow
-    // hydration on "/" can't re-expose the marketing page before the route
-    // replacement to /home lands
-    if (!isLanding || legal) delete document.documentElement.dataset.novaBoot;
+    if (
+      shouldRevealApp({
+        hydrated,
+        isLanding,
+        legal,
+        route,
+        onboarded,
+      })
+    ) {
+      delete document.documentElement.dataset.novaBoot;
+    }
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
 
@@ -138,7 +148,7 @@ function ChromeGate({
     return () => {
       cancelled = true;
     };
-  }, [theme, isLanding, legal]);
+  }, [theme, hydrated, isLanding, legal, route, onboarded]);
 
   if (!hydrated) return null;
   if (isLanding || legal || locked) {
