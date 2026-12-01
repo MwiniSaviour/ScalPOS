@@ -1,0 +1,1331 @@
+{
+  "reviewedAt": "2026-12-01",
+  "requestedImages": 30,
+  "scope": "Pack-only asset collection, not 30 newly installed products.",
+  "limitations": [
+    "All selected images show multiple units or an outer pack; no isolated single-bottle photo is counted.",
+    "Supplier-created product art/compositions are identified separately from physical pack photographs.",
+    "Pack count and volume may rely on the source title when not readable on the image; conflicts are flagged.",
+    "Latest packaging, supplier stock and redistribution rights are not certified.",
+    "Cached previews may have less detail than the 600px output suggests.",
+    "Foreign prices are not converted to GHS. No inferred GTINs, costs or opening stock.",
+    "Only two matching existing wholesale images changed; all product prices and SKUs are unchanged."
+  ],
+  "items": [
+    {
+      "id": "GH-PACK-0001",
+      "name": "Bel Malt — 12 bottles",
+      "brand": "Bel Malt",
+      "category": "Malt Drinks",
+      "packCount": 12,
+      "volumePerUnit": null,
+      "barcode": null,
+      "supplierSku": null,
+      "status": "supplier-review",
+      "sourceRegion": "Ghana-facing store (USD display)",
+      "sourcePage": "https://www.bancenow.com/shop/bel-malt-12-bottles/",
+      "sourcePageStatus": "fetched",
+      "priceGhs": null,
+      "priceObservations": [
+        {
+          "price": 5.76,
+          "currency": "USD",
+          "quotedUnit": "12 units",
+          "source": "https://www.bancenow.com/shop/bel-malt-12-bottles/",
+          "observedAt": "2026-12-01",
+          "note": "Source displays USD. NOT converted into GHS; not a Ghana wholesale cost."
+        }
+      ],
+      "packDepiction": "shrink-wrapped multipack",
+      "imageQuality": "reviewed-clean",
+      "notes": "Actual wrapped 12-bottle pack. Volume and original/chocolate variant need a physical-label check; do not substitute for Bel-Malt 330ml cans.",
+      "image": {
+        "file": "images/01-bel-malt-12.webp",
+        "sourceImageUrl": "https://www.bancenow.com/wp-content/uploads/2022/08/BEL-MALT-12-BOTTLES-.png",
+        "sourceDimensions": [
+          408,
+          355
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "58a5f35a824e5c14d86ffe7fa55f397354a380545b69c17abf5bb9eb47de0819",
+        "sourceSha256": "c0f6d43f0fcde63a57c189ecef29583cb9a4fa3986a52ed4cee060bb9276d5ff",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0002",
+      "name": "Bel Cola — 16 bottles",
+      "brand": "Bel Cola",
+      "category": "Soft Drinks",
+      "packCount": 16,
+      "volumePerUnit": null,
+      "barcode": null,
+      "supplierSku": null,
+      "status": "supplier-review",
+      "sourceRegion": "Ghana-facing store (USD display)",
+      "sourcePage": "https://www.bancenow.com/shop/bel-cola-16-bottles/",
+      "sourcePageStatus": "fetched category listing; linked product page not independently revalidated",
+      "priceGhs": null,
+      "priceObservations": [
+        {
+          "price": 7,
+          "currency": "USD",
+          "quotedUnit": "16 units",
+          "source": "https://www.bancenow.com/shop/bel-cola-16-bottles/",
+          "observedAt": "2026-12-01",
+          "note": "Source displays USD. NOT converted into GHS; not a Ghana wholesale cost."
+        }
+      ],
+      "packDepiction": "shrink-wrapped multipack",
+      "imageQuality": "reviewed-clean",
+      "notes": "Confirm exact Ghana packaging, pack count and volume against supplier stock before catalogue use.",
+      "image": {
+        "file": "images/02-bel-cola-16.webp",
+        "sourceImageUrl": "https://www.bancenow.com/wp-content/uploads/2022/08/BEL-COLA-16-BOTTLES-.png",
+        "sourceDimensions": [
+          409,
+          356
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "a3a4a45b6389b95ba33bbc230d2f3154bb47e4f9a49f1a012b96b7a56a5f8e90",
+        "sourceSha256": "d31423b820a07abf097e096f2d4cd757ddc531ab9c5504489f8acc2b381e5702",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0003",
+      "name": "Bel Squeeze — 16 bottles",
+      "brand": "Bel Squeeze",
+      "category": "Soft Drinks",
+      "packCount": 16,
+      "volumePerUnit": null,
+      "barcode": null,
+      "supplierSku": null,
+      "status": "supplier-review",
+      "sourceRegion": "Ghana-facing store (USD display)",
+      "sourcePage": "https://www.bancenow.com/shop/bel-squeeze-16-bottles/",
+      "sourcePageStatus": "fetched category listing; linked product page not independently revalidated",
+      "priceGhs": null,
+      "priceObservations": [
+        {
+          "price": 7,
+          "currency": "USD",
+          "quotedUnit": "16 units",
+          "source": "https://www.bancenow.com/shop/bel-squeeze-16-bottles/",
+          "observedAt": "2026-12-01",
+          "note": "Source displays USD. NOT converted into GHS; not a Ghana wholesale cost."
+        }
+      ],
+      "packDepiction": "shrink-wrapped multipack",
+      "imageQuality": "reviewed-clean",
+      "notes": "Confirm exact Ghana packaging, pack count and volume against supplier stock before catalogue use.",
+      "image": {
+        "file": "images/03-bel-squeeze-16.webp",
+        "sourceImageUrl": "https://www.bancenow.com/wp-content/uploads/2022/08/BEL-SQUEEZE-16-BOTTLES-.png",
+        "sourceDimensions": [
+          408,
+          355
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "36941b1bb6144405d354b98d811b44f7b464e2d6a63fda155a3d3f20aca94f6e",
+        "sourceSha256": "6d2c10843972bfc2c327eaf7d13ba159e094ff775aea87d61627773a1fa54f1e",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0004",
+      "name": "Bel Tamarinda — 16 bottles",
+      "brand": "Bel Tamarinda",
+      "category": "Soft Drinks",
+      "packCount": 16,
+      "volumePerUnit": null,
+      "barcode": null,
+      "supplierSku": null,
+      "status": "supplier-review",
+      "sourceRegion": "Ghana-facing store (USD display)",
+      "sourcePage": "https://www.bancenow.com/shop/bel-tamarinda-16-bottles/",
+      "sourcePageStatus": "fetched category listing; linked product page not independently revalidated",
+      "priceGhs": null,
+      "priceObservations": [
+        {
+          "price": 4.23,
+          "currency": "USD",
+          "quotedUnit": "16 units",
+          "source": "https://www.bancenow.com/shop/bel-tamarinda-16-bottles/",
+          "observedAt": "2026-12-01",
+          "note": "Source displays USD. NOT converted into GHS; not a Ghana wholesale cost."
+        }
+      ],
+      "packDepiction": "shrink-wrapped multipack",
+      "imageQuality": "reviewed-clean",
+      "notes": "Confirm exact Ghana packaging, pack count and volume against supplier stock before catalogue use.",
+      "image": {
+        "file": "images/04-bel-tamarinda-16.webp",
+        "sourceImageUrl": "https://www.bancenow.com/wp-content/uploads/2022/08/BEL-TAMARINDA-16-BOTTLES-.png",
+        "sourceDimensions": [
+          408,
+          355
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "84fe8b0049feec86bc8162c42e488e6be13e09d2ac90bc46c45cff0fa2f7f15c",
+        "sourceSha256": "197eb535f69ad84ec7c048f9ea33ff0588ae6f40cc2ad932fda1470abc069382",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0005",
+      "name": "Slemfit Water — 16 × 500ml",
+      "brand": "Slemfit",
+      "category": "Water",
+      "packCount": 16,
+      "volumePerUnit": "500ml",
+      "barcode": null,
+      "supplierSku": null,
+      "status": "supplier-review",
+      "sourceRegion": "Ghana-facing store (USD display)",
+      "sourcePage": "https://www.bancenow.com/shop/slemfit-500ml16-bottles/",
+      "sourcePageStatus": "fetched category listing; linked product page not independently revalidated",
+      "priceGhs": null,
+      "priceObservations": [
+        {
+          "price": 2.54,
+          "currency": "USD",
+          "quotedUnit": "16 units",
+          "source": "https://www.bancenow.com/shop/slemfit-500ml16-bottles/",
+          "observedAt": "2026-12-01",
+          "note": "Source displays USD. NOT converted into GHS; not a Ghana wholesale cost."
+        }
+      ],
+      "packDepiction": "shrink-wrapped multipack",
+      "imageQuality": "review-required",
+      "notes": "500ml source image also appears indexed under a 750ml page. Kept as 500ml only, with supplier confirmation required.",
+      "image": {
+        "file": "images/05-slemfit-500ml-16.webp",
+        "sourceImageUrl": "https://www.bancenow.com/wp-content/uploads/2022/08/SLEMFIT-500ml-16-BOTTLES-.png",
+        "sourceDimensions": [
+          408,
+          355
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "aa9148055d2aba6c809bbbd91b4850676fb1dff5d56965ad0825270633ac294a",
+        "sourceSha256": "0e50ee91d5e333805ab8bc37a6d9f6202a1314cd26171057ed8708a55b6ed066",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0006",
+      "name": "Verna Water — 16 × 750ml",
+      "brand": "Verna",
+      "category": "Water",
+      "packCount": 16,
+      "volumePerUnit": "750ml",
+      "barcode": null,
+      "supplierSku": null,
+      "status": "supplier-review",
+      "sourceRegion": "Ghana-facing store (USD display)",
+      "sourcePage": "https://www.bancenow.com/shop/verna-750ml-16-bottles/",
+      "sourcePageStatus": "fetched category listing; linked product page not independently revalidated",
+      "priceGhs": null,
+      "priceObservations": [
+        {
+          "price": 2.71,
+          "currency": "USD",
+          "quotedUnit": "16 units",
+          "source": "https://www.bancenow.com/shop/verna-750ml-16-bottles/",
+          "observedAt": "2026-12-01",
+          "note": "Source displays USD. NOT converted into GHS; not a Ghana wholesale cost."
+        }
+      ],
+      "packDepiction": "shrink-wrapped multipack",
+      "imageQuality": "reviewed-clean",
+      "notes": "Confirm exact Ghana packaging, pack count and volume against supplier stock before catalogue use.",
+      "image": {
+        "file": "images/06-verna-750ml-16.webp",
+        "sourceImageUrl": "https://www.bancenow.com/wp-content/uploads/2022/08/VERNA-750ml-16-BOTTLES-.png",
+        "sourceDimensions": [
+          408,
+          355
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "05798176e8ccd5971c30d713699b14fb5144429c2888b323cc02c3967a14ad4b",
+        "sourceSha256": "de209ece404c6b6d62026df868e8e9e1300939edb94006fe99cf024ad32dff19",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0007",
+      "name": "Voltic Water — 15 × 500ml",
+      "brand": "Voltic",
+      "category": "Water",
+      "packCount": 15,
+      "volumePerUnit": "500ml",
+      "barcode": null,
+      "supplierSku": null,
+      "status": "matched-existing",
+      "sourceRegion": "Ghana-facing store (USD display)",
+      "sourcePage": "https://www.bancenow.com/shop/voltic-500ml-15-bottles/",
+      "sourcePageStatus": "fetched category listing; linked product page not independently revalidated",
+      "priceGhs": 32,
+      "priceObservations": [
+        {
+          "price": 2.96,
+          "currency": "USD",
+          "quotedUnit": "15 units",
+          "source": "https://www.bancenow.com/shop/voltic-500ml-15-bottles/",
+          "observedAt": "2026-12-01",
+          "note": "Source displays USD. NOT converted into GHS; not a Ghana wholesale cost."
+        },
+        {
+          "price": 32,
+          "currency": "GHS",
+          "quotedUnit": "15 x 500ml",
+          "source": "https://www.amoragh.com/products/voltic-natural-mineral-water-500ml-x15",
+          "observedAt": "2026-12-01",
+          "availability": "Out of stock",
+          "note": "Ghana selling-unit quote from first pass; it does NOT verify this image is the Ghana regional packaging."
+        }
+      ],
+      "packDepiction": "shrink-wrapped multipack",
+      "imageQuality": "reviewed-clean",
+      "notes": "Confirm exact Ghana packaging, pack count and volume against supplier stock before catalogue use. Used only for the matching existing wholesale selling unit; price unchanged.",
+      "image": {
+        "file": "images/07-voltic-500ml-15.webp",
+        "sourceImageUrl": "https://www.bancenow.com/wp-content/uploads/2022/08/VOLTIC-500ml-15-BOTTLES-.png",
+        "sourceDimensions": [
+          408,
+          355
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "b47d233d6ab3044b6160943dac470f774506893f2e3d17e8363e54f5a08f306b",
+        "sourceSha256": "dd7738646edcbb0ef792c401571a6992aa875fd3947d84ab6f754d17da2909bf",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      },
+      "catalogSku": "GH-WHO-0102"
+    },
+    {
+      "id": "GH-PACK-0008",
+      "name": "Voltic Water — 12 × 750ml",
+      "brand": "Voltic",
+      "category": "Water",
+      "packCount": 12,
+      "volumePerUnit": "750ml",
+      "barcode": null,
+      "supplierSku": null,
+      "status": "supplier-review",
+      "sourceRegion": "Ghana-facing store (USD display)",
+      "sourcePage": "https://www.bancenow.com/shop/voltic-750ml-12-bottles/",
+      "sourcePageStatus": "fetched category listing; linked product page not independently revalidated",
+      "priceGhs": null,
+      "priceObservations": [
+        {
+          "price": 5.22,
+          "currency": "USD",
+          "quotedUnit": "12 units",
+          "source": "https://www.bancenow.com/shop/voltic-750ml-12-bottles/",
+          "observedAt": "2026-12-01",
+          "note": "Source displays USD. NOT converted into GHS; not a Ghana wholesale cost."
+        }
+      ],
+      "packDepiction": "shrink-wrapped multipack",
+      "imageQuality": "reviewed-clean",
+      "notes": "Confirm exact Ghana packaging, pack count and volume against supplier stock before catalogue use.",
+      "image": {
+        "file": "images/08-voltic-750ml-12.webp",
+        "sourceImageUrl": "https://www.bancenow.com/wp-content/uploads/2022/08/VOLTIC-750ml-12-BOTTLES-.png",
+        "sourceDimensions": [
+          408,
+          355
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "b9688983eb3c34019ec8eacc6aadf0e1897da313cba878d36d2aa31b6ae6c4d5",
+        "sourceSha256": "fb84773cdf40d5f540ad36013dabff07cbd4279d7df8c7c7335ac2a8a6da68c2",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0009",
+      "name": "Tampico — 6 × 1.5L",
+      "brand": "Tampico",
+      "category": "Juice Drinks",
+      "packCount": 6,
+      "volumePerUnit": "1.5L",
+      "barcode": null,
+      "supplierSku": null,
+      "status": "supplier-review",
+      "sourceRegion": "Ghana-facing store (USD display)",
+      "sourcePage": "https://www.bancenow.com/shop/tampico-1-5-ltrs-6-bottles/",
+      "sourcePageStatus": "fetched category listing; linked product page not independently revalidated",
+      "priceGhs": null,
+      "priceObservations": [
+        {
+          "price": 5.84,
+          "currency": "USD",
+          "quotedUnit": "6 units",
+          "source": "https://www.bancenow.com/shop/tampico-1-5-ltrs-6-bottles/",
+          "observedAt": "2026-12-01",
+          "note": "Source displays USD. NOT converted into GHS; not a Ghana wholesale cost."
+        }
+      ],
+      "packDepiction": "shrink-wrapped multipack",
+      "imageQuality": "reviewed-clean",
+      "notes": "Confirm exact Ghana packaging, pack count and volume against supplier stock before catalogue use.",
+      "image": {
+        "file": "images/09-tampico-1500ml-6.webp",
+        "sourceImageUrl": "https://www.bancenow.com/wp-content/uploads/2022/08/TAMPICO-1.5LTRS-6BOTTLES.png",
+        "sourceDimensions": [
+          408,
+          355
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "1fc56dbba8d61a67f8a5579e65de78096cc0dc9c302d83ab1d918879c82aba79",
+        "sourceSha256": "ec03250561d690180f001906e2a1cf95e0d78e8d758c2e03440b98a3422f4456",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0010",
+      "name": "Tampico — 12 × 500ml",
+      "brand": "Tampico",
+      "category": "Juice Drinks",
+      "packCount": 12,
+      "volumePerUnit": "500ml",
+      "barcode": null,
+      "supplierSku": null,
+      "status": "supplier-review",
+      "sourceRegion": "Ghana-facing store (USD display)",
+      "sourcePage": "https://www.bancenow.com/shop/tampico-500ml-12-bottles/",
+      "sourcePageStatus": "fetched category listing; linked product page not independently revalidated",
+      "priceGhs": null,
+      "priceObservations": [
+        {
+          "price": 5.93,
+          "currency": "USD",
+          "quotedUnit": "12 units",
+          "source": "https://www.bancenow.com/shop/tampico-500ml-12-bottles/",
+          "observedAt": "2026-12-01",
+          "note": "Source displays USD. NOT converted into GHS; not a Ghana wholesale cost."
+        }
+      ],
+      "packDepiction": "shrink-wrapped multipack",
+      "imageQuality": "review-required",
+      "notes": "Actual shrink pack, but the published photo cuts off bottle tops/edges. Gathered for review, not approved clean replacement.",
+      "image": {
+        "file": "images/10-tampico-500ml-12.webp",
+        "sourceImageUrl": "https://www.bancenow.com/wp-content/uploads/2022/08/TAMPICO-500ml-12-BOTTLES-.png",
+        "sourceDimensions": [
+          408,
+          355
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "0fb170ca0338dfad2f0efe640e9226787e84a201ed7ef1974f5f842a208f0b6f",
+        "sourceSha256": "0c8d8d4e26560703b113eb32fe1f730ef6bb2eb665e904c6cf0a468754f48fa3",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0011",
+      "name": "Welch’s — 12 bottles",
+      "brand": "Welch’s",
+      "category": "Juices",
+      "packCount": 12,
+      "volumePerUnit": null,
+      "barcode": null,
+      "supplierSku": null,
+      "status": "supplier-review",
+      "sourceRegion": "Ghana-facing store (USD display)",
+      "sourcePage": "https://www.bancenow.com/shop/welch/",
+      "sourcePageStatus": "fetched category listing; linked product page not independently revalidated",
+      "priceGhs": null,
+      "priceObservations": [
+        {
+          "price": 55.08,
+          "currency": "USD",
+          "quotedUnit": "12 units",
+          "source": "https://www.bancenow.com/shop/welch/",
+          "observedAt": "2026-12-01",
+          "note": "Source displays USD. NOT converted into GHS; not a Ghana wholesale cost."
+        }
+      ],
+      "packDepiction": "cardboard case with multiple bottles",
+      "imageQuality": "review-required",
+      "notes": "Need exact flavour and bottle volume; source picture has a corrugated outer case.",
+      "image": {
+        "file": "images/11-welchs-12.webp",
+        "sourceImageUrl": "https://www.bancenow.com/wp-content/uploads/2022/08/WELCHS-12-BOTTLES-.png",
+        "sourceDimensions": [
+          408,
+          355
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "d3e8212783dc8dfcf9886a2a796135cf552282d5dc203fdcb2a41a4c90772ea2",
+        "sourceSha256": "38716039cd5994e13f2289eb076a9c6568dfd4e0ac18e8e79a4685f6945b7b5c",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0012",
+      "name": "Bel Aqua — 15 × 500ml",
+      "brand": "Bel Aqua",
+      "category": "Water",
+      "packCount": 15,
+      "volumePerUnit": "500ml",
+      "barcode": null,
+      "supplierSku": null,
+      "status": "supplier-review",
+      "sourceRegion": "Ghana-facing store (USD display)",
+      "sourcePage": "https://www.bancenow.com/shop/bel-aqua-500ml-15-bottles/",
+      "sourcePageStatus": "fetched category listing; linked product page not independently revalidated",
+      "priceGhs": 35,
+      "priceObservations": [
+        {
+          "price": 2.95,
+          "currency": "USD",
+          "quotedUnit": "15 units",
+          "source": "https://www.bancenow.com/shop/bel-aqua-500ml-15-bottles/",
+          "observedAt": "2026-12-01",
+          "note": "Source displays USD. NOT converted into GHS; not a Ghana wholesale cost."
+        },
+        {
+          "price": 35,
+          "currency": "GHS",
+          "quotedUnit": "15 x 500ml",
+          "source": "https://www.amoragh.com/products/bel-aqua-500ml-15-pack",
+          "observedAt": "2026-12-01",
+          "availability": "Out of stock",
+          "note": "Ghana selling-unit quote from first pass; it does NOT verify this image is the Ghana regional packaging."
+        }
+      ],
+      "packDepiction": "shrink-wrapped multipack",
+      "imageQuality": "review-required",
+      "notes": "Same source image is reused on 500ml and 750ml pages. Do not install without a physical-pack size check.",
+      "image": {
+        "file": "images/12-bel-aqua-500ml-15.webp",
+        "sourceImageUrl": "https://www.bancenow.com/wp-content/uploads/2022/08/BEL-AQUA-500ml-15-BOTTLES.png",
+        "sourceDimensions": [
+          408,
+          355
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "0d3bf56345d6f58bf1bc5b9fefd29a99107e46ee21d0b9b6a600bd987690c2cb",
+        "sourceSha256": "6f791bb39f8907c9ee0c30247fecc1f51fcbeadcdc0efb2a9b259a13bd36bec5",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0013",
+      "name": "Malta Guinness cans — 24 × 330ml",
+      "brand": "Malta Guinness",
+      "category": "Malt Drinks",
+      "packCount": 24,
+      "volumePerUnit": "330ml",
+      "barcode": null,
+      "supplierSku": null,
+      "status": "matched-existing",
+      "sourceRegion": "Ghana delivery (USD display)",
+      "sourcePage": "https://ghanaprovisions.com/products/24-pack-malta-guinness-can24-x-330ml",
+      "sourcePageStatus": "fetched",
+      "priceGhs": 245,
+      "priceObservations": [
+        {
+          "price": 30,
+          "currency": "USD",
+          "quotedUnit": "24 units",
+          "source": "https://ghanaprovisions.com/products/24-pack-malta-guinness-can24-x-330ml",
+          "observedAt": "2026-12-01",
+          "note": "Source displays USD. NOT converted into GHS; not a Ghana wholesale cost."
+        },
+        {
+          "price": 245,
+          "currency": "GHS",
+          "quotedUnit": "24 x 330ml",
+          "source": "https://jiji.com.gh/east-legon/meals-and-drinks/guinness-malt-can-24-in-a-pack-kPg7rdMnF0UhcRTHW05osCOz.html",
+          "observedAt": "2026-12-01",
+          "availability": "Available listing; stock not independently confirmed",
+          "note": "Ghana selling-unit quote from first pass; it does NOT verify this image is the Ghana regional packaging."
+        }
+      ],
+      "packDepiction": "wrapped can tray",
+      "imageQuality": "reviewed-clean",
+      "notes": "Actual tray showing multiple cans. Ghana Provisions confirms 24 × 330ml; not a 12-can tray. Used only for the matching existing wholesale selling unit; price unchanged.",
+      "image": {
+        "file": "images/13-malta-guinness-330ml-24.webp",
+        "sourceImageUrl": "https://ghanaprovisions.com/cdn/shop/products/malta-guinness-can_large.jpg?v=1632394467",
+        "sourceDimensions": [
+          480,
+          480
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "99958484c7febfecf4de21f552d7619eba917f53103d53294c900d0452bbd64c",
+        "sourceSha256": "e0c5d4f660ef7966753cf264bab38536cb6459876e1950700fe771bd8e31c8f0",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      },
+      "catalogSku": "GH-WHO-0011"
+    },
+    {
+      "id": "GH-PACK-0014",
+      "name": "Kalyppo Multifruit — 24 × 200ml carton",
+      "brand": "Kalyppo",
+      "category": "Juice Drinks",
+      "packCount": 24,
+      "volumePerUnit": "200ml",
+      "barcode": null,
+      "supplierSku": "KA721DB58COS8NAFAMZ",
+      "status": "supplier-review",
+      "sourceRegion": "Ghana",
+      "sourcePage": "https://www.jumia.com.gh/kalyppo-multifruit-juice-200ml-24-pieces-1-carton-300895361.html",
+      "sourcePageStatus": "fetched",
+      "priceGhs": null,
+      "priceObservations": [
+        {
+          "price": 333,
+          "currency": "GHS",
+          "quotedUnit": "24 x 200ml",
+          "source": "https://www.jumia.com.gh/kalyppo-multifruit-juice-200ml-24-pieces-1-carton-300895361.html",
+          "observedAt": "2026-12-01",
+          "note": "Marketplace quote, not imported; photo/flavour consistency needs review."
+        }
+      ],
+      "packDepiction": "juice-carton tray",
+      "imageQuality": "review-required",
+      "notes": "Listing says Multifruit 200ml, but photo appears to show mixed carton colours. Exact flavour/size of pictured stock must be checked; not interchangeable with the existing 250ml SKU.",
+      "image": {
+        "file": "images/14-kalyppo-multifruit-200ml-24.webp",
+        "sourceImageUrl": "https://gh.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/16/3598003/1.jpg?7698",
+        "sourceDimensions": [
+          500,
+          500
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "9b33fb2a4877ff617253875a84aeb480d0b569e3c07627916b2db66159b98a24",
+        "sourceSha256": "63a2426fde2ea50c3f6aa612ec053427af1a8c249b21100f253d8ef3e57d9a8d",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0015",
+      "name": "Verna Water — 12 + 3 free × 500ml",
+      "brand": "Verna",
+      "category": "Water",
+      "packCount": 15,
+      "volumePerUnit": "500ml",
+      "barcode": null,
+      "supplierSku": null,
+      "status": "supplier-review",
+      "sourceRegion": "Ghana",
+      "sourcePage": "https://dujis.com/shop/product/verna-natural-mineral-water-500ml-x-15",
+      "sourcePageStatus": "fetch failed; indexed image/title only",
+      "priceGhs": null,
+      "priceObservations": [],
+      "packDepiction": "promotional shrink-wrapped water pack",
+      "imageQuality": "review-required",
+      "notes": "Pack visibly says 12 + 3 FREE. Page fetch failed; indexed title says 15. Keep as this promotional pack, not a 16-bottle pack.",
+      "image": {
+        "file": "images/15-verna-500ml-15-promo.webp",
+        "sourceImageUrl": "https://dujis.nyc3.cdn.digitaloceanspaces.com/shop/3204/conversions/verna-square_jpg.jpg",
+        "sourceDimensions": [
+          600,
+          600
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "056ea1c4328b90461a3b92826ad4b7a80ab70239c4142069670b14e608ef3dd8",
+        "sourceSha256": "3e4db09dfd50a5921b54000f7ddfc9ca8415979ceaa4c972f4719fa8e95fcc9f",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0016",
+      "name": "Bigoo Cola — 12 × 330ml",
+      "brand": "Bigoo",
+      "category": "Soft Drinks",
+      "packCount": 12,
+      "volumePerUnit": "330ml",
+      "barcode": null,
+      "supplierSku": null,
+      "status": "supplier-review",
+      "sourceRegion": "Unconfirmed",
+      "sourcePage": "https://provipack.store/products/bigoo-cola-330ml-12-pack",
+      "sourcePageStatus": "fetch failed; indexed image/title only",
+      "priceGhs": null,
+      "priceObservations": [],
+      "packDepiction": "shrink-wrapped multipack",
+      "imageQuality": "review-required",
+      "notes": "Source page fetch failed. Count/volume from indexed title; confirm Ghana variant before use.",
+      "image": {
+        "file": "images/16-bigoo-cola-330ml-12.webp",
+        "sourceImageUrl": null,
+        "sourceDimensions": [
+          500,
+          500
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "924be0c45b03add2881eac7350b903a20c56c617fd40203071294a35c4e86318",
+        "sourceSha256": "161916339721dfce27537e2e97fd2a193f09f844cac04ddbdf9f42cec7e51dc1",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0017",
+      "name": "Coca-Cola Original cans — 24 × 330ml",
+      "brand": "Coca-Cola",
+      "category": "Soft Drinks",
+      "packCount": 24,
+      "volumePerUnit": "330ml",
+      "barcode": null,
+      "supplierSku": "DRK-WA-0039",
+      "status": "supplier-review",
+      "sourceRegion": "UK",
+      "sourcePage": "https://www.surulerefoods.com/products/coke-original-can?variant=60083122176348",
+      "sourcePageStatus": "fetched",
+      "priceGhs": 240,
+      "priceObservations": [
+        {
+          "price": 15.99,
+          "currency": "GBP",
+          "quotedUnit": "24 x 330ml cans",
+          "source": "https://www.surulerefoods.com/products/coke-original-can?variant=60083122176348",
+          "observedAt": "2026-12-01",
+          "note": "UK asking price; no GHS conversion."
+        },
+        {
+          "price": 240,
+          "currency": "GHS",
+          "quotedUnit": "24 x 330ml",
+          "source": "https://jiji.com.gh/accra-metropolitan/meals-and-drinks/coca-cola-330ml-can-iconic-refreshing-taste-for-24-pack-wholesale-A5V62DqF2NfOahHyusel4PZd.html",
+          "observedAt": "2026-12-01",
+          "availability": "Available listing; stock not independently confirmed",
+          "note": "Ghana selling-unit quote from first pass; it does NOT verify this image is the Ghana regional packaging."
+        }
+      ],
+      "packDepiction": "can tray",
+      "imageQuality": "reviewed-clean",
+      "notes": "Imported-market reference. Source lists DRK-WA-0039 and GBP15.99/24, sold out. Do not treat foreign packaging as Ghana stock.",
+      "image": {
+        "file": "images/17-coke-original-330ml-24.webp",
+        "sourceImageUrl": "https://www.surulerefoods.com/cdn/shop/files/1722639200308089.jpg?v=1756450406&width=1445",
+        "sourceDimensions": [
+          960,
+          960
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "8a2b56ca34e2e988d128bfe413363693a1c348e988df3d7ca775853af669abf7",
+        "sourceSha256": "67c9c434dcda32f87e42bbbf72b448f118c1f910f23d14a9110176423ff853aa",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0018",
+      "name": "Coca-Cola Zero Sugar cans — 24 × 330ml",
+      "brand": "Coca-Cola",
+      "category": "Soft Drinks",
+      "packCount": 24,
+      "volumePerUnit": "330ml",
+      "barcode": null,
+      "supplierSku": null,
+      "status": "supplier-review",
+      "sourceRegion": "UK",
+      "sourcePage": "https://www.amazon.co.uk/coca-cola-cans-24-pack-330ml/s?k=coca+cola+cans+24+pack+330ml",
+      "sourcePageStatus": "search-results page only",
+      "priceGhs": null,
+      "priceObservations": [],
+      "packDepiction": "can tray",
+      "imageQuality": "review-required",
+      "notes": "Zero Sugar, not Original. Indexed product image from a search-results page; no exact product offer verified.",
+      "image": {
+        "file": "images/18-coke-zero-330ml-24.webp",
+        "sourceImageUrl": "https://m.media-amazon.com/images/I/71hanTPfmQL.jpg",
+        "sourceDimensions": [
+          2400,
+          2400
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "7263bcfdeec8c40f226b3ce6126163f28e06dd20325a065ac3541db43e655d0f",
+        "sourceSha256": "57e631b1ef18fa2fb8800d636998081c6e08b5effdec646ed407af3edd11552f",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0019",
+      "name": "Sprite Original cans — 24 × 330ml",
+      "brand": "Sprite",
+      "category": "Soft Drinks",
+      "packCount": 24,
+      "volumePerUnit": "330ml",
+      "barcode": null,
+      "supplierSku": null,
+      "status": "supplier-review",
+      "sourceRegion": "US marketplace / imported pack",
+      "sourcePage": "https://www.walmart.com/ip/Sprite-330ml-pack-of-24/6953856849",
+      "sourcePageStatus": "fetched",
+      "priceGhs": 240,
+      "priceObservations": [
+        {
+          "price": 240,
+          "currency": "GHS",
+          "quotedUnit": "24 x 330ml",
+          "source": "https://jiji.com.gh/accra-metropolitan/meals-and-drinks/sprite-330ml-can-crisp-lemon-lime-flavor-for-24-pack-wholesale-tB2HOUzEFCZxDSYRYm5UeJHC.html",
+          "observedAt": "2026-12-01",
+          "availability": "Available listing; stock not independently confirmed",
+          "note": "Ghana selling-unit quote from first pass; it does NOT verify this image is the Ghana regional packaging."
+        }
+      ],
+      "packDepiction": "can tray",
+      "imageQuality": "reviewed-clean",
+      "notes": "Out-of-stock page. Exact Ghana regional packaging unverified.",
+      "image": {
+        "file": "images/19-sprite-original-330ml-24.webp",
+        "sourceImageUrl": "https://i5.walmartimages.com/seo/Sprite-330ml-pack-of-24_34a6fd46-e4e5-476b-8420-084f42b32356.da4c5573781672d4928156ff64b701ee.jpeg",
+        "sourceDimensions": [
+          573,
+          573
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "d76464fa7f48f22480917e5d8d3a932f0a544b4d5e0f64261ba429c6535b7e4d",
+        "sourceSha256": "4887be6a28c981d27540563d833b49c39a75b76d43b5dcfabfa96f9d94e3e8a7",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0020",
+      "name": "Rush Energy — 12 bottles",
+      "brand": "Rush",
+      "category": "Energy Drinks",
+      "packCount": 12,
+      "volumePerUnit": null,
+      "barcode": null,
+      "supplierSku": null,
+      "status": "supplier-review",
+      "sourceRegion": "Ghana-facing store (USD display)",
+      "sourcePage": "https://www.bancenow.com/shop/rush-energy-x12/",
+      "sourcePageStatus": "fetched",
+      "priceGhs": null,
+      "priceObservations": [
+        {
+          "price": 4.91,
+          "currency": "USD",
+          "quotedUnit": "12 units",
+          "source": "https://www.bancenow.com/shop/rush-energy-x12/",
+          "observedAt": "2026-12-01",
+          "note": "Source displays USD. NOT converted into GHS; not a Ghana wholesale cost."
+        }
+      ],
+      "packDepiction": "shrink-wrapped multipack",
+      "imageQuality": "reviewed-clean",
+      "notes": "Actual Ghana-brand wrapped pack. Volume left unconfirmed rather than assuming it matches the existing 350ml SKU.",
+      "image": {
+        "file": "images/20-rush-energy-12.webp",
+        "sourceImageUrl": "https://www.bancenow.com/wp-content/uploads/2022/09/Rush-Energy-x12.png",
+        "sourceDimensions": [
+          408,
+          355
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "dfdbefa90a6a103589ba81b589f1716ecf51cc37b7cab615f1e88aeb278fa50b",
+        "sourceSha256": "b80f055dc13c63536dc378ce6e695193e6ba6bbb8f7c36c25b602dcd000916c1",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0021",
+      "name": "Fanta Orange cans — 24 × 330ml",
+      "brand": "Fanta",
+      "category": "Soft Drinks",
+      "packCount": 24,
+      "volumePerUnit": "330ml",
+      "barcode": null,
+      "supplierSku": "DRK-WA-0060",
+      "status": "supplier-review",
+      "sourceRegion": "UK",
+      "sourcePage": "https://www.surulerefoods.com/products/fanta-orange-cans?variant=60083122438492",
+      "sourcePageStatus": "fetched",
+      "priceGhs": 330,
+      "priceObservations": [
+        {
+          "price": 15.99,
+          "currency": "GBP",
+          "quotedUnit": "24 x 330ml cans",
+          "source": "https://www.surulerefoods.com/products/fanta-orange-cans?variant=60083122438492",
+          "observedAt": "2026-12-01",
+          "note": "UK asking price; no GHS conversion."
+        },
+        {
+          "price": 330,
+          "currency": "GHS",
+          "quotedUnit": "24 x 330ml",
+          "source": "https://jiji.com.gh/accra-metropolitan/meals-and-drinks/fanta-orange-24x330ml-jMYdswEFaGL2pnYqpC9KTWfL.html",
+          "observedAt": "2026-12-01",
+          "availability": "Available listing; stock not independently confirmed",
+          "note": "Ghana selling-unit quote from first pass; it does NOT verify this image is the Ghana regional packaging."
+        }
+      ],
+      "packDepiction": "can tray",
+      "imageQuality": "reviewed-clean",
+      "notes": "Imported-market reference; source variant DRK-WA-0060, GBP15.99/24, sold out. Ghana regional art unverified.",
+      "image": {
+        "file": "images/21-fanta-orange-330ml-24.webp",
+        "sourceImageUrl": "https://www.surulerefoods.com/cdn/shop/files/1722639275106974.jpg?v=1756450408&width=1946",
+        "sourceDimensions": [
+          640,
+          640
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "61efce52e243f880449f884c7ba0de884dbb02d9b940fc49513b0be1b119cc61",
+        "sourceSha256": "479baf860dae67807957339ebb6af866afdec3208301110c68a884d59cc5c0e8",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0022",
+      "name": "Coca-Cola Original PET — 6 × 1.5L",
+      "brand": "Coca-Cola",
+      "category": "Soft Drinks",
+      "packCount": 6,
+      "volumePerUnit": "1.5L",
+      "barcode": null,
+      "supplierSku": null,
+      "status": "supplier-review",
+      "sourceRegion": "UAE",
+      "sourcePage": "https://www.amazon.ae/Coca-Cola-Original-Bottles-Drinks-Refreshment/dp/B006JP6B12",
+      "sourcePageStatus": "fetched",
+      "priceGhs": 145,
+      "priceObservations": [
+        {
+          "price": 145,
+          "currency": "GHS",
+          "quotedUnit": "6 x 1.5L",
+          "source": "https://jiji.com.gh/east-legon/meals-and-drinks/coke-1-5lx6-68GRJnQF3Xpy68AiD8LoWYKy.html",
+          "observedAt": "2026-12-01",
+          "availability": "Available listing; stock not independently confirmed",
+          "note": "Ghana selling-unit quote from first pass; it does NOT verify this image is the Ghana regional packaging."
+        }
+      ],
+      "packDepiction": "wrapped PET multipack",
+      "imageQuality": "reviewed-clean",
+      "notes": "Source product page confirms 6 × 1.5L; currently unavailable. Ghana regional packaging unverified.",
+      "image": {
+        "file": "images/22-coke-original-1500ml-6.webp",
+        "sourceImageUrl": "https://m.media-amazon.com/images/I/71SYOKDk8qL.jpg",
+        "sourceDimensions": [
+          2000,
+          2000
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "055c3525a71620c32da7f6bcc5eb5aa1289dff27ef1044af536afaa62e669779",
+        "sourceSha256": "8b580d296eff76626759eea9f2dbb98086fc0b4f9f381450284f5a615a1aa3b6",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0023",
+      "name": "Supermalt Original — 6 × 330ml",
+      "brand": "Supermalt",
+      "category": "Malt Drinks",
+      "packCount": 6,
+      "volumePerUnit": "330ml",
+      "barcode": null,
+      "supplierSku": null,
+      "status": "supplier-review",
+      "sourceRegion": "UK",
+      "sourcePage": "https://www.amazon.co.uk/Supermalt-Original-Bottles-330ml/dp/B07S762NJZ",
+      "sourcePageStatus": "fetched",
+      "priceGhs": null,
+      "priceObservations": [],
+      "packDepiction": "bottle carrier pack",
+      "imageQuality": "reviewed-clean",
+      "notes": "Correct Supermalt brand (not Sodermalt). Imported pack reference; Ghana price/stock not established.",
+      "image": {
+        "file": "images/23-supermalt-330ml-6.webp",
+        "sourceImageUrl": "https://m.media-amazon.com/images/I/61VCHMkOKuL.jpg",
+        "sourceDimensions": [
+          1000,
+          1000
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "e92551c385a8d93092240250e52948d73685b7e95cc6d91d94a6beaa3eabd5fa",
+        "sourceSha256": "355e48c4fd5a6b9ce96ef54e4ec462bb85735818bcc4e058615ddc4eda7b10ec",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0024",
+      "name": "Malta Goya — 6 × 7 fl oz",
+      "brand": "Goya",
+      "category": "Malt Drinks",
+      "packCount": 6,
+      "volumePerUnit": "7 fl oz",
+      "barcode": null,
+      "supplierSku": null,
+      "status": "supplier-review",
+      "sourceRegion": "US",
+      "sourcePage": "https://www.walmart.com/ip/Malta-Goya-Malt-Beverage-6-ea/37620693?classType=REGULAR",
+      "sourcePageStatus": "fetched",
+      "priceGhs": null,
+      "priceObservations": [
+        {
+          "price": 4.96,
+          "currency": "USD",
+          "quotedUnit": "6 x 7 fl oz bottles",
+          "source": "https://www.walmart.com/ip/Malta-Goya-Malt-Beverage-6-ea/37620693?classType=REGULAR",
+          "observedAt": "2026-12-01",
+          "note": "US price; no GHS conversion."
+        }
+      ],
+      "packDepiction": "bottle carrier pack",
+      "imageQuality": "reviewed-clean",
+      "notes": "Six 7 fl oz glass bottles. NOT the previously held 40-bottle outer carton.",
+      "image": {
+        "file": "images/24-malta-goya-7floz-6.webp",
+        "sourceImageUrl": "https://i5.walmartimages.com/seo/Goya-Malta-Non-Alcoholic-Malt-Beverage-7-fl-oz-Bottles-6-Count_a7ebec4c-5862-4818-b6b5-9ec288049292_1.d8f137cfcc81872b8d323f766f7c6994.jpeg",
+        "sourceDimensions": [
+          573,
+          573
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "41bfa65dae6b9f5fa653550a161db3be8e6d970c6dac4d21fe460f5238757e7d",
+        "sourceSha256": "d7d237ce6c65e579b956bdbb9607f9df009863d06ea37894ce8cfa57de771d8d",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0025",
+      "name": "Big Boss Energy — 16 bottles",
+      "brand": "Big Boss",
+      "category": "Energy Drinks",
+      "packCount": 16,
+      "volumePerUnit": null,
+      "barcode": null,
+      "supplierSku": null,
+      "status": "supplier-review",
+      "sourceRegion": "Ghana-facing store (USD display)",
+      "sourcePage": "https://www.bancenow.com/shop/big-boss-energy-x16/",
+      "sourcePageStatus": "fetched",
+      "priceGhs": null,
+      "priceObservations": [
+        {
+          "price": 7,
+          "currency": "USD",
+          "quotedUnit": "16 units",
+          "source": "https://www.bancenow.com/shop/big-boss-energy-x16/",
+          "observedAt": "2026-12-01",
+          "note": "Source displays USD. NOT converted into GHS; not a Ghana wholesale cost."
+        }
+      ],
+      "packDepiction": "shrink-wrapped multipack",
+      "imageQuality": "reviewed-clean",
+      "notes": "Actual wrapped pack; source confirms 16 bottles. Confirm volume and current label with supplier.",
+      "image": {
+        "file": "images/25-big-boss-energy-16.webp",
+        "sourceImageUrl": "https://www.bancenow.com/wp-content/uploads/2022/09/Big-Boss-Energy-x16.png",
+        "sourceDimensions": [
+          408,
+          355
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "cdca5f9e8fcb08a7638440457fb016258026a05babb33b5fd9a463a4c02b1641",
+        "sourceSha256": "b740ac0680ebbe9c382bf5b63dba44de8aeeec30d0b98d42931f0f24929804bc",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0026",
+      "name": "Ribena Blackcurrant — 24 × 250ml",
+      "brand": "Ribena",
+      "category": "Juice Drinks",
+      "packCount": 24,
+      "volumePerUnit": "250ml",
+      "barcode": null,
+      "supplierSku": null,
+      "status": "supplier-review",
+      "sourceRegion": "UK price-marked pack / US listing",
+      "sourcePage": "https://www.walmart.com/ip/Ribena-Blackcurrant-Juice-Drink-250ml-Pack-of-24/7269023898",
+      "sourcePageStatus": "fetched",
+      "priceGhs": null,
+      "priceObservations": [],
+      "packDepiction": "outer carton and example carton",
+      "imageQuality": "reviewed-clean",
+      "notes": "Pack visibly says 24 cartons and 250ml, with UK 69p price mark. Not verified Ghana packaging.",
+      "image": {
+        "file": "images/26-ribena-blackcurrant-250ml-24.webp",
+        "sourceImageUrl": "https://i5.walmartimages.com/seo/Ribena-Blackcurrant-Juice-Drink-250ml-Pack-of-24_d921ef35-a13a-4a49-9898-1326975f1bf5.badae0c176023ea7dcca8719fd4bb4e2.jpeg",
+        "sourceDimensions": [
+          573,
+          573
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "bf647d8854666961a91362580c0f11fc336a81db625bd2ab5c4c047f56351f50",
+        "sourceSha256": "acbb69df0a6fe3943b71715094b9cbfe023b5b669dc652ef2ca96aeeb850acb5",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0027",
+      "name": "5 Star Kiddy — 20 bottles",
+      "brand": "5 Star",
+      "category": "Juice Drinks",
+      "packCount": 20,
+      "volumePerUnit": null,
+      "barcode": null,
+      "supplierSku": null,
+      "status": "supplier-review",
+      "sourceRegion": "Ghana-facing store (USD display)",
+      "sourcePage": "https://www.bancenow.com/shop/5-star-kiddy-pack-x20/",
+      "sourcePageStatus": "fetched",
+      "priceGhs": null,
+      "priceObservations": [
+        {
+          "price": 6,
+          "currency": "USD",
+          "quotedUnit": "20 units",
+          "source": "https://www.bancenow.com/shop/5-star-kiddy-pack-x20/",
+          "observedAt": "2026-12-01",
+          "note": "Source displays USD. NOT converted into GHS; not a Ghana wholesale cost."
+        }
+      ],
+      "packDepiction": "shrink-wrapped multipack",
+      "imageQuality": "reviewed-clean",
+      "notes": "Actual wrapped pack. Source main page displays USD6; related-product blocks show USD5.40. Quote is not a confirmed Ghana wholesale price.",
+      "image": {
+        "file": "images/27-5-star-kiddy-20.webp",
+        "sourceImageUrl": "https://www.bancenow.com/wp-content/uploads/2022/09/5-star-Kiddy-pack-x20.png",
+        "sourceDimensions": [
+          408,
+          355
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "df8b5757c9d340c13aa58a3813fc6c5c33331596c0896a5f8d6e785f2b74e095",
+        "sourceSha256": "45e62706f440735973f12d0673ffcca15f8b4eabe3e1723a1c58480d72c7e439",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0028",
+      "name": "Ceres Apple — 6 × 200ml",
+      "brand": "Ceres",
+      "category": "Juices",
+      "packCount": 6,
+      "volumePerUnit": "200ml",
+      "barcode": null,
+      "supplierSku": null,
+      "status": "supplier-review",
+      "sourceRegion": "South Africa",
+      "sourcePage": "https://www.checkers.co.za/product/ceres-apple-juice-pack-6-x-200ml-5d3af669f434cf84207387f0",
+      "sourcePageStatus": "fetched",
+      "priceGhs": null,
+      "priceObservations": [],
+      "packDepiction": "wrapped juice-carton multipack",
+      "imageQuality": "reviewed-clean",
+      "notes": "Fetched page confirms 6 × 200ml. Not 1L despite original search query; Ghana pack variant unverified.",
+      "image": {
+        "file": "images/28-ceres-apple-200ml-6.webp",
+        "sourceImageUrl": "https://catalog.sixty60.co.za/v2/files/6a60e3866e815b4771ec6ae0?width=1440&height=1440",
+        "sourceDimensions": [
+          1440,
+          1440
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "178c24f686a10b2314361332bd62b9015b1a3d6496dc17813761a7ea5765665f",
+        "sourceSha256": "8036f031ad2b4afb45c178cfda9bc21c7b68b8c003cc0648defa3676363b22fa",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0029",
+      "name": "Schweppes Tonic Water — 24 × 330ml",
+      "brand": "Schweppes",
+      "category": "Mixers",
+      "packCount": 24,
+      "volumePerUnit": "330ml",
+      "barcode": null,
+      "supplierSku": "12224601",
+      "status": "supplier-review",
+      "sourceRegion": "Singapore-origin / Bangladesh seller",
+      "sourcePage": "https://www.mawolatraders.com/product/schweppes-tonic-water-can-330-ml-24-pieces-full-case/",
+      "sourcePageStatus": "fetched",
+      "priceGhs": null,
+      "priceObservations": [
+        {
+          "price": 5200,
+          "currency": "BDT",
+          "quotedUnit": "24 cans, source title 330ml",
+          "source": "https://www.mawolatraders.com/product/schweppes-tonic-water-can-330-ml-24-pieces-full-case/",
+          "observedAt": "2026-12-01",
+          "note": "Volume conflict; foreign quote not imported or converted."
+        }
+      ],
+      "packDepiction": "wrapped can tray",
+      "imageQuality": "review-required",
+      "notes": "Page title says 24 × 330ml, but total-volume field says 7680ml (24 × 320ml). Hold exact volume pending label check.",
+      "image": {
+        "file": "images/29-schweppes-tonic-330ml-24.webp",
+        "sourceImageUrl": "https://www.mawolatraders.com/wp-content/uploads/2021/03/12224601-02.jpg",
+        "sourceDimensions": [
+          1024,
+          1024
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "8d0d1365e9a0674a718cf574bf8479771f3b9f7b6aa0633f1b752c09edf2dea6",
+        "sourceSha256": "deae5b003ab17c17c7812c8baeafe814d7f6c2f3ddf0f2017eea3e080ee84f9e",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    },
+    {
+      "id": "GH-PACK-0030",
+      "name": "Sprite Zero Sugar PET — 12 × 300ml",
+      "brand": "Sprite",
+      "category": "Soft Drinks",
+      "packCount": 12,
+      "volumePerUnit": "300ml",
+      "barcode": null,
+      "supplierSku": null,
+      "status": "supplier-review",
+      "sourceRegion": "Ghana-facing store (USD display)",
+      "sourcePage": "https://www.bancenow.com/shop/sprite-small-x12/",
+      "sourcePageStatus": "fetched",
+      "priceGhs": null,
+      "priceObservations": [
+        {
+          "price": 4.66,
+          "currency": "USD",
+          "quotedUnit": "12 units",
+          "source": "https://www.bancenow.com/shop/sprite-small-x12/",
+          "observedAt": "2026-12-01",
+          "note": "Source displays USD. NOT converted into GHS; not a Ghana wholesale cost."
+        }
+      ],
+      "packDepiction": "shrink-wrapped multipack",
+      "imageQuality": "review-required",
+      "notes": "Pack visibly says ZERO SUGAR and 12 × 300ml. Source generic title does not specify variant; not an Original Sprite replacement.",
+      "image": {
+        "file": "images/30-sprite-zero-300ml-12.webp",
+        "sourceImageUrl": "https://www.bancenow.com/wp-content/uploads/2022/09/Sprite-Small-x12.png",
+        "sourceDimensions": [
+          408,
+          355
+        ],
+        "outputDimensions": [
+          600,
+          600
+        ],
+        "sha256": "97943cf2cfdf6c1aa2d294e79f71822b211f2b2bc0f98ab6f77a3592f62d1306",
+        "sourceSha256": "fab183a0f76bac5af2cd78ed904093a275a84b7f603367a41df8f73bf6856d5e",
+        "retrieval": "Image-search cached preview; full-size source URL retained for audit.",
+        "processing": "White-margin trim, resize and white padding only; no AI packaging, watermark removal, or multiplication of a single bottle."
+      }
+    }
+  ]
+}

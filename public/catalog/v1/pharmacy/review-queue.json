@@ -1,0 +1,1666 @@
+[
+  {
+    "sku": "GH-PHA-0201",
+    "name": "Shinepharm Artemether + Lumefantrine 80/480mg — 6 Tablets",
+    "category": "Antimalarials",
+    "unit": "pack",
+    "size": "6 tablets",
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": "review-images/GH-PHA-0201.webp",
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "MANDATORY. Exact manufacturer identity and a matching reference image found; Ghana retail price and local pack revision still unverified.",
+      "Second-pass Ghana search still finds only manufacturer/export FOB offers in USD with large MOQs, not a Ghana retail quote. No currency conversion or competing brand price used."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": "https://www.medipharm.cn/ShowRoom/showproduct.php?id=37",
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null,
+    "imageAcquisitionPage": "https://id.made-in-china.com/co_ahmedipharm/product_Artemether-Lumefantrine-Tablet-80-480mg-with-GMP_uoyheoiruu.html",
+    "imageReview": "reference-only-not-approved-for-install",
+    "originalWidth": 550,
+    "originalHeight": 389,
+    "imageSha256": "158486b4e5daf1b2ff50e26e58c9be615d614d394ad3fe94889e6d40964fc5f6",
+    "rightsStatus": "permission-not-verified",
+    "brand": "Shinepharm",
+    "strength": "80mg/480mg",
+    "manufacturerProductCode": "AMC12005-03"
+  },
+  {
+    "sku": "GH-PHA-0202",
+    "name": "Lufart Artemether/Lumefantrine 20/120mg — 24 Tablets",
+    "category": "Antimalarials",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Reject downloaded carton photo: visible expiry 07/2025. Need current 24-tablet patient pack and unit-specific quote; photo was a 10 x 24 outer carton."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0203",
+    "name": "Artesunate Injection 60mg",
+    "category": "Antimalarials",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Select brand and vial/diluent kit; injection must be supplied/used under professional supervision. No photo from an unverified export-only brand will be substituted.",
+      "Exact Ghana price found. Candidate pack has retailer logo; need clean exact current pack photo and pharmacist confirmation of diluent kit/administration."
+    ],
+    "priceObservations": [
+      {
+        "currency": "GHS",
+        "observedAt": "2026-12-01",
+        "source": "https://countrymedicalpharmacy.com/product/artenate-60-artesunate-60mg-inj/",
+        "availability": "listed-in-stock",
+        "note": "Exact Ghana price found. Candidate pack has retailer logo; need clean exact current pack photo and pharmacist confirmation of diluent kit/administration.",
+        "price": 17,
+        "quotedUnit": "Artenate-60 60mg single-dose injection combipack"
+      }
+    ],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0204",
+    "name": "Artemether Injection",
+    "category": "Antimalarials",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": "review-images/GH-PHA-0204.webp",
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Artemether and artesunate injections are different medicines, not one combined product. Select exact strength, ampoule count and Ghana supplier; professional administration required."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": "https://www.medipharm.cn/ShowRoom/showproduct.php?id=48",
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null,
+    "imageAcquisitionPage": "https://www.medipharm.cn/ShowRoom/showproduct.php?id=48",
+    "imageReview": "reference-only-not-approved-for-install",
+    "originalWidth": 400,
+    "originalHeight": 400,
+    "imageSha256": "cf7bf65bc5f9cf2731e251a92559e3c09c93d928788e8587e0c7b9ab125dbb0c",
+    "rightsStatus": "permission-not-verified"
+  },
+  {
+    "sku": "GH-PHA-0205",
+    "name": "Quinine Sulphate Tablets",
+    "category": "Antimalarials",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Select a Ghana-stocked brand and exact strength/pack; obtain unit-specific price and a current, clean matching photo."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0207",
+    "name": "Artefan Artemether/Lumefantrine Tablets",
+    "category": "Antimalarials",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": "review-images/GH-PHA-0207.webp",
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Interpret ftpd as unresolved user text, not a brand. Select exact strength and patient pack; Ghana availability and price not verified."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": "https://drugcarts.com/product/artefan-80mg-480mg-tablet",
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null,
+    "imageAcquisitionPage": "https://drugcarts.com/product/artefan-80mg-480mg-tablet",
+    "imageReview": "reference-only-not-approved-for-install",
+    "originalWidth": 500,
+    "originalHeight": 500,
+    "imageSha256": "e6e97d7eb957bec3144eacd778199d0a00ebae613e7177d045d3667f41b33c44",
+    "rightsStatus": "permission-not-verified"
+  },
+  {
+    "sku": "GH-PHA-0208",
+    "name": "Paracetamol 500mg — 20 Tablets",
+    "category": "Pain Relief",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Existing GH-PHA-0005 is one strip of 10, not 20. Need price for an actual 20-tablet selling unit; do not simply relabel a 10-tablet price."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0209",
+    "name": "Panadol Original 500mg — 20 Tablets",
+    "category": "Pain Relief",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Existing Advance 16, Actifast 10 and Night 20 are different variants. No silent substitution for plain Panadol 20."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0210",
+    "name": "Ibuprofen 400mg Tablets",
+    "category": "Pain Relief",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Tobufen 400mg tablet listing verified at 0.42/tablet; correct tablet photo is a tabletop outer carton. Separate clean exact tablet image needed; suspension result rejected."
+    ],
+    "priceObservations": [
+      {
+        "price": 0.42,
+        "currency": "GHS",
+        "quotedUnit": "tablet",
+        "source": "https://www.ggsh.com.gh/product/ibuprofen-400-mg-tablet/",
+        "observedAt": "2026-12-01",
+        "note": ""
+      },
+      {
+        "currency": "GHS",
+        "observedAt": "2026-12-01",
+        "source": "https://www.ggsh.com.gh/product/ibuprofen-400-mg-tablet/",
+        "availability": "not-verified",
+        "note": "Tobufen 400mg tablet listing verified at 0.42/tablet; correct tablet photo is a tabletop outer carton. Separate clean exact tablet image needed; suspension result rejected.",
+        "price": 0.42,
+        "quotedUnit": "1 tablet"
+      }
+    ],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0211",
+    "name": "Diclofenac Sodium 50mg Tablets",
+    "category": "Pain Relief",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Downloaded options included an unrelated US bottle and a watermarked strip. Need a matching Ghana pack; do not substitute potassium salt or SR formulation.",
+      "Additional Dicloflex query returned watermarked Dicloliv/Livealth, not Dicloflex; Ghana Diclofen listing conflicts on sodium versus potassium. Do not conflate salts or SR forms."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0213",
+    "name": "Aspirin 300mg Tablets",
+    "category": "Pain Relief",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Select a Ghana-stocked brand and exact strength/pack; obtain unit-specific price and a current, clean matching photo."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0214",
+    "name": "Tramadol 50mg",
+    "category": "Pain Relief",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Controlled/prescription medicine. Pharmacist must verify Ghana schedule, licensing, procurement and tracking before admission."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null,
+    "controlled": true
+  },
+  {
+    "sku": "GH-PHA-0216",
+    "name": "Blopen P Tablets",
+    "category": "Pain Relief",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Reject available handheld/shelf photograph as unclean. Verify exact combination and strengths on physical pack; do not assume all Blopen variants are identical."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0217",
+    "name": "Buscopan Hyoscine Butylbromide 10mg Tablets",
+    "category": "Pain Relief",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": "review-images/GH-PHA-0217.webp",
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Clean regional pack reference found; current Ghana pack-specific price still required. Buscomed is a separate brand, not Buscopan."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": "https://www.ramsaypharmacyonline.com.au/en/pharmacy/general-health/digestive-health/antidiarrhoeal/buscopan-hyoscine-butylbromide-10mg-tablets-20/",
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null,
+    "imageAcquisitionPage": "https://www.ramsaypharmacyonline.com.au/en/pharmacy/general-health/digestive-health/antidiarrhoeal/buscopan-hyoscine-butylbromide-10mg-tablets-20/",
+    "imageReview": "reference-only-not-approved-for-install",
+    "originalWidth": 400,
+    "originalHeight": 400,
+    "imageSha256": "32ba4131c851789a4b327b4b5741510a84202b599129a0c0153f46e20e07ed90",
+    "rightsStatus": "permission-not-verified"
+  },
+  {
+    "sku": "GH-PHA-0218",
+    "name": "Saridon Tablets",
+    "category": "Pain Relief",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Saridon and Cafol are not established aliases. Select exact manufacturer, composition and pack."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0219",
+    "name": "Cafol Tablets",
+    "category": "Pain Relief",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "User included a question mark. Confirm intended brand/product and composition before pricing or admitting."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0220",
+    "name": "Ampicillin",
+    "category": "Antibiotics",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Select strength and form: capsules and injection must not share one SKU.",
+      "Medopharm query returned watermarked Omega ampicillin 500mg/100, not verified Ghana-stocked brand. Need exact selected brand/form/pack and price."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0221",
+    "name": "Metronidazole 250mg Tablets",
+    "category": "Antibiotics",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Keep separate from 500mg; 400mg search images do not match this requested strength.",
+      "Flagyl search returned watermarked 400mg pack, not requested 250mg. No matching Ghana tablet price verified."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0222",
+    "name": "Metronidazole 500mg Tablets",
+    "category": "Antibiotics",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Keep separate from 250mg; 400mg search images do not match this requested strength.",
+      "Flagyl 500mg Ghana result was vaginal pessaries, not oral tablets. Do not substitute route; need exact oral-tablet image and price."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0223",
+    "name": "Erythromycin 250mg Tablets",
+    "category": "Antibiotics",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Enamycin erythromycin 250mg/100-tablet price verified; retailer uses placeholder image. Need clean exact brand/pack photo."
+    ],
+    "priceObservations": [
+      {
+        "currency": "GHS",
+        "observedAt": "2026-12-01",
+        "source": "https://countrymedicalpharmacy.com/product/enamycin-tablets-250mg-100/",
+        "availability": "listed-in-stock",
+        "note": "Enamycin erythromycin 250mg/100-tablet price verified; retailer uses placeholder image. Need clean exact brand/pack photo.",
+        "price": 100,
+        "quotedUnit": "100 tablets"
+      }
+    ],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0224",
+    "name": "Ceftriaxone Injection",
+    "category": "Antibiotics",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": "review-images/GH-PHA-0224.webp",
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Zoxon ceftriaxone 1g single-vial Ghana listing verified; candidate vial photo only 177px wide. Need sharper clean exact kit/route photo and diluent confirmation; professional administration."
+    ],
+    "priceObservations": [
+      {
+        "currency": "GHS",
+        "observedAt": "2026-12-01",
+        "source": "https://countrymedicalpharmacy.com/product/zoxon-1000mg-inj-1s/",
+        "availability": "listed-in-stock",
+        "note": "Zoxon ceftriaxone 1g single-vial Ghana listing verified; candidate vial photo only 177px wide. Need sharper clean exact kit/route photo and diluent confirmation; professional administration.",
+        "price": 32,
+        "quotedUnit": "1 vial"
+      }
+    ],
+    "imageSourcePage": "https://kanozon.com/en-us/products/zoxon-ceftriazome-injection-1000mg",
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null,
+    "imageAcquisitionPage": "https://kanozon.com/en-us/products/zoxon-ceftriazome-injection-1000mg",
+    "imageReview": "reference-only-not-approved-for-install",
+    "originalWidth": 177,
+    "originalHeight": 383,
+    "imageSha256": "ac1dacf6052ae9fe776ecf2fb226d06a314424ce572c80dea298129b57d87007",
+    "rightsStatus": "permission-not-verified",
+    "imageNotes": "Exact 1g vial identifiable; low resolution (177px wide), insufficient final-art quality. No diluent pictured."
+  },
+  {
+    "sku": "GH-PHA-0225",
+    "name": "Gentamicin",
+    "category": "Antibiotics",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Select route, strength and pack. Injection, eye/ear drops and topical products are distinct SKUs."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0226",
+    "name": "Augmentin Amoxicillin/Clavulanate 625mg Tablets",
+    "category": "Antibiotics",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": "review-images/GH-PHA-0226.webp",
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "625mg/14-tablet reference image found; confirm exact Ghana selling-unit price. Do not confuse with 1g or paediatric suspension."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": "https://medecify.com/product/augmentin-625mg-tablets-x-14/",
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null,
+    "imageAcquisitionPage": "https://medecify.com/product/augmentin-625mg-tablets-x-14/",
+    "imageReview": "reference-only-not-approved-for-install",
+    "originalWidth": 600,
+    "originalHeight": 600,
+    "imageSha256": "3f3b0e1b679229a56a099f5db4ab0f662fb3781738f136da25dfae2e8836e3e4",
+    "rightsStatus": "permission-not-verified"
+  },
+  {
+    "sku": "GH-PHA-0227",
+    "name": "Flucloxacillin Capsules",
+    "category": "Antibiotics",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Select 250mg or 500mg pack. Do not combine with cloxacillin or amoxicillin combinations.",
+      "Exact Ghana listing and tabletop photo verified. Clean search result was another manufacturer (lion shield, not B&B). Need clean matching Brown & Burk 28-capsule photo."
+    ],
+    "priceObservations": [
+      {
+        "currency": "GHS",
+        "observedAt": "2026-12-01",
+        "source": "https://countrymedicalpharmacy.com/product/flucloxacillin-500mg-caps-28s-brown-and-burk/",
+        "availability": "listed-in-stock",
+        "note": "Exact Ghana listing and tabletop photo verified. Clean search result was another manufacturer (lion shield, not B&B). Need clean matching Brown & Burk 28-capsule photo.",
+        "price": 145,
+        "quotedUnit": "Brown & Burk 500mg, 28 capsules"
+      }
+    ],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0228",
+    "name": "Cloxacillin",
+    "category": "Antibiotics",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Separate medicine from flucloxacillin. Select strength, dosage form and Ghana pack."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0229",
+    "name": "Septrin Co-trimoxazole 480mg Tablets",
+    "category": "Antibiotics",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": "review-images/GH-PHA-0229.webp",
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Select a Ghana-stocked brand and exact strength/pack; obtain unit-specific price and a current, clean matching photo."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": "https://healthboutiquejo.com/products/septrin%C2%AE-tablets-480-mg-20-tablets-co-trimoxazole-antibiotic-therapy",
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null,
+    "imageAcquisitionPage": "https://healthboutiquejo.com/products/septrin%C2%AE-tablets-480-mg-20-tablets-co-trimoxazole-antibiotic-therapy",
+    "imageReview": "reference-only-not-approved-for-install",
+    "originalWidth": 1024,
+    "originalHeight": 683,
+    "imageSha256": "4faa1f82544b2d8b21284ca353b846d662f4fbeb5908e4112d9bea3bb5558b97",
+    "rightsStatus": "permission-not-verified"
+  },
+  {
+    "sku": "GH-PHA-0230",
+    "name": "Flagyl Metronidazole Tablets",
+    "category": "Antibiotics",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Select 250mg/400mg/500mg exact strength as stocked; do not use a 400mg image for a generic 500mg record.",
+      "400mg search photo is a watermarked 540-tablet Abbott carton; cannot reuse for a 500mg oral tablet or a 10-pessary Ghana listing."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0231",
+    "name": "Cetirizine 10mg — Generic Tablets",
+    "category": "Cold & Cough",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Benadryl cetirizine 10mg is already GH-PHA-0006 (per tablet). Add a lower-cost Ghana-stocked generic only after brand/pack/price validation."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0232",
+    "name": "Promethazine Syrup",
+    "category": "Cold & Cough",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Select concentration and volume. Existing Rhinathiol Promethazine is a combination cough product, not proof of an interchangeable plain syrup."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0233",
+    "name": "Xylometazoline Nasal Drops",
+    "category": "Cold & Cough",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Choose adult/child concentration and volume. Nezeril commonly contains oxymetazoline; do not label it as a xylometazoline synonym."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0234",
+    "name": "Halls Lozenges",
+    "category": "Cold & Cough",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Select locally stocked flavour and count. Downloaded US bag is not evidence of the Ghana selling unit."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0235",
+    "name": "Vicks VapoRub 50g",
+    "category": "Cold & Cough",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Ghana search snapshot quotes GH₵140.40/50g; live retailer page could not be fetched. Reference image includes retailer logo. Obtain current unit price and licensed clean image."
+    ],
+    "priceObservations": [
+      {
+        "price": 140.4,
+        "currency": "GHS",
+        "quotedUnit": "50g jar",
+        "source": "https://addpharma4u.com/product/vicks-vaporub-50g/",
+        "observedAt": "2026-12-01",
+        "note": "Search snapshot only; live fetch failed."
+      }
+    ],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0236",
+    "name": "Oral Rehydration Salts — WHO Low-Osmolarity Sachet",
+    "category": "Stomach & Digestion",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Live Hydrolyte parent selects Lemon at 58.72/25-sachet box; indexed Plain image is not that selected flavour. Lemon candidate has retailer logo and older pack composition differs; need clean current same-flavour photo and formulation confirmation. Do not use secondary mislabeled 2.35/Bx as box price.",
+      "Per-sachet unit explicit but no selected brand/flavour, formulation, reconstitution volume or product photo. Do not attach this generic quote to a specific Hydrolyte variant."
+    ],
+    "priceObservations": [
+      {
+        "price": 52.12,
+        "currency": "GHS",
+        "quotedUnit": "parent product / Bx ambiguous",
+        "source": "https://www.meldinpharma.com/shop/ors-dannex-11382",
+        "observedAt": "2026-12-01",
+        "note": "Do not assign this parent quote to a single sachet."
+      },
+      {
+        "price": 3,
+        "currency": "GHS",
+        "quotedUnit": "sachet",
+        "source": "https://www.scabpharmacy.com/product/ors-dannex-sachet/",
+        "observedAt": "2026-12-01",
+        "note": "Search snapshot only; live fetch HTTP 500. Formulation and image still need verification."
+      },
+      {
+        "currency": "GHS",
+        "observedAt": "2026-12-01",
+        "source": "https://www.meldinpharma.com/shop/hydrolyte-ors-1480",
+        "availability": "listed-in-stock",
+        "note": "Live Hydrolyte parent selects Lemon at 58.72/25-sachet box; indexed Plain image is not that selected flavour. Lemon candidate has retailer logo and older pack composition differs; need clean current same-flavour photo and formulation confirmation. Do not use secondary mislabeled 2.35/Bx as box price.",
+        "price": 58.72,
+        "quotedUnit": "25-sachet box, lemon selected"
+      },
+      {
+        "currency": "GHS",
+        "observedAt": "2026-12-01",
+        "source": "https://alphadeltapharmacy.com/product/ors-25s-all-type-per-sachet/",
+        "availability": "listed-in-stock",
+        "note": "Per-sachet unit explicit but no selected brand/flavour, formulation, reconstitution volume or product photo. Do not attach this generic quote to a specific Hydrolyte variant.",
+        "price": 2.5,
+        "quotedUnit": "1 sachet, all types"
+      }
+    ],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0237",
+    "name": "Magnesium Trisilicate Antacid",
+    "category": "Stomach & Digestion",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Select mixture/tablets and exact volume/strength. Reference Care 200ml bottle is not evidence of Ghana unit price.",
+      "Exact Western 200ml Ghana price verified. Image search returned Kent or Care, different brands. Need clean exact Western photo and label."
+    ],
+    "priceObservations": [
+      {
+        "currency": "GHS",
+        "observedAt": "2026-12-01",
+        "source": "https://countrymedicalpharmacy.com/product/mmt-mist-magnesium-trisilicate-200ml-western/",
+        "availability": "listed-in-stock",
+        "note": "Exact Western 200ml Ghana price verified. Image search returned Kent or Care, different brands. Need clean exact Western photo and label.",
+        "price": 10,
+        "quotedUnit": "Western MMT 200ml bottle"
+      }
+    ],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0238",
+    "name": "Ranitidine 150mg Tablets",
+    "category": "Stomach & Digestion",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": true,
+    "reviewStatus": "regulatory-hold",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Not admitted: requires explicit current Ghana FDA authorisation/recall-status review. Withdrawals elsewhere do not establish Ghana legal status."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0239",
+    "name": "Sucralfate",
+    "category": "Stomach & Digestion",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Select plain sucralfate form and strength. Do not silently substitute a sucralfate/oxetacaine combination."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0240",
+    "name": "Mebendazole 100mg Tablets",
+    "category": "Stomach & Digestion",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Select Ghana brand/pack; watermarked Mebex image rejected for clean-photo requirement."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0241",
+    "name": "Zinc Sulphate Dispersible Tablets",
+    "category": "Stomach & Digestion",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Select paediatric strength/form and verify elemental zinc amount. Adult zinc picolinate supplements are not a substitute; no treatment-dose instructions included.",
+      "Price 20 found but selling-unit count unclear. Candidate front says Cimetidine 20mg while lower label says zinc; reject contradictory stock art. Verify elemental zinc, sulphate form, count and genuine packaging.",
+      "Per-strip GHS2 explicit, but contradictory Cimetidine/Zinc stock image rejected. Do not use GHS20 ambiguous-pack price as GHS2 strip price or infer tablets per strip."
+    ],
+    "priceObservations": [
+      {
+        "currency": "GHS",
+        "observedAt": "2026-12-01",
+        "source": "https://countrymedicalpharmacy.com/product/zintab-20mg/",
+        "availability": "listed-in-stock",
+        "note": "Price 20 found but selling-unit count unclear. Candidate front says Cimetidine 20mg while lower label says zinc; reject contradictory stock art. Verify elemental zinc, sulphate form, count and genuine packaging.",
+        "price": 20,
+        "quotedUnit": "Zintab 20mg, pack count unconfirmed"
+      },
+      {
+        "currency": "GHS",
+        "observedAt": "2026-12-01",
+        "source": "https://alphadeltapharmacy.com/product/zintab-20mg-zinc-per-strip/",
+        "availability": "listed-in-stock",
+        "note": "Per-strip GHS2 explicit, but contradictory Cimetidine/Zinc stock image rejected. Do not use GHS20 ambiguous-pack price as GHS2 strip price or infer tablets per strip.",
+        "price": 2,
+        "quotedUnit": "1 strip, count to confirm"
+      }
+    ],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null,
+    "rejectedImages": [
+      {
+        "source": "https://alphadeltapharmacy.com/product/zintab-20mg-zinc-per-strip/",
+        "reason": "Contradictory front artwork says Cimetidine 20mg while side says elemental zinc; not accepted as authentic zinc label."
+      }
+    ]
+  },
+  {
+    "sku": "GH-PHA-0242",
+    "name": "Ferrous Sulphate Tablets",
+    "category": "Vitamins & Supplements",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Exeter 200mg/30 tablets verified at 13.70. Clean candidate actually shows 28 tablets, while exact 30-tablet retailer photo has a logo. Need clean exact 30-tablet image."
+    ],
+    "priceObservations": [
+      {
+        "currency": "GHS",
+        "observedAt": "2026-12-01",
+        "source": "https://www.meldinpharma.com/shop/ecl-exe-081-ferrous-sulphate-200mg-exeter-30-s-1680?attribute_values=2947%2C4771",
+        "availability": "not-verified",
+        "note": "Exeter 200mg/30 tablets verified at 13.70. Clean candidate actually shows 28 tablets, while exact 30-tablet retailer photo has a logo. Need clean exact 30-tablet image.",
+        "price": 13.7,
+        "quotedUnit": "30 tablets"
+      }
+    ],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0243",
+    "name": "Folic Acid 5mg Tablets",
+    "category": "Vitamins & Supplements",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": "review-images/GH-PHA-0243.webp",
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Ecl 5mg/500 tablets listing observed at 23.77, with multiple brand variants. Current matching clean Ecl photo still required; do not pair Crescent/PharmaMT image.",
+      "28-tablet count/unit verified but retailer placeholder and unspecified UK brand. Need supplier brand confirmation before assigning clean Crescent 28-tablet reference."
+    ],
+    "priceObservations": [
+      {
+        "currency": "GHS",
+        "observedAt": "2026-12-01",
+        "source": "https://primepharmacygroup.com/products/folic-acid-5mg-tab-uk-assorted",
+        "availability": "not-verified",
+        "note": "UK assorted 5mg pack is 21.09 but count/brand may vary; clean Crescent 28 reference cannot establish quoted pack identity. Ecl 500-tablet listing is a different brand/count. Confirm exact supplier variant/count before pricing.",
+        "price": 21.09,
+        "quotedUnit": "1 pack, count unconfirmed"
+      },
+      {
+        "currency": "GHS",
+        "observedAt": "2026-12-01",
+        "source": "https://www.meldinpharma.com/shop/folic-acid-tab-50x10-3236",
+        "availability": "not-verified",
+        "note": "Ecl 5mg/500 tablets listing observed at 23.77, with multiple brand variants. Current matching clean Ecl photo still required; do not pair Crescent/PharmaMT image.",
+        "price": 23.77,
+        "quotedUnit": "500 tablets, Ecl default"
+      },
+      {
+        "currency": "GHS",
+        "observedAt": "2026-12-01",
+        "source": "https://alphadeltapharmacy.com/product/folic-acid-5mg-uk-tab-28s-per-pack/",
+        "availability": "listed-in-stock",
+        "note": "28-tablet count/unit verified but retailer placeholder and unspecified UK brand. Need supplier brand confirmation before assigning clean Crescent 28-tablet reference.",
+        "price": 20,
+        "quotedUnit": "UK 5mg 28-tablet pack, brand unspecified"
+      }
+    ],
+    "imageSourcePage": "https://www.meldinpharma.com/shop/ecl-exe-97-folic-acid-tabs-5mg-28-exeter-1678",
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null,
+    "imageAcquisitionPage": "https://www.meldinpharma.com/shop/ecl-exe-97-folic-acid-tabs-5mg-28-exeter-1678",
+    "imageReview": "reference-only-not-approved-for-install",
+    "originalWidth": 1024,
+    "originalHeight": 1024,
+    "imageSha256": "cf4c6539a90eeb12f2e7425185c1f00fa45597c6312c70412e4142b1f7a75298",
+    "rightsStatus": "permission-not-verified"
+  },
+  {
+    "sku": "GH-PHA-0248",
+    "name": "Metformin 1000mg Tablets",
+    "category": "Antidiabetics",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Select a Ghana-stocked brand and exact strength/pack; obtain unit-specific price and a current, clean matching photo."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0249",
+    "name": "Insulin",
+    "category": "Antidiabetics",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Select exact insulin type, concentration, vial/cartridge/pen and pack. Cold-chain storage and supplier validation required; never one generic interchangeable insulin SKU."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0250",
+    "name": "Glucophage 500mg Tablets",
+    "category": "Antidiabetics",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": "review-images/GH-PHA-0250.webp",
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "30-tablet regional reference image found. Ghana parent listing gives GH₵175.87/Pkt but does not confirm pack count; price not copied into a 30-tablet product."
+    ],
+    "priceObservations": [
+      {
+        "price": 175.87,
+        "currency": "GHS",
+        "quotedUnit": "Pkt, count not stated",
+        "source": "https://www.meldinpharma.com/shop/glucophage-tab-9354",
+        "observedAt": "2026-12-01",
+        "note": ""
+      }
+    ],
+    "imageSourcePage": "https://healthplusnigeria.com/products/glucophage-500mg-tablets-x-30",
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null,
+    "imageAcquisitionPage": "https://healthplusnigeria.com/products/glucophage-500mg-tablets-x-30",
+    "imageReview": "reference-only-not-approved-for-install",
+    "originalWidth": 1000,
+    "originalHeight": 1000,
+    "imageSha256": "05c960a0fd41dba9db0d850f6c90f2d0913ebaf93760bd4deb6b8def332c80fe",
+    "rightsStatus": "permission-not-verified"
+  },
+  {
+    "sku": "GH-PHA-0251",
+    "name": "Glucophage 850mg Tablets",
+    "category": "Antidiabetics",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Select a Ghana-stocked brand and exact strength/pack; obtain unit-specific price and a current, clean matching photo."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0256",
+    "name": "Enalapril 10mg Tablets",
+    "category": "Antihypertensives",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Reject 5mg US label; not the requested strength or a verified Ghana pack.",
+      "Accord candidate shows 5mg/10mg/20mg packs together; other result is only a logo. No Ghana 10mg pack-specific price verified."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0257",
+    "name": "Povidone Iodine / Betadine Antiseptic",
+    "category": "Skin & First Aid",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Select concentration, solution/ointment and volume. Generic povidone iodine must not be assigned Betadine branding."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0258",
+    "name": "Hydrogen Peroxide",
+    "category": "Skin & First Aid",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Live listing selects Bells 6%/200ml at 21.25; downloaded Care 3% image is a different strength/brand. Obtain clean exact 6% bottle image."
+    ],
+    "priceObservations": [
+      {
+        "currency": "GHS",
+        "observedAt": "2026-12-01",
+        "source": "https://www.meldinpharma.com/shop/hydrogen-peroxide-1477",
+        "availability": "not-verified",
+        "note": "Live listing selects Bells 6%/200ml at 21.25; downloaded Care 3% image is a different strength/brand. Obtain clean exact 6% bottle image.",
+        "price": 21.25,
+        "quotedUnit": "200ml, 6%, Bells default"
+      }
+    ],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0259",
+    "name": "Zinc Oxide Ointment",
+    "category": "Skin & First Aid",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Select a Ghana-stocked brand and exact strength/pack; obtain unit-specific price and a current, clean matching photo."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0260",
+    "name": "Hydrocortisone 1% Cream",
+    "category": "Skin & First Aid",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Lavina hydrocortisone 1%/15g listed at 11, out of stock. Candidate is pink patterned-background photo without readable 1%/Lavina on front. Need clean legible exact label; do not admit as verified 1% art."
+    ],
+    "priceObservations": [
+      {
+        "currency": "GHS",
+        "observedAt": "2026-12-01",
+        "source": "https://trafalgargategh.com/product/hydrocortisone-1-cream-15g-lavina/",
+        "availability": "out-of-stock",
+        "note": "Lavina hydrocortisone 1%/15g listed at 11, out of stock. Candidate is pink patterned-background photo without readable 1%/Lavina on front. Need clean legible exact label; do not admit as verified 1% art.",
+        "price": 11,
+        "quotedUnit": "15g, 1%, Lavina"
+      }
+    ],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0262",
+    "name": "Aloe Vera Gel",
+    "category": "Skin & First Aid",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Select brand, ingredients and volume; cosmetic gels are not treated as equivalent medicinal products."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0263",
+    "name": "Medicated Soap",
+    "category": "Skin & First Aid",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "out-of-scope",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Optional non-core addition; excluded from this medicine-first starter. Revisit under Personal Care with exact brand/size."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0264",
+    "name": "Vitamin K Injection",
+    "category": "Maternal & Child Health",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Optional; select formulation/concentration and vial count. Professional administration and local pharmacist approval required."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0265",
+    "name": "Misoprostol",
+    "category": "Maternal & Child Health",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Optional; no blanket assertion about Ghana legality. Licensed pharmacist must confirm product registration, indication-specific dispensing controls, strength and procurement."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0266",
+    "name": "Ferrous Sulphate + Folic Acid",
+    "category": "Maternal & Child Health",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Select exact component strengths, brand and pack. Not a duplicate of plain iron or folic acid.",
+      "Ferrograd Folic clean 30-tablet photo shows dried ferrous sulphate 325mg + folic acid 0.35mg, but no matching Ghana pack price established. Do not pair with different iron/folate strengths."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0267",
+    "name": "Baby Powder / Talc",
+    "category": "Maternal & Child Health",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "out-of-scope",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "User notes this is not medicine; excluded from medicine-first scope."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0268",
+    "name": "Vitamin A Capsules",
+    "category": "Maternal & Child Health",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": true,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Select strength and pack; do not substitute polio vaccine/drops. High-dose products require professional programme/dispensing review."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0269",
+    "name": "Polio Vaccine / Drops",
+    "category": "Maternal & Child Health",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": true,
+    "reviewStatus": "professional-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Optional programme vaccine, not a Vitamin A alias. Requires authorised supply and cold-chain/programme review."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0270",
+    "name": "Albendazole 200mg",
+    "category": "Stomach & Digestion",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Separate from 400mg; select tablets/suspension and exact pack."
+    ],
+    "priceObservations": [],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  },
+  {
+    "sku": "GH-PHA-0271",
+    "name": "Albendazole 400mg",
+    "category": "Stomach & Digestion",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": "review-images/GH-PHA-0271.webp",
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Zentel single-tablet regional reference found; current Ghana unit price required. Do not substitute 200mg suspension/tablets.",
+      "Ghana title says tablet but body incorrectly describes suspension; strength/count absent. Do not attach 400mg single-tablet reference until exact pack is confirmed."
+    ],
+    "priceObservations": [
+      {
+        "currency": "GHS",
+        "observedAt": "2026-12-01",
+        "source": "https://countrymedicalpharmacy.com/product/zentel-tablet/",
+        "availability": "listed-in-stock",
+        "note": "Ghana title says tablet but body incorrectly describes suspension; strength/count absent. Do not attach 400mg single-tablet reference until exact pack is confirmed.",
+        "price": 26,
+        "quotedUnit": "Zentel tablet, strength/count unconfirmed"
+      }
+    ],
+    "imageSourcePage": "https://safegenericlife.com/product/zentel-400mg-albendazole",
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null,
+    "imageAcquisitionPage": "https://safegenericlife.com/product/zentel-400mg-albendazole",
+    "imageReview": "reference-only-not-approved-for-install",
+    "originalWidth": 1000,
+    "originalHeight": 1000,
+    "imageSha256": "b424c35a6a44b4fd67d547176a03deff2122282c5eed5ba90c2470ca0472d5d8",
+    "rightsStatus": "permission-not-verified"
+  },
+  {
+    "sku": "GH-PHA-0272",
+    "name": "Vitamin C 1000mg — Plain",
+    "category": "Vitamins & Supplements",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": "review-images/GH-PHA-0272.webp",
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Exact 1000mg/30 tablets at 514.90, sold out. Exact photo has an off-product official-store logo; initial search returned wrong 50-count bottle. Need clean exact 30-count photo before admission."
+    ],
+    "priceObservations": [
+      {
+        "currency": "GHS",
+        "observedAt": "2026-12-01",
+        "source": "https://capletcares.com/products/21st-century-acid-free-c-1000-30-tablets",
+        "availability": "sold-out",
+        "note": "Exact 1000mg/30 tablets at 514.90, sold out. Exact photo has an off-product official-store logo; initial search returned wrong 50-count bottle. Need clean exact 30-count photo before admission.",
+        "price": 514.9,
+        "quotedUnit": "30 tablets"
+      }
+    ],
+    "imageSourcePage": "https://capletcares.com/products/21st-century-acid-free-c-1000-30-tablets",
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null,
+    "imageAcquisitionPage": "https://capletcares.com/products/21st-century-acid-free-c-1000-30-tablets",
+    "imageReview": "reference-only-not-approved-for-install",
+    "originalWidth": 1024,
+    "originalHeight": 1024,
+    "imageSha256": "13ad401fd2be96feacea4d83e7a695e96fe6b6e9da4eafc4c0c7d10d0f4de23e",
+    "rightsStatus": "permission-not-verified",
+    "imageNotes": "Exact 30-count and 1000mg readable, but off-product official-store logo; reference only, not clean install art."
+  },
+  {
+    "sku": "GH-PHA-0273",
+    "name": "Pedialyte",
+    "category": "Stomach & Digestion",
+    "unit": null,
+    "size": null,
+    "price": null,
+    "currency": "GHS",
+    "cost": null,
+    "barcode": null,
+    "imageFile": null,
+    "prescriptionOnly": false,
+    "reviewStatus": "needs-review",
+    "reviewedAt": "2026-12-01",
+    "blockers": [
+      "Pedialyte variety 24-packet reference price verified at 460, reserve/import delivery Dec 15–22 2026, not immediate Ghana stock. Confirm local procurement/availability and packaging before admission."
+    ],
+    "priceObservations": [
+      {
+        "currency": "GHS",
+        "observedAt": "2026-12-01",
+        "source": "https://vitaminsdepots.com/products/pedialyte-electrolyte-powder-packets-variety-pack-hydration-drink-24-single-serving-powder-packets-p561600055",
+        "availability": "reserve-import",
+        "note": "Pedialyte variety 24-packet reference price verified at 460, reserve/import delivery Dec 15–22 2026, not immediate Ghana stock. Confirm local procurement/availability and packaging before admission.",
+        "price": 460,
+        "quotedUnit": "24 powder packets"
+      }
+    ],
+    "imageSourcePage": null,
+    "imageSourceUrl": null,
+    "packagingRevisionDate": null
+  }
+]

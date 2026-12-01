@@ -128,3 +128,49 @@ test("installCatalog never overwrites an existing product", async () => {
   assert.equal(rows().products[0].price, 99)
   assert.equal(rows().products[0].imageUrl, "idb:mine")
 })
+
+test("pharmacy installs actual shipped products and images, never review-queue records", async () => {
+  const { readFile } = await import("node:fs/promises")
+  const { join } = await import("node:path")
+  const root = join(process.cwd(), "public", "catalog", "v1", "pharmacy")
+  const shipped = JSON.parse(await readFile(join(root, "products.json"), "utf8")) as Row[]
+  const { store, rows } = makeStore()
+  const requested: string[] = []
+  const options = deps(store)
+  options.fetch = (async (input: RequestInfo | URL) => {
+    const url = String(input)
+    requested.push(url)
+    assert.ok(url.startsWith("/catalog/v1/pharmacy/"))
+    const relative = url.slice("/catalog/v1/pharmacy/".length)
+    assert.ok(relative === "products.json" || shipped.some((p) => p.imageFile === relative))
+    const bytes = await readFile(join(root, relative))
+    const contentType = relative.endsWith(".json") ? "application/json"
+      : relative.endsWith(".png") ? "image/png"
+      : relative.endsWith(".jpg") ? "image/jpeg" : "image/webp"
+    return new Response(new Uint8Array(bytes), { headers: { "Content-Type": contentType } })
+  }) as typeof fetch
+  const result = await installCatalog("pharmacy", options)
+  assert.equal(result.created, shipped.length)
+  assert.deepEqual(result.failed, [])
+  assert.equal(requested.length, shipped.length + 1)
+  assert.deepEqual(rows().products.map((p) => p.sku), shipped.map((p) => p.sku))
+  for (const row of rows().products) {
+    assert.equal(row.stock, 0)
+    assert.equal(row.cost, 0)
+    assert.equal(row.imageUrl, "idb:abc")
+  }
+  assert.equal(rows().stockMoves.length, 0)
+  assert.equal(store.getState().settings.catalogVersions?.pharmacy, "v1")
+})
+
+test("already-installed pharmacy shops are not silently migrated or overwritten", async () => {
+  const existing = { id: "mine", sku: "GH-PHA-0006", price: 99, stock: 14, imageUrl: "idb:mine" }
+  const { store, rows } = makeStore([existing])
+  store.updateSettings({ catalogVersions: { pharmacy: "v1" } })
+  const options = deps(store)
+  options.fetch = (async () => {
+    assert.fail("an installed pharmacy must short-circuit before fetching")
+  }) as typeof fetch
+  assert.deepEqual(await installCatalog("pharmacy", options), { created: 0, skipped: 0, failed: [] })
+  assert.deepEqual(rows().products, [existing])
+})

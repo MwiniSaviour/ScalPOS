@@ -1,0 +1,991 @@
+{
+  "reviewedAt": "2026-12-01",
+  "requests": [
+    {
+      "requestNumber": 1,
+      "requested": "Coldrilif (misplaced under antimalarials)",
+      "status": "duplicate",
+      "skus": [
+        "GH-PHA-0101"
+      ],
+      "duplicateOf": 39,
+      "note": "Cold remedy only; see item 39."
+    },
+    {
+      "requestNumber": 2,
+      "requested": "Lufart DS (mandatory)",
+      "status": "added",
+      "skus": [
+        "GH-PHA-0102"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 3,
+      "requested": "Shinepharm Artemether + Lumefantrine (mandatory)",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0201"
+      ],
+      "duplicateOf": null,
+      "note": "Exact image retained; Ghana price pending."
+    },
+    {
+      "requestNumber": 4,
+      "requested": "Coartem 80/480mg 6 tablets",
+      "status": "added",
+      "skus": [
+        "GH-PHA-0103"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 5,
+      "requested": "Lonart DS 80/480mg 6 tablets",
+      "status": "added",
+      "skus": [
+        "GH-PHA-0104"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 6,
+      "requested": "Lufart 20/120mg 24 tablets",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0202"
+      ],
+      "duplicateOf": null,
+      "note": "Expired carton photo rejected."
+    },
+    {
+      "requestNumber": 7,
+      "requested": "Artesunate injection 60mg",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0203"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 8,
+      "requested": "Artesunate / Artemether injection",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0203",
+        "GH-PHA-0204"
+      ],
+      "duplicateOf": null,
+      "note": "Distinct injection products, not aliases."
+    },
+    {
+      "requestNumber": 9,
+      "requested": "Quinine sulphate tablets",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0205"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 10,
+      "requested": "Malarone / atovaquone-proguanil",
+      "status": "added",
+      "skus": [
+        "GH-PHA-0206"
+      ],
+      "duplicateOf": null,
+      "note": "Second-pass verified Ghana reference price and reviewed matching image; original allocated SKU preserved."
+    },
+    {
+      "requestNumber": 11,
+      "requested": "ftpd Artefan / generic artemether-lumefantrine",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0207"
+      ],
+      "duplicateOf": null,
+      "note": "Unresolved ftpd text not used as brand."
+    },
+    {
+      "requestNumber": 12,
+      "requested": "Gebedol (mandatory)",
+      "status": "added",
+      "skus": [
+        "GH-PHA-0105"
+      ],
+      "duplicateOf": null,
+      "note": "Strip price; outer-box reference image."
+    },
+    {
+      "requestNumber": 13,
+      "requested": "Gebedol Xtra (mandatory)",
+      "status": "added",
+      "skus": [
+        "GH-PHA-0106"
+      ],
+      "duplicateOf": null,
+      "note": "Strip price; conflicting ingredient text omitted."
+    },
+    {
+      "requestNumber": 14,
+      "requested": "Paracetamol 500mg 20 tablets",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0208"
+      ],
+      "duplicateOf": null,
+      "note": "Existing 0005 is 10 tablets, not 20."
+    },
+    {
+      "requestNumber": 15,
+      "requested": "Panadol 500mg 20 tablets",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0209"
+      ],
+      "duplicateOf": null,
+      "note": "Other Panadol variants are not plain Panadol 20."
+    },
+    {
+      "requestNumber": 16,
+      "requested": "Ibuprofen 400mg tablets",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0210"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 17,
+      "requested": "Diclofenac sodium 50mg tablets",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0211"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 18,
+      "requested": "Aspirin 75mg / 300mg",
+      "status": "partial",
+      "skus": [
+        "GH-PHA-0212",
+        "GH-PHA-0213"
+      ],
+      "duplicateOf": null,
+      "note": "Verified Ghana reference price and visually reviewed matching pack; allocated SKU preserved."
+    },
+    {
+      "requestNumber": 19,
+      "requested": "Tramadol 50mg",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0214"
+      ],
+      "duplicateOf": null,
+      "note": "Controlled-drug review required."
+    },
+    {
+      "requestNumber": 20,
+      "requested": "Entramol Plus",
+      "status": "added",
+      "skus": [
+        "GH-PHA-0215"
+      ],
+      "duplicateOf": null,
+      "note": "Second-pass verified Ghana reference price and reviewed matching image; original allocated SKU preserved."
+    },
+    {
+      "requestNumber": 21,
+      "requested": "Blopen P",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0216"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 22,
+      "requested": "Buscopan 10mg",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0217"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 23,
+      "requested": "Saridon / Cafol?",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0218",
+        "GH-PHA-0219"
+      ],
+      "duplicateOf": null,
+      "note": "Ambiguous brands kept separate."
+    },
+    {
+      "requestNumber": 24,
+      "requested": "Nurofen / Advil",
+      "status": "existing",
+      "skus": [
+        "GH-PHA-0004"
+      ],
+      "duplicateOf": null,
+      "note": "Advil 200mg per sachet; no Nurofen variant added."
+    },
+    {
+      "requestNumber": 25,
+      "requested": "Calpol suspension",
+      "status": "added",
+      "skus": [
+        "GH-PHA-0118"
+      ],
+      "duplicateOf": null,
+      "note": "Infant 100ml variant, not SixPlus."
+    },
+    {
+      "requestNumber": 26,
+      "requested": "Amoxicillin 500mg capsules 20s",
+      "status": "alternative",
+      "skus": [
+        "GH-PHA-0107"
+      ],
+      "duplicateOf": null,
+      "note": "Verified 21-capsule pack, not 20."
+    },
+    {
+      "requestNumber": 27,
+      "requested": "Ampicillin",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0220"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 28,
+      "requested": "Ciprofloxacin 500mg",
+      "status": "added",
+      "skus": [
+        "GH-PHA-0108"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 29,
+      "requested": "Metronidazole 500mg / 250mg",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0221",
+        "GH-PHA-0222"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 30,
+      "requested": "Erythromycin 250mg",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0223"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 31,
+      "requested": "Azithromycin 500mg",
+      "status": "added",
+      "skus": [
+        "GH-PHA-0109"
+      ],
+      "duplicateOf": null,
+      "note": "Sold-out retailer list price; confirm quote."
+    },
+    {
+      "requestNumber": 32,
+      "requested": "Ceftriaxone injection",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0224"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 33,
+      "requested": "Gentamicin",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0225"
+      ],
+      "duplicateOf": null,
+      "note": "Route and strength unspecified."
+    },
+    {
+      "requestNumber": 34,
+      "requested": "Augmentin 625mg",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0226"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 35,
+      "requested": "Doxycycline 100mg",
+      "status": "added",
+      "skus": [
+        "GH-PHA-0110"
+      ],
+      "duplicateOf": null,
+      "note": "Sold-out retailer list price; confirm quote."
+    },
+    {
+      "requestNumber": 36,
+      "requested": "Flucloxacillin / cloxacillin",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0227",
+        "GH-PHA-0228"
+      ],
+      "duplicateOf": null,
+      "note": "Separate medicines."
+    },
+    {
+      "requestNumber": 37,
+      "requested": "Septrin 480mg",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0229"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 38,
+      "requested": "Flagyl",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0230"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 39,
+      "requested": "Coldrilif (mandatory)",
+      "status": "added",
+      "skus": [
+        "GH-PHA-0101"
+      ],
+      "duplicateOf": null,
+      "note": "Cold & Cough, never Antimalarials."
+    },
+    {
+      "requestNumber": 40,
+      "requested": "Cetirizine 10mg",
+      "status": "existing",
+      "skus": [
+        "GH-PHA-0006",
+        "GH-PHA-0231"
+      ],
+      "duplicateOf": null,
+      "note": "Existing Benadryl is cetirizine 10mg per tablet; generic expansion pending."
+    },
+    {
+      "requestNumber": 41,
+      "requested": "Loratadine 10mg",
+      "status": "existing",
+      "skus": [
+        "GH-PHA-0007"
+      ],
+      "duplicateOf": null,
+      "note": "Corrected to per-tablet price."
+    },
+    {
+      "requestNumber": 42,
+      "requested": "Promethazine syrup",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0232"
+      ],
+      "duplicateOf": null,
+      "note": "Rhinathiol combination is not plain promethazine."
+    },
+    {
+      "requestNumber": 43,
+      "requested": "Benylin",
+      "status": "existing",
+      "skus": [
+        "GH-PHA-0008",
+        "GH-PHA-0009"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 44,
+      "requested": "Actifed / pseudoephedrine",
+      "status": "added",
+      "skus": [
+        "GH-PHA-0111"
+      ],
+      "duplicateOf": null,
+      "note": "Actifed Multi-Action 12-tablet variant."
+    },
+    {
+      "requestNumber": 45,
+      "requested": "Nezeril / xylometazoline nasal drops",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0233"
+      ],
+      "duplicateOf": null,
+      "note": "Nezeril/oxymetazoline and xylometazoline are not aliases."
+    },
+    {
+      "requestNumber": 46,
+      "requested": "Strepsils",
+      "status": "existing",
+      "skus": [
+        "GH-PHA-0013"
+      ],
+      "duplicateOf": null,
+      "note": "Corrected to per-lozenge price."
+    },
+    {
+      "requestNumber": 47,
+      "requested": "Halls lozenges",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0234"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 48,
+      "requested": "Vicks VapoRub",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0235"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 49,
+      "requested": "Vitamin C effervescent",
+      "status": "existing",
+      "skus": [
+        "GH-PHA-0015"
+      ],
+      "duplicateOf": null,
+      "note": "Existing Easylife includes zinc."
+    },
+    {
+      "requestNumber": 50,
+      "requested": "ORS sachets",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0236"
+      ],
+      "duplicateOf": null,
+      "note": "WHO formula and selling unit must be confirmed."
+    },
+    {
+      "requestNumber": 51,
+      "requested": "Loperamide 2mg capsules",
+      "status": "added",
+      "skus": [
+        "GH-PHA-0112"
+      ],
+      "duplicateOf": null,
+      "note": "Colodium per strip, outer-box reference photo."
+    },
+    {
+      "requestNumber": 52,
+      "requested": "Gaviscon",
+      "status": "existing",
+      "skus": [
+        "GH-PHA-0023"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 53,
+      "requested": "Magnesium trisilicate / antacid",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0237"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 54,
+      "requested": "Omeprazole 20mg",
+      "status": "added",
+      "skus": [
+        "GH-PHA-0113"
+      ],
+      "duplicateOf": null,
+      "note": "Acidom price per capsule, not pack of 20."
+    },
+    {
+      "requestNumber": 55,
+      "requested": "Ranitidine 150mg",
+      "status": "regulatory-hold",
+      "skus": [
+        "GH-PHA-0238"
+      ],
+      "duplicateOf": null,
+      "note": "No assertion of Ghana withdrawal status; current local authorisation required."
+    },
+    {
+      "requestNumber": 56,
+      "requested": "Sucralfate",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0239"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 57,
+      "requested": "Mebendazole 100mg",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0240"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 58,
+      "requested": "Zinc sulfate for diarrhoea",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0241"
+      ],
+      "duplicateOf": null,
+      "note": "Not interchangeable with adult zinc supplements."
+    },
+    {
+      "requestNumber": 59,
+      "requested": "Vitamin C 1000mg",
+      "status": "alternative",
+      "skus": [
+        "GH-PHA-0015",
+        "GH-PHA-0272"
+      ],
+      "duplicateOf": null,
+      "note": "Existing C+zinc combination; plain formulation still pending."
+    },
+    {
+      "requestNumber": 60,
+      "requested": "Haematinic / ferrous sulfate",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0242"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 61,
+      "requested": "Folic acid 5mg",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0243"
+      ],
+      "duplicateOf": null,
+      "note": "400mcg image rejected; 5mg source no longer available."
+    },
+    {
+      "requestNumber": 62,
+      "requested": "Calcium + vitamin D",
+      "status": "alternative",
+      "skus": [
+        "GH-PHA-0244"
+      ],
+      "duplicateOf": null,
+      "note": "Second-pass verified Ghana reference price and reviewed matching image; softgel alternative, not tablets."
+    },
+    {
+      "requestNumber": 63,
+      "requested": "Multivitamin tablets",
+      "status": "added",
+      "skus": [
+        "GH-PHA-0245"
+      ],
+      "duplicateOf": null,
+      "note": "Second-pass verified Ghana reference price and reviewed matching image; original allocated SKU preserved."
+    },
+    {
+      "requestNumber": 64,
+      "requested": "Cod liver oil",
+      "status": "existing",
+      "skus": [
+        "GH-PHA-0017",
+        "GH-PHA-0018"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 65,
+      "requested": "Zinc",
+      "status": "existing",
+      "skus": [
+        "GH-PHA-0020"
+      ],
+      "duplicateOf": null,
+      "note": "Adult zinc picolinate supplement only."
+    },
+    {
+      "requestNumber": 66,
+      "requested": "Metformin 500/850/1000mg",
+      "status": "partial",
+      "skus": [
+        "GH-PHA-0246",
+        "GH-PHA-0247",
+        "GH-PHA-0248"
+      ],
+      "duplicateOf": null,
+      "note": "Second-pass verified Ghana reference price and reviewed matching image; original allocated SKU preserved."
+    },
+    {
+      "requestNumber": 67,
+      "requested": "Glibenclamide 5mg",
+      "status": "added",
+      "skus": [
+        "GH-PHA-0119"
+      ],
+      "duplicateOf": null,
+      "note": "Glibenil 100-tablet box."
+    },
+    {
+      "requestNumber": 68,
+      "requested": "Insulin",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0249"
+      ],
+      "duplicateOf": null,
+      "note": "Select type/device/concentration; cold-chain review."
+    },
+    {
+      "requestNumber": 69,
+      "requested": "Glucophage",
+      "status": "partial",
+      "skus": [
+        "GH-PHA-0250",
+        "GH-PHA-0251",
+        "GH-PHA-0252"
+      ],
+      "duplicateOf": null,
+      "note": "Verified Ghana reference price and visually reviewed matching pack; allocated SKU preserved."
+    },
+    {
+      "requestNumber": 70,
+      "requested": "Amlodipine 5/10mg",
+      "status": "partial",
+      "skus": [
+        "GH-PHA-0116",
+        "GH-PHA-0253"
+      ],
+      "duplicateOf": null,
+      "note": "5mg per tablet added; 10mg pack pending."
+    },
+    {
+      "requestNumber": 71,
+      "requested": "Losartan 50mg",
+      "status": "added",
+      "skus": [
+        "GH-PHA-0115"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 72,
+      "requested": "Atenolol 50mg",
+      "status": "added",
+      "skus": [
+        "GH-PHA-0254"
+      ],
+      "duplicateOf": null,
+      "note": "Second-pass verified Ghana reference price and reviewed matching image; original allocated SKU preserved."
+    },
+    {
+      "requestNumber": 73,
+      "requested": "Hydrochlorothiazide 25mg",
+      "status": "added",
+      "skus": [
+        "GH-PHA-0255"
+      ],
+      "duplicateOf": null,
+      "note": "Second-pass verified Ghana reference price and reviewed matching image; original allocated SKU preserved."
+    },
+    {
+      "requestNumber": 74,
+      "requested": "Nifedipine 20mg",
+      "status": "alternative",
+      "skus": [
+        "GH-PHA-0117"
+      ],
+      "duplicateOf": null,
+      "note": "Nifin-20 R is sustained release, explicitly labelled."
+    },
+    {
+      "requestNumber": 75,
+      "requested": "Enalapril 10mg",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0256"
+      ],
+      "duplicateOf": null,
+      "note": "5mg image rejected."
+    },
+    {
+      "requestNumber": 76,
+      "requested": "Aspirin 75mg again",
+      "status": "duplicate",
+      "skus": [
+        "GH-PHA-0212"
+      ],
+      "duplicateOf": 18,
+      "note": "Same strength request, no duplicate SKU."
+    },
+    {
+      "requestNumber": 77,
+      "requested": "Dettol",
+      "status": "existing",
+      "skus": [
+        "GH-PHA-0028"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 78,
+      "requested": "Savlon antiseptic",
+      "status": "added",
+      "skus": [
+        "GH-PHA-0120"
+      ],
+      "duplicateOf": null,
+      "note": "75ml liquid, not cream."
+    },
+    {
+      "requestNumber": 79,
+      "requested": "Betadine / povidone iodine",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0257"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 80,
+      "requested": "Hydrogen peroxide",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0258"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 81,
+      "requested": "Neosporin / antibiotic ointment",
+      "status": "alternative",
+      "skus": [
+        "GH-PHA-0121"
+      ],
+      "duplicateOf": null,
+      "note": "Lexsporin 20g; no false Neosporin branding."
+    },
+    {
+      "requestNumber": 82,
+      "requested": "Zinc oxide ointment",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0259"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 83,
+      "requested": "Calamine lotion",
+      "status": "added",
+      "skus": [
+        "GH-PHA-0114"
+      ],
+      "duplicateOf": null,
+      "note": "Sold-out retailer list price; confirm quote."
+    },
+    {
+      "requestNumber": 84,
+      "requested": "Hydrocortisone 1% cream",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0260"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 85,
+      "requested": "Miconazole cream",
+      "status": "added",
+      "skus": [
+        "GH-PHA-0261"
+      ],
+      "duplicateOf": null,
+      "note": "Second-pass verified Ghana reference price and reviewed matching image; original allocated SKU preserved."
+    },
+    {
+      "requestNumber": 86,
+      "requested": "Aloe vera gel",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0262"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 87,
+      "requested": "Medicated soap (optional)",
+      "status": "out-of-scope",
+      "skus": [
+        "GH-PHA-0263"
+      ],
+      "duplicateOf": null,
+      "note": "Optional personal care, not core medicine."
+    },
+    {
+      "requestNumber": 88,
+      "requested": "ORS again",
+      "status": "duplicate",
+      "skus": [
+        "GH-PHA-0236"
+      ],
+      "duplicateOf": 50,
+      "note": "Same unresolved ORS request."
+    },
+    {
+      "requestNumber": 89,
+      "requested": "Gripe water",
+      "status": "existing",
+      "skus": [
+        "GH-PHA-0025"
+      ],
+      "duplicateOf": null,
+      "note": ""
+    },
+    {
+      "requestNumber": 90,
+      "requested": "Vitamin K injection (optional)",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0264"
+      ],
+      "duplicateOf": null,
+      "note": "Professional administration/product selection."
+    },
+    {
+      "requestNumber": 91,
+      "requested": "Misoprostol (optional)",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0265"
+      ],
+      "duplicateOf": null,
+      "note": "Local pharmacist and regulatory review."
+    },
+    {
+      "requestNumber": 92,
+      "requested": "Ferrous sulfate + folic acid",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0266"
+      ],
+      "duplicateOf": null,
+      "note": "Combination has its own SKU."
+    },
+    {
+      "requestNumber": 93,
+      "requested": "Baby powder / talc (optional)",
+      "status": "out-of-scope",
+      "skus": [
+        "GH-PHA-0267"
+      ],
+      "duplicateOf": null,
+      "note": "Non-medicine; user questioned inclusion."
+    },
+    {
+      "requestNumber": 94,
+      "requested": "Polio / vitamin A drops or capsules",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0268",
+        "GH-PHA-0269"
+      ],
+      "duplicateOf": null,
+      "note": "Vitamin A and polio vaccine are different products; programme review."
+    },
+    {
+      "requestNumber": 95,
+      "requested": "Albendazole 200/400mg",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0270",
+        "GH-PHA-0271"
+      ],
+      "duplicateOf": null,
+      "note": "Separate strengths."
+    },
+    {
+      "requestNumber": 96,
+      "requested": "WHO formula ORS sachets",
+      "status": "duplicate",
+      "skus": [
+        "GH-PHA-0236"
+      ],
+      "duplicateOf": 50,
+      "note": "Formula remains unverified; not marked complete."
+    },
+    {
+      "requestNumber": 97,
+      "requested": "Pedialyte",
+      "status": "needs-review",
+      "skus": [
+        "GH-PHA-0273"
+      ],
+      "duplicateOf": null,
+      "note": "Select exact branded form/size."
+    }
+  ]
+}
