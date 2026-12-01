@@ -16,7 +16,7 @@ export function defaultSettings(businessType: BusinessType = "retail"): Settings
     theme: "dark",
     nextOrderNo: 1,
     createdAt: now,
-    retailSubtype: "provision",
+    retailSubtypes: ["provision"],
     catalogVersions: {},
   };
 }

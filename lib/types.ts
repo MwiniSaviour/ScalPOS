@@ -1,3 +1,5 @@
+import type { RetailSubtype } from "./catalog/types";
+
 export type Category = {
   id: string;
   name: string;
@@ -334,7 +336,7 @@ export type Settings = {
   theme: "dark" | "light";
   nextOrderNo: number;
   createdAt: number;
-  retailSubtype?: "provision" | "wholesale";
+  retailSubtypes?: RetailSubtype[];
   catalogVersions?: Record<string, string>;
   /** restaurant setup — absent for every other business type */
   restaurantConfig?: {

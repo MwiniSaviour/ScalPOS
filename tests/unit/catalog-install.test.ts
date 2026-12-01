@@ -3,7 +3,9 @@ import assert from "node:assert/strict"
 import {
   buildProductInput,
   installCatalog,
+  installCatalogs,
   type CatalogStore,
+  type Progress,
 } from "../../lib/catalog/install.ts"
 
 const product = {
@@ -108,6 +110,31 @@ test("installCatalog is idempotent by sku", async () => {
   const second = await installCatalog("retail-provision", deps(store))
   assert.equal(first.created, 1)
   assert.equal(second.created, 0)
+  assert.equal(rows().products.length, 1)
+})
+
+test("installCatalogs reports progress up to 100 percent", async () => {
+  const { store } = makeStore()
+  const progress: Progress[] = []
+  const result = await installCatalogs(["retail-provision"], {
+    ...deps(store),
+    onProgress: (p) => progress.push(p),
+  })
+  assert.equal(result.total, 1)
+  assert.equal(progress.length > 0, true)
+  assert.equal(progress.at(-1)?.percent, 100)
+  assert.equal(progress.at(-1)?.loaded, 1)
+})
+
+test("installCatalogs dedupes skus across selected catalogues", async () => {
+  const { store, rows } = makeStore()
+  const result = await installCatalogs(
+    ["retail-provision", "retail-drinks"],
+    deps(store),
+  )
+  assert.equal(result.total, 2)
+  assert.equal(result.created, 1)
+  assert.equal(result.skipped, 1)
   assert.equal(rows().products.length, 1)
 })
 

@@ -26,8 +26,12 @@ import {
 import { useSettings, usePos } from "@/lib/store";
 import { useEntitlement, planAllowsEnterprise } from "@/lib/entitlement";
 import { isDemoMode, exitDemo } from "@/lib/demo";
-import { installCatalog } from "@/lib/catalog/install";
-import type { CatalogId } from "@/lib/catalog/types";
+import { installCatalogs } from "@/lib/catalog/install";
+import {
+  RETAIL_SUBTYPES,
+  type CatalogId,
+  type RetailSubtype,
+} from "@/lib/catalog/types";
 import catalogManifest from "@/public/catalog/v1/catalogs.json";
 import { listConflicts } from "@/lib/sync/outbox";
 import {
@@ -74,17 +78,24 @@ export default function MoreScreen() {
   const [legacyDemo] = useState(() => isDemoMode());
   const [legacyExitOpen, setLegacyExitOpen] = useState(false);
   const [installing, setInstalling] = useState(false);
-  const [templateId, setTemplateId] = useState<CatalogId>("retail-provision");
+  const [progress, setProgress] = useState(0);
+  const [selectedSubtypes, setSelectedSubtypes] = useState<RetailSubtype[]>(
+    () => settings.retailSubtypes?.length
+      ? settings.retailSubtypes
+      : ["provision"],
+  );
   const templates = catalogManifest.catalogs.filter(
     (c) => c.businessType === settings.businessType,
   );
-  const preferredTemplate =
-    templates.find(
-      (c) => c.retailSubtype === (settings.retailSubtype ?? "provision"),
-    ) ?? templates[0];
-  const activeTemplateId = templates.some((t) => t.id === templateId)
-    ? templateId
-    : ((preferredTemplate?.id as CatalogId) ?? "retail-provision");
+  const activeTemplateIds =
+    settings.businessType === "retail"
+      ? selectedSubtypes
+          .map((subtype) =>
+            templates.find((c) => c.retailSubtype === subtype)?.id,
+          )
+          .filter((id): id is CatalogId => Boolean(id))
+      : templates.map((c) => c.id as CatalogId);
+  const isCustom = settings.businessType === "retail" && selectedSubtypes.length > 1;
   const [signoutOpen, setSignoutOpen] = useState(false);
   const [conflictCount, setConflictCount] = useState(0);
   const [conn, setConn] = useState<SyncConnection | null>(() => readConnection());
@@ -693,52 +704,103 @@ export default function MoreScreen() {
         onClose={() => setTemplateOpen(false)}
         title="Load starter template"
         footer={
-          <Button
-            block
-            loading={installing}
-            onClick={() => {
-              setInstalling(true);
-              void installCatalog(activeTemplateId)
-                .then((result) => {
-                  if (result.failed.length) {
+          <>
+            {installing && (
+              <div className="mb-2 h-1.5 w-full overflow-hidden rounded-full bg-surface2">
+                <div
+                  className="h-full rounded-full bg-primary transition-all"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+            )}
+            <Button
+              block
+              loading={installing}
+              disabled={activeTemplateIds.length === 0}
+              onClick={() => {
+                setInstalling(true);
+                setProgress(0);
+                void installCatalogs(activeTemplateIds, {
+                  onProgress: (p) => setProgress(p.percent),
+                })
+                  .then((result) => {
+                    if (result.failed.length) {
+                      toast(
+                        `Installed ${result.created} products, ${result.failed.length} failed`,
+                        "warn",
+                      );
+                    } else {
+                      toast(`Installed ${result.created} products`, "ok");
+                    }
+                    setTemplateOpen(false);
+                  })
+                  .catch((error: unknown) => {
                     toast(
-                      `Installed ${result.created} products, ${result.failed.length} failed`,
-                      "warn",
+                      error instanceof Error
+                        ? error.message
+                        : "Could not load template",
+                      "error",
                     );
-                  } else {
-                    toast(`Installed ${result.created} products`, "ok");
-                  }
-                  setTemplateOpen(false);
-                })
-                .catch((error: unknown) => {
-                  toast(
-                    error instanceof Error ? error.message : "Could not load template",
-                    "error",
-                  );
-                })
-                .finally(() => setInstalling(false));
-            }}
-          >
-            Load {templates.find((t) => t.id === activeTemplateId)?.label ?? "template"}
-          </Button>
+                  })
+                  .finally(() => setInstalling(false));
+              }}
+            >
+              {installing
+                ? `Loading… ${progress}%`
+                : `Load ${
+                    isCustom
+                      ? "custom template"
+                      : (templates.find((t) => t.id === activeTemplateIds[0])?.label ??
+                        "template")
+                  }`}
+            </Button>
+          </>
         }
       >
         {settings.businessType === "retail" && (
-          <Segmented
-            value={settings.retailSubtype ?? "provision"}
-            onChange={(value) => {
-              const subtype = value as "provision" | "wholesale";
-              usePos.getState().updateSettings({ retailSubtype: subtype });
-              const match = catalogManifest.catalogs.find(
-                (c) => c.businessType === "retail" && c.retailSubtype === subtype,
-              );
-              if (match) setTemplateId(match.id as CatalogId);
-            }}
-            options={[
-              { value: "provision", label: "Provision shop" },
-              { value: "wholesale", label: "Wholesaler" },
-            ]}
-          />
+          <>
+            <p className="mb-2 text-[13px] font-medium text-ink2">
+              Shop types — select one or more
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {RETAIL_SUBTYPES.map((subtype) => {
+                const label =
+                  templates.find((c) => c.retailSubtype === subtype)?.label ??
+                  subtype;
+                const active = selectedSubtypes.includes(subtype);
+                return (
+                  <button
+                    key={subtype}
+                    onClick={() => {
+                      const next = active
+                        ? selectedSubtypes.filter((s) => s !== subtype)
+                        : [...selectedSubtypes, subtype];
+                      const chosen: RetailSubtype[] = next.length
+                        ? next
+                        : ["provision"];
+                      setSelectedSubtypes(chosen);
+                      usePos
+                        .getState()
+                        .updateSettings({ retailSubtypes: chosen });
+                    }}
+                    className={cn(
+                      "rounded-full border px-3 py-1.5 text-[13px] font-medium",
+                      active
+                        ? "border-primary bg-accentsoft text-accent"
+                        : "border-line2 text-ink3",
+                    )}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="mt-2 text-[12px] leading-5 text-ink3">
+              {isCustom
+                ? "Custom mix — the selected shop types will be combined."
+                : "Select multiple types to build a custom mix."}
+            </p>
+          </>
         )}
         <p className="mt-3 text-[13px] leading-5 text-ink3">
           Only products and categories are added — with real Ghanaian prices,

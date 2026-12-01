@@ -1,12 +1,25 @@
 export const CATALOG_IDS = [
   "retail-provision",
-  "retail-wholesale",
+  "retail-drinks",
+  "retail-home-electronics",
+  "retail-building-materials",
+  "retail-phone-accessories",
   "pharmacy",
   "restaurant",
   "salon",
 ] as const
 
 export type CatalogId = (typeof CATALOG_IDS)[number]
+
+export const RETAIL_SUBTYPES = [
+  "provision",
+  "drinks",
+  "home-electronics",
+  "building-materials",
+  "phone-accessories",
+] as const
+
+export type RetailSubtype = (typeof RETAIL_SUBTYPES)[number]
 
 export type CatalogProduct = {
   name: string
@@ -31,7 +44,7 @@ export type CatalogEntry = {
   id: CatalogId
   label: string
   businessType: string
-  retailSubtype: "provision" | "wholesale" | null
+  retailSubtype: RetailSubtype | null
 }
 
 export type CatalogManifest = {

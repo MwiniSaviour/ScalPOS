@@ -14,9 +14,13 @@ import {
   saveAffiliateRef,
 } from "@/lib/affiliate"
 import { exportBackup } from "@/lib/api/backup"
-import { installCatalogDesktop } from "@/lib/api/catalog"
+import { installCatalogsDesktop } from "@/lib/api/catalog"
 import { useBusinessType } from "@/lib/terms"
-import type { CatalogId } from "@pos/catalog/types"
+import {
+  RETAIL_SUBTYPES,
+  type CatalogId,
+  type RetailSubtype,
+} from "@pos/catalog/types"
 import catalogManifest from "../../../public/catalog/v1/catalogs.json"
 
 export const ROLE_LABEL: Record<string, string> = {
@@ -418,38 +422,47 @@ export function BackupModal({ onClose }: { onClose: () => void }) {
 
 export function TemplateModal({ onClose }: { onClose: () => void }) {
   const businessType = useBusinessType()
-  const [subtype, setSubtype] = useState<"provision" | "wholesale">(() => {
+  const [subtypes, setSubtypes] = useState<RetailSubtype[]>(() => {
     try {
-      const raw = window.localStorage.getItem("scalpos-retail-subtype")
-      return raw === "wholesale" ? "wholesale" : "provision"
+      const raw = window.localStorage.getItem("scalpos-retail-subtypes")
+      const parsed = raw ? (JSON.parse(raw) as RetailSubtype[]) : null
+      const valid = Array.isArray(parsed)
+        ? parsed.filter((s) => RETAIL_SUBTYPES.includes(s))
+        : []
+      return valid.length ? valid : ["provision"]
     } catch {
-      return "provision"
+      return ["provision"]
     }
   })
   const [busy, setBusy] = useState(false)
+  const [percent, setPercent] = useState(0)
   const [error, setError] = useState<string | null>(null)
   const [done, setDone] = useState<string | null>(null)
 
   const templates = catalogManifest.catalogs.filter(
     (c) => c.businessType === businessType,
   )
-  const selected =
-    templates.find(
-      (c) =>
-        c.retailSubtype ===
-        (businessType === "retail" ? subtype : null),
-    ) ?? templates[0]
+  const ids =
+    businessType === "retail"
+      ? subtypes
+          .map((s) => templates.find((c) => c.retailSubtype === s)?.id)
+          .filter((id): id is CatalogId => Boolean(id))
+      : templates.map((c) => c.id as CatalogId)
+  const isCustom = businessType === "retail" && subtypes.length > 1
 
   async function install() {
-    if (!selected) {
+    if (!ids.length) {
       setError("No starter template is available for this shop type.")
       return
     }
     setBusy(true)
+    setPercent(0)
     setError(null)
     setDone(null)
     try {
-      const result = await installCatalogDesktop(selected.id as CatalogId)
+      const result = await installCatalogsDesktop(ids, (p) =>
+        setPercent(p.percent),
+      )
       if (result.failed.length) {
         setError(`Installed ${result.created} products, ${result.failed.length} failed.`)
       } else {
@@ -470,35 +483,64 @@ export function TemplateModal({ onClose }: { onClose: () => void }) {
         Everything is yours to edit or delete.
       </p>
       {businessType === "retail" && (
-        <div className="mt-4 flex gap-2">
-          {(["provision", "wholesale"] as const).map((value) => (
-            <button
-              key={value}
-              onClick={() => {
-                setSubtype(value)
-                try {
-                  window.localStorage.setItem("scalpos-retail-subtype", value)
-                } catch {}
-              }}
-              className={`flex-1 rounded-lg border px-3 py-2 text-sm font-medium ${
-                subtype === value
-                  ? "border-primary bg-sidebar-hover text-foreground"
-                  : "border-border text-muted hover:bg-sidebar-hover"
-              }`}
-            >
-              {value === "provision" ? "Provision shop" : "Wholesaler"}
-            </button>
-          ))}
+        <div className="mt-4 flex flex-wrap gap-2">
+          {RETAIL_SUBTYPES.map((subtype) => {
+            const active = subtypes.includes(subtype)
+            const label =
+              templates.find((c) => c.retailSubtype === subtype)?.label ?? subtype
+            return (
+              <button
+                key={subtype}
+                onClick={() => {
+                  const next = active
+                    ? subtypes.filter((s) => s !== subtype)
+                    : [...subtypes, subtype]
+                  const chosen: RetailSubtype[] = next.length ? next : ["provision"]
+                  setSubtypes(chosen)
+                  try {
+                    window.localStorage.setItem(
+                      "scalpos-retail-subtypes",
+                      JSON.stringify(chosen),
+                    )
+                  } catch {}
+                }}
+                className={`rounded-full border px-3 py-1.5 text-sm font-medium ${
+                  active
+                    ? "border-primary bg-sidebar-hover text-foreground"
+                    : "border-border text-muted hover:bg-sidebar-hover"
+                }`}
+              >
+                {label}
+              </button>
+            )
+          })}
+        </div>
+      )}
+      {businessType === "retail" && (
+        <p className="mt-2 text-xs text-muted">
+          {isCustom
+            ? "Custom mix — selected shop types will be combined."
+            : "Select multiple types to build a custom mix."}
+        </p>
+      )}
+      {busy && (
+        <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-sidebar-hover">
+          <div
+            className="h-full rounded-full bg-primary transition-all"
+            style={{ width: `${percent}%` }}
+          />
         </div>
       )}
       {error && <p className="mt-3 text-sm text-danger">{error}</p>}
       {done && <p className="mt-3 text-sm text-accent">{done}</p>}
       <button
         onClick={() => void install()}
-        disabled={busy || !selected}
+        disabled={busy || !ids.length}
         className="btn-primary mt-4 w-full"
       >
-        {busy ? "Loading…" : `Load ${selected?.label ?? "template"}`}
+        {busy
+          ? `Loading… ${percent}%`
+          : `Load ${isCustom ? "custom template" : (templates.find((c) => c.id === ids[0])?.label ?? "template")}`}
       </button>
     </ModalShell>
   )

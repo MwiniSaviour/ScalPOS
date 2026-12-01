@@ -9,6 +9,13 @@ export type InstallResult = {
   created: number
   skipped: number
   failed: string[]
+  total: number
+}
+
+export type Progress = {
+  loaded: number
+  total: number
+  percent: number
 }
 
 export type CatalogState = {
@@ -31,6 +38,7 @@ export type InstallOptions = {
   fetch?: typeof fetch
   processImage?: (file: File) => Promise<Blob>
   saveImage?: (blob: Blob) => Promise<string>
+  onProgress?: (progress: Progress) => void
 }
 
 async function defaultStore(): Promise<CatalogStore> {
@@ -71,8 +79,15 @@ export function buildProductInput(
   }
 }
 
-export async function installCatalog(
+export function installCatalog(
   id: CatalogId,
+  options: InstallOptions = {},
+): Promise<InstallResult> {
+  return installCatalogs([id], options)
+}
+
+export async function installCatalogs(
+  ids: CatalogId[],
   options: InstallOptions = {},
 ): Promise<InstallResult> {
   const store = options.store ?? (await defaultStore())
@@ -80,15 +95,35 @@ export async function installCatalog(
   const doProcess = options.processImage ?? defaultProcessImage
   const doSave = options.saveImage ?? defaultSaveImage
 
-  if (store.getState().settings.catalogVersions?.[id]) {
-    return { created: 0, skipped: 0, failed: [] }
+  const pending = ids.filter(
+    (id) => !store.getState().settings.catalogVersions?.[id],
+  )
+  if (pending.length === 0) {
+    options.onProgress?.({ loaded: 0, total: 0, percent: 100 })
+    return { created: 0, skipped: 0, failed: [], total: 0 }
   }
 
-  const res = await doFetch(catalogUrl(id, "products.json"))
-  if (!res.ok) throw new Error(`catalogue ${id} unavailable (${res.status})`)
-  const rows = (await res.json()) as CatalogProduct[]
-  const check = validateCatalog(rows)
-  if (!check.ok) throw new Error(check.errors.join("; "))
+  const lists = await Promise.all(
+    pending.map(async (id) => {
+      const res = await doFetch(catalogUrl(id, "products.json"))
+      if (!res.ok)
+        throw new Error(`catalogue ${id} unavailable (${res.status})`)
+      const rows = (await res.json()) as CatalogProduct[]
+      const check = validateCatalog(rows)
+      if (!check.ok) throw new Error(check.errors.join("; "))
+      return { id, rows }
+    }),
+  )
+
+  const total = lists.reduce((n, l) => n + l.rows.length, 0)
+  let loaded = 0
+  const report = () =>
+    options.onProgress?.({
+      loaded,
+      total,
+      percent: total === 0 ? 100 : Math.round((loaded / total) * 100),
+    })
+  report()
 
   const state = store.getState()
   const seenSkus = new Set(state.products.map((p) => p.sku).filter(Boolean))
@@ -101,49 +136,65 @@ export async function installCatalog(
   let skipped = 0
   const failed: string[] = []
 
-  for (const p of rows) {
-    if (seenSkus.has(p.sku)) {
-      skipped++
-      continue
-    }
-    try {
-      const key = p.category.trim().toLowerCase()
-      let categoryId = categories.get(key)
-      if (!categoryId) {
-        categoryId = store.upsertCategory({
-          name: p.category,
-          color: "#5850ec",
-        }).id
-        categories.set(key, categoryId)
+  for (const { id, rows } of lists) {
+    let catalogCreated = 0
+    for (const p of rows) {
+      if (seenSkus.has(p.sku)) {
+        skipped++
+        loaded++
+        report()
+        continue
       }
+      try {
+        const key = p.category.trim().toLowerCase()
+        let categoryId = categories.get(key)
+        if (!categoryId) {
+          categoryId = store.upsertCategory({
+            name: p.category,
+            color: "#5850ec",
+          }).id
+          categories.set(key, categoryId)
+        }
 
-      const imgRes = await doFetch(catalogUrl(id, p.imageFile!))
-      if (!imgRes.ok)
-        throw new Error(`image ${p.imageFile} failed (${imgRes.status})`)
-      const blob = await imgRes.blob()
-      const file = new File([blob], p.sku, { type: blob.type || "image/webp" })
-      const processed = await doProcess(file)
-      const imageRef = await doSave(processed)
+        const imgRes = await doFetch(catalogUrl(id, p.imageFile!))
+        if (!imgRes.ok)
+          throw new Error(`image ${p.imageFile} failed (${imgRes.status})`)
+        const blob = await imgRes.blob()
+        const file = new File([blob], p.sku, {
+          type: blob.type || "image/webp",
+        })
+        const processed = await doProcess(file)
+        const imageRef = await doSave(processed)
 
-      store.upsertProduct(buildProductInput(p, categoryId, imageRef))
-      seenSkus.add(p.sku)
-      created++
-    } catch (error) {
-      failed.push(
-        `${p.sku}: ${error instanceof Error ? error.message : String(error)}`,
-      )
+        store.upsertProduct(buildProductInput(p, categoryId, imageRef))
+        seenSkus.add(p.sku)
+        created++
+        catalogCreated++
+      } catch (error) {
+        failed.push(
+          `${p.sku}: ${error instanceof Error ? error.message : String(error)}`,
+        )
+      }
+      loaded++
+      report()
+    }
+    if (catalogCreated > 0) {
+      const current = store.getState()
+      store.updateSettings({
+        catalogVersions: {
+          ...current.settings.catalogVersions,
+          [id]: "v1",
+        },
+      })
     }
   }
 
   store.setState({ toasts: [] })
   if (created > 0) {
-    store.updateSettings({
-      catalogVersions: { ...store.getState().settings.catalogVersions, [id]: "v1" },
-    })
-    store.toast(`Installed ${created} products from ${id}`, "ok")
+    store.toast(`Installed ${created} products`, "ok")
   } else {
     store.toast("No new products were installed", "warn")
   }
 
-  return { created, skipped, failed }
+  return { created, skipped, failed, total }
 }
