@@ -10,6 +10,7 @@
 import { useEffect, useState } from "react"
 import { getSupabase } from "@/lib/supabase/client"
 import { getImageBlob, isLocalImageRef } from "@pos/image-store"
+import { locallyCachedImage, downloadCloudImage, rememberDownloadedImage } from "@pos/cloud-images"
 
 const CLOUD_IMAGE_PREFIX = "sb-product-images:"
 const BUCKET = "product-images"
@@ -59,11 +60,14 @@ export function useImageSrc(ref: string | null | undefined): string | null {
     let alive = true
     void (async () => {
       try {
-        const c = getSupabase()
-        const { data, error } = await c.storage.from(BUCKET).download(ref.slice(CLOUD_IMAGE_PREFIX.length))
+        let blob = await locallyCachedImage(ref)
         if (!alive) return
-        if (error || !data) return
-        const url = URL.createObjectURL(data as Blob)
+        if (!blob) {
+          blob = await downloadCloudImage(ref)
+          if (!alive || !blob) return
+          rememberDownloadedImage(ref, blob)
+        }
+        const url = URL.createObjectURL(blob)
         cache.set(ref, url)
         trimCache()
         setResolved({ ref, url })

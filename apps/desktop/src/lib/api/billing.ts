@@ -1,4 +1,7 @@
 import { freshToken } from "@/lib/auth/session"
+import { readConnection } from "@pos/api/bootstrap"
+import { getSubscription as getSharedSubscription } from "@pos/api/billing"
+import { chooseToken } from "@pos/api/token-source"
 
 export type SubPlan = "standard" | "enterprise"
 
@@ -23,8 +26,8 @@ function supabaseUrl(): string {
 }
 
 async function edgePost(fn: string, body: Record<string, unknown> = {}): Promise<Record<string, unknown>> {
-  const token = await freshToken(true)
-  if (!token) throw new BillingAuthError("Your session expired. Sign in again to continue.")
+  const token = chooseToken(await freshToken(true), readConnection()?.access_token)
+  if (!token) throw new BillingAuthError("No cloud shop connected. Sign in to manage plans.")
   let res: Response
   try {
     res = await fetch(`${supabaseUrl()}/functions/v1/${fn}`, {
@@ -49,19 +52,10 @@ async function edgePost(fn: string, body: Record<string, unknown> = {}): Promise
 }
 
 export async function getSubscription(orgId?: string): Promise<SubscriptionState> {
-  const json = await edgePost("check-subscription", orgId ? { org_id: orgId } : {})
-  const plan = json.plan === "standard" || json.plan === "enterprise" ? json.plan : null
-  const status =
-    json.status === "none" || json.status === "pending" || json.status === "active" ||
-    json.status === "expired" || json.status === "trialing"
-      ? json.status
-      : "none"
-  return {
-    plan: plan as SubscriptionState["plan"],
-    status: status as SubscriptionState["status"],
-    renewal: json.renewal === "auto" ? "auto" : "manual",
-    expires_at: typeof json.expires_at === "string" ? json.expires_at : null,
-  }
+  const conn = readConnection()
+  if (!conn) throw new BillingAuthError("No cloud shop connected. Sign in to manage plans.")
+  if (orgId && orgId !== conn.org_id) throw new Error("not a member of that shop")
+  return getSharedSubscription(conn)
 }
 
 export type CheckoutPayload = {

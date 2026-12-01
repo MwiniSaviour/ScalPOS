@@ -11,6 +11,8 @@
 
 import { getSupabase } from "./api/supabase";
 import { freshToken, onTokenReady } from "./api/session";
+import { readConnection } from "./api/bootstrap";
+import { chooseToken } from "./api/token-source";
 import { getImageBlob, isLocalImageRef, saveImageBlob } from "./image-store";
 import {
   cloudImageHash,
@@ -37,7 +39,8 @@ function waitForToken(): Promise<string | null> {
       resolve(token);
     };
     void freshToken().then((token) => {
-      if (token) finish(token);
+      const chosen = chooseToken(token, readConnection()?.access_token);
+      if (chosen) finish(chosen);
     });
     off = onTokenReady((token) => finish(token));
     setTimeout(() => finish(null), 10_000);
