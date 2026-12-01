@@ -209,11 +209,12 @@ export default function ShopSettingsScreen() {
         open={typeOpen}
         onClose={() => setTypeOpen(false)}
         height="auto"
-        title="What will you use ScalFin for?"
+        title="Choose your business type"
       >
         <BusinessTypePicker
           value={settings.businessType}
           onChange={chooseType}
+          values={["retail", "pharmacy", "restaurant", "salon"]}
           showHeading={false}
           className="pb-2"
         />
@@ -224,11 +225,7 @@ export default function ShopSettingsScreen() {
         onClose={() => setPendingType(null)}
         onConfirm={confirmTypeChange}
         title={pendingType ? `Switch to ${businessTypeLabel(pendingType)}?` : "Change use case?"}
-        body={
-          pendingType === "personal"
-            ? "The finance dashboard, activities and budgets will unlock, and your existing data stays exactly as it is."
-            : "Specialized pages for this type will unlock and terminology across the app will change. Your existing products, customers and orders stay exactly as they are."
-        }
+        body="Specialized pages for this type will unlock and terminology across the app will change. Your existing products, customers and orders stay exactly as they are."
         confirmLabel="Change type"
       />
 

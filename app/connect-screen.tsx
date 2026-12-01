@@ -15,7 +15,6 @@ import {
   writeConnection,
   type SyncConnection,
 } from "@/lib/api/bootstrap";
-import { acceptInviteToken } from "@/lib/api/bootstrap";
 import { armSync, disarmSync, drainOutbox, pullAll } from "@/lib/sync/engine";
 import {
   layoffMember,
@@ -268,7 +267,6 @@ export default function ConnectScreen() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [inviteToken, setInviteToken] = useState("");
   const autoConnectTried = useRef(false);
   const finishLinkingDone = useRef(false);
   const userEmail = userResource?.primaryEmailAddress?.emailAddress ?? null;
@@ -446,37 +444,10 @@ export default function ConnectScreen() {
       }
     } catch (e) {
       if (e instanceof BootstrapError && e.code === "no_shop") {
-        setError("This account isn't part of a shop yet.");
+        setError("No business linked to this account yet. Add one from More.");
       } else {
         setError(e instanceof Error ? e.message : String(e));
       }
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function joinWithToken() {
-    if (!online) return;
-    const raw = inviteToken.trim();
-    const token = raw.includes("token=") ? raw.split("token=")[1]?.split("&")[0] ?? "" : raw;
-    if (!token) {
-      setError("Paste the invite link or code");
-      return;
-    }
-    setBusy(true);
-    setError(null);
-    setMessage(null);
-    try {
-      const sessionJwt = await supabaseToken();
-      if (!sessionJwt) {
-        setError("Sign-in session expired — tap Sign in again.");
-        return;
-      }
-      const r = await acceptInviteToken(token, sessionJwt);
-      toast(`Joined as ${r.role}`, "ok");
-      await connect();
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(false);
     }
@@ -518,7 +489,6 @@ export default function ConnectScreen() {
     }
   }
 
-  const noShop = error === "This account isn't part of a shop yet.";
   const connected = !!conn;
   const statusLabel = !online && !connected ? "Offline" : connected ? (online ? "Connected" : "Offline") : "Not connected";
   const statusColor = statusLabel === "Connected" ? "text-ok" : statusLabel === "Offline" ? "text-warn" : "text-ink3";
@@ -584,10 +554,10 @@ export default function ConnectScreen() {
                 variant="ghost"
                 size="sm"
                 className="mt-1"
-                onClick={() => router.push("/shop/create")}
+                onClick={() => router.push("/onboarding/use")}
                 data-testid="connect-signup-link"
               >
-                New to ScalFin? Create a shop →
+                Choose how to use ScalFin →
               </Button>
             </>
           )}
@@ -597,33 +567,9 @@ export default function ConnectScreen() {
               <Button className="mt-3" block loading={busy} disabled={!online} onClick={() => void connect()} icon={<Cloud className="size-[18px]" />}>
                 Connect
               </Button>
-              {noShop && (
-                <>
-                  <p className="mt-3 text-[14px]/5 text-ink2">
-                    You&apos;re not part of a shop yet. If you own the business, create your
-                    shop&apos;s cloud workspace — otherwise join with the invite your owner sent you.
-                  </p>
-                  <div className="mt-3 flex gap-2">
-                    <Button variant="secondary" className="flex-1" loading={busy} disabled={!online} onClick={() => void connect("create")}>
-                      I own the shop
-                    </Button>
-                    <Button variant="ghost" size="sm" className="flex-1" onClick={() => router.push("/shop/create")}>
-                      New shop setup
-                    </Button>
-                  </div>
-                  <div className="mt-3">
-                    <Input
-                      label="Invite link or code"
-                      value={inviteToken}
-                      onChange={(e) => setInviteToken(e.target.value)}
-                      placeholder="Paste the invite link from your owner"
-                    />
-                    <Button variant="secondary" block className="mt-2" loading={busy} disabled={!online} onClick={() => void joinWithToken()}>
-                      Join shop with invite
-                    </Button>
-                  </div>
-                </>
-              )}
+              <Button variant="secondary" block className="mt-2" onClick={() => router.push("/onboarding/use")}>
+                Choose how to use ScalFin
+              </Button>
             </>
           )}
           {connected && (

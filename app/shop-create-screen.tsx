@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { Button, IconButton } from "@/components/ui/button";
 import { Input, TextArea } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
-import { businessTypeLabel } from "@/components/ui/business-type-picker";
 import { Segmented } from "@/components/ui/segmented";
 import { usePos, useSettings } from "@/lib/store";
 import { restaurantSetupFor } from "@/lib/restaurant";
@@ -14,7 +13,7 @@ import { createStaff, setCurrentStaff, upsertStaff } from "@/lib/staff";
 import { markOnboarded, useHasOnboarded } from "@/lib/first-run";
 import { savePin, setSessionUnlocked } from "@/lib/pin";
 import type { BusinessType } from "@/lib/types";
-import { ChevronLeft, ChevronRight, Eye, EyeOff } from "lucide-react";
+import { ChevronLeft, Eye, EyeOff } from "lucide-react";
 
 const SHOP_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -130,7 +129,7 @@ export default function ShopCreateScreen() {
         </h1>
       </header>
       <p className="mt-0.5 text-[15px] text-ink3">
-        Everything is saved on this device. Add an email later to unlock cloud sync from Settings.
+        Saved on this device. Add an email later to sync.
       </p>
 
       <Card className="mt-6 px-4 py-4">
@@ -143,24 +142,6 @@ export default function ShopCreateScreen() {
             error={attempted && !shopNameOk ? (personal ? "Name is required" : "Shop name is required") : undefined}
             leading={<span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-accent/10"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M3 12h18M3 6h18M3 18h18" /></svg></span>}
           />
-          <div>
-            <p className="mb-1.5 text-[13px] font-medium text-ink2">
-              What you&apos;ll use ScalFin for
-            </p>
-            <button
-              type="button"
-              onClick={() => router.push("/onboarding/use")}
-              className="press flex w-full items-center justify-between gap-3 rounded-xl border border-line2 bg-surface2 px-3.5 py-3 text-left"
-            >
-              <span className="min-w-0">
-                <span className="block truncate text-[15px] font-semibold text-ink">
-                  {businessTypeLabel(businessType)}
-                </span>
-                <span className="block truncate text-[12px] text-ink3">Tap to change</span>
-              </span>
-              <ChevronRight className="size-4 shrink-0 text-ink3" />
-            </button>
-          </div>
           {businessType === "restaurant" && (
             <div>
               <p className="mb-1.5 text-[13px] font-medium text-ink2">Service style</p>
