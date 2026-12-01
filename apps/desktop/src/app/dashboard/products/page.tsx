@@ -1,5 +1,6 @@
 "use client"
 
+import { isBackdropClick } from "@/lib/backdrop"
 import { useState, useCallback, useEffect, useMemo } from "react"
 import { Plus, Download, Package, ShoppingCart, ScanBarcode, Upload } from "lucide-react"
 import { useProducts, useCategories } from "@/hooks/use-products"
@@ -344,7 +345,7 @@ export default function ProductsPage() {
       )}
 
       {showScanner && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={(e) => { if (isBackdropClick(e)) setShowScanner(false) }}>
           <div className="w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-bold text-foreground">Scan Barcode</h2>

@@ -9,6 +9,7 @@ import { formatCurrency, formatDateTime, cn } from "@/lib/utils"
 import type { Sale, PaymentMethod, ShopSettings } from "@/lib/types"
 import { PAY_STATUS_BADGES, ORDER_STATUS_LABELS, paidOf, dueOf } from "@/lib/orders-ui"
 import { OrderReceipt } from "@/components/orders/receipt"
+import { PrintPreview } from "@/components/orders/print-preview"
 import { useRealtime } from "@/lib/api/realtime"
 
 const METHOD_LABELS: Record<PaymentMethod, string> = {
@@ -26,6 +27,7 @@ export default function OrderDetailPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
   const [payOpen, setPayOpen] = useState(false)
+  const [printPreview, setPrintPreview] = useState(false)
   const [payMethod, setPayMethod] = useState<PaymentMethod>("cash")
   const [payAmount, setPayAmount] = useState("")
   const [payError, setPayError] = useState("")
@@ -137,7 +139,7 @@ export default function OrderDetailPage() {
             >
               {ORDER_STATUS_LABELS[sale.pay_status] ?? sale.pay_status}
             </span>
-            <button onClick={() => window.print()} className="btn-secondary">
+            <button onClick={() => setPrintPreview(true)} className="btn-secondary">
               <Printer size={16} />
               Print Receipt
             </button>
@@ -326,6 +328,14 @@ export default function OrderDetailPage() {
         </div>
       </div>
       </div>
+      {printPreview && (
+        <PrintPreview
+          onClose={() => setPrintPreview(false)}
+          onPrint={() => window.print()}
+        >
+          <OrderReceipt sale={sale} settings={settings} tableName={sale.table_id ? tables[sale.table_id] ?? null : null} />
+        </PrintPreview>
+      )}
     </>
   )
 }

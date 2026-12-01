@@ -1,5 +1,6 @@
 "use client"
 
+import { isBackdropClick } from "@/lib/backdrop"
 import { useRealtime } from "@/lib/api/realtime"
 
 import { useState, useEffect, useCallback } from "react"
@@ -257,7 +258,7 @@ export default function CustomersPage() {
       </div>
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={(e) => { if (isBackdropClick(e)) setModalOpen(false) }}>
           <div className="w-full max-w-md rounded-xl border border-border bg-card p-6">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-bold text-foreground">

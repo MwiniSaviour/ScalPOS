@@ -1,5 +1,6 @@
 "use client"
 
+import { isBackdropClick } from "@/lib/backdrop"
 import { useState, useEffect, useCallback, useMemo, useRef } from "react"
 import {
   Search,
@@ -32,6 +33,7 @@ import type { Product, Customer, CartItem, Category, Sale, ShopSettings } from "
 import { useImageSrc } from "@/lib/api/image"
 import { BarcodeScanner } from "@/components/scanner/barcode-scanner"
 import { OrderReceipt } from "@/components/orders/receipt"
+import { PrintPreview } from "@/components/orders/print-preview"
 import { useRealtime } from "@/lib/api/realtime"
 
 function PosImage({
@@ -62,6 +64,7 @@ export default function PosPage() {
   const [customerSearch, setCustomerSearch] = useState("")
   const [showCustomerSelect, setShowCustomerSelect] = useState(false)
   const [showReceipt, setShowReceipt] = useState(false)
+  const [printPreview, setPrintPreview] = useState(false)
   const [lastSale, setLastSale] = useState<Sale | null>(null)
   const [posSettings, setPosSettings] = useState<ShopSettings | null>(null)
   const [posTables, setPosTables] = useState<Record<string, string>>({})
@@ -593,11 +596,12 @@ export default function PosPage() {
       </div>
 
       {showScanner && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60">
-          <div className="mx-4 w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60" onClick={(e) => { if (isBackdropClick(e)) setShowScanner(false) }}>
+          <div className="w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Camera size={18} className="text-primary" />
+
                 <h2 className="text-lg font-bold text-foreground">Scan Barcode</h2>
               </div>
               <button onClick={() => setShowScanner(false)} className="btn-ghost p-1">
@@ -618,21 +622,17 @@ export default function PosPage() {
       {showReceipt && lastSale && (
         <>
           <OrderReceipt sale={lastSale} settings={posSettings} tableName={lastSale.table_id ? posTables[lastSale.table_id] ?? null : null} className="hidden print:block" />
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 print:hidden">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 print:hidden" onClick={(e) => { if (isBackdropClick(e)) setShowReceipt(false) }}>
             <div className="w-full max-w-sm max-h-[90vh] overflow-y-auto rounded-xl border border-border bg-card p-6 shadow-xl">
               <div className="mb-4 text-center">
-                <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-success-bg">
-                  <Package size={24} className="text-success" />
-                </div>
-                <h2 className="text-lg font-bold text-foreground">Sale Complete</h2>
-                <p className="text-xs text-muted">{lastSale.invoice_no}</p>
+                <p className="text-sm font-semibold text-foreground">{lastSale.invoice_no}</p>
               </div>
 
               <OrderReceipt sale={lastSale} settings={posSettings} tableName={lastSale.table_id ? posTables[lastSale.table_id] ?? null : null} className="rounded-xl border border-border" />
 
               <div className="mt-4 flex gap-3">
                 <button
-                  onClick={() => window.print()}
+                  onClick={() => setPrintPreview(true)}
                   className="btn-secondary flex-1"
                 >
                   <Printer size={16} />
@@ -647,6 +647,14 @@ export default function PosPage() {
               </div>
             </div>
           </div>
+          {printPreview && (
+            <PrintPreview
+              onClose={() => setPrintPreview(false)}
+              onPrint={() => window.print()}
+            >
+              <OrderReceipt sale={lastSale} settings={posSettings} tableName={lastSale.table_id ? posTables[lastSale.table_id] ?? null : null} />
+            </PrintPreview>
+          )}
         </>
       )}
     </div>

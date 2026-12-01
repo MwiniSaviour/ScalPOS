@@ -1,5 +1,6 @@
 "use client"
 
+import { isBackdropClick } from "@/lib/backdrop"
 import { useCallback, useEffect, useState } from "react"
 import { AlertCircle, Edit2, Gift, Loader2, Plus, Trash2, X } from "lucide-react"
 import {
@@ -224,7 +225,7 @@ function PackageForm({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={(e) => { if (isBackdropClick(e)) onClose() }}>
       <div className="max-h-full w-full max-w-lg overflow-y-auto rounded-xl border border-border bg-card p-6 shadow-xl">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-lg font-bold text-foreground">{isCreate ? "New package" : "Edit package"}</h2>

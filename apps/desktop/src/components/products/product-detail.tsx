@@ -1,5 +1,6 @@
 "use client"
 
+import { isBackdropClick } from "@/lib/backdrop"
 import { useCallback, useEffect, useState } from "react"
 import {
   ArrowDownToLine,
@@ -268,7 +269,7 @@ export function ProductDetail({ product, onClose, onEdit, onDelete, onBatchesCha
   const isOut = onHand <= 0
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={(e) => { if (isBackdropClick(e)) onClose() }}>
       <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-border bg-card shadow-xl">
         {/* Media */}
         <div className="relative aspect-[3/1] w-full overflow-hidden rounded-t-xl">
@@ -518,7 +519,7 @@ export function ProductDetail({ product, onClose, onEdit, onDelete, onBatchesCha
 
       {/* Adjust stock sheet */}
       {adjustOpen && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4" onClick={(e) => { if (isBackdropClick(e)) setAdjustOpen(false) }}>
           <div className="w-full max-w-md rounded-xl border border-border bg-card p-5 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
               <h3 className="text-base font-bold text-foreground">Adjust stock</h3>
@@ -611,7 +612,7 @@ export function ProductDetail({ product, onClose, onEdit, onDelete, onBatchesCha
 
       {/* Add / edit batch sheet */}
       {batchFormOpen && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4" onClick={(e) => { if (isBackdropClick(e)) setBatchFormOpen(false) }}>
           <div className="w-full max-w-md rounded-xl border border-border bg-card p-5 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
               <h3 className="text-base font-bold text-foreground">
@@ -691,7 +692,7 @@ export function ProductDetail({ product, onClose, onEdit, onDelete, onBatchesCha
 
       {/* Adjust batch sheet */}
       {adjustingBatch && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4" onClick={(e) => { if (isBackdropClick(e)) setAdjustingBatch(null) }}>
           <div className="w-full max-w-md rounded-xl border border-border bg-card p-5 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
               <h3 className="text-base font-bold text-foreground">Adjust batch</h3>

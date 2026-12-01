@@ -1,5 +1,6 @@
 "use client"
 
+import { isBackdropClick } from "@/lib/backdrop"
 import { useEffect, useRef, useState } from "react"
 import { ImagePlus, Link2, Pill, Plus, SlidersHorizontal, Trash2, Utensils, X } from "lucide-react"
 import { useCategories } from "@/hooks/use-products"
@@ -244,7 +245,7 @@ export function ProductForm({ product, orgId, onSave, onClose }: ProductFormProp
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40" onClick={(e) => { if (isBackdropClick(e)) onClose() }}>
       <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-xl border border-border bg-card p-6 shadow-xl">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-lg font-bold text-foreground">

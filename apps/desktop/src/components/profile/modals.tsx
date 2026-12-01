@@ -1,5 +1,6 @@
 "use client"
 
+import { isBackdropClick } from "@/lib/backdrop"
 import { useEffect, useState } from "react"
 import { useAuth, useUser, useClerk } from "@clerk/clerk-react"
 import { X, LogOut, Copy, Check, ExternalLink, Trash2 } from "lucide-react"
@@ -38,7 +39,7 @@ export function AccountModal({ onClose }: { onClose: () => void }) {
   const role = shop?.role ? (ROLE_LABEL[shop.role] ?? "Staff") : "Staff"
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={(e) => { if (isBackdropClick(e)) onClose() }}>
       <div
         className="w-full max-w-sm rounded-xl border border-border bg-card shadow-xl"
         onClick={(e) => e.stopPropagation()}
@@ -148,7 +149,7 @@ export function ShopSettingsModal({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={(e) => { if (isBackdropClick(e)) onClose() }}>
       <div
         className="max-h-[85vh] w-full max-w-md overflow-y-auto rounded-xl border border-border bg-card shadow-xl"
         onClick={(e) => e.stopPropagation()}
@@ -267,7 +268,7 @@ function ModalShell({
   children: React.ReactNode
 }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={(e) => { if (isBackdropClick(e)) onClose() }}>
       <div
         className="max-h-[85vh] w-full max-w-sm overflow-y-auto rounded-xl border border-border bg-card shadow-xl"
         onClick={(e) => e.stopPropagation()}

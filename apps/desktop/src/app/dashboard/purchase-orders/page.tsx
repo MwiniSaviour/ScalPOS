@@ -1,5 +1,6 @@
 "use client"
 
+import { isBackdropClick } from "@/lib/backdrop"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { PackageCheck, Pencil, Plus, Search, Send, Trash2 } from "lucide-react"
 import {
@@ -338,7 +339,7 @@ export default function PurchaseOrdersPage() {
       )}
 
       {receiving && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={(e) => { if (isBackdropClick(e)) setReceiving(null) }}>
           <div className="w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-bold text-foreground">Receive purchase order</h2>

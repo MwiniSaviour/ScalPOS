@@ -1,5 +1,6 @@
 "use client"
 
+import { isBackdropClick } from "@/lib/backdrop"
 import { useState } from "react"
 import { X } from "lucide-react"
 import type { Supplier } from "@/lib/types"
@@ -26,7 +27,7 @@ export function SupplierForm({ supplier, onSave, onClose }: SupplierFormProps) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40" onClick={(e) => { if (isBackdropClick(e)) onClose() }}>
       <div className="w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-xl">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-lg font-bold text-foreground">

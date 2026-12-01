@@ -1,5 +1,6 @@
 "use client"
 
+import { isBackdropClick } from "@/lib/backdrop"
 import { useMemo, useState } from "react"
 import { ArrowLeft, Check, Download, FileSpreadsheet, LoaderCircle, Upload, X } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -139,7 +140,7 @@ export function ImportDialog({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40" onClick={close}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40" onClick={(e) => { if (isBackdropClick(e)) close() }}>
       <div className="max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-xl border border-border bg-card p-6 shadow-xl" onClick={(event) => event.stopPropagation()}>
         <div className="mb-4 flex items-center justify-between">
           <div>

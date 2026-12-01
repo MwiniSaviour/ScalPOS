@@ -1,5 +1,6 @@
 "use client"
 
+import { isBackdropClick } from "@/lib/backdrop"
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
@@ -157,7 +158,7 @@ export function Sidebar({ isOpen, onClose }: { isOpen?: boolean; onClose?: () =>
       {isOpen && (
         <div
           className="fixed inset-0 z-30 bg-black/50 lg:hidden"
-          onClick={onClose}
+          onClick={(e) => { if (isBackdropClick(e)) onClose?.() }}
         />
       )}
       <aside
