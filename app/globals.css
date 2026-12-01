@@ -508,6 +508,14 @@ html {
 /* native boot: the static "/" export contains the web landing screen; hide it
    until the app decides the real route (shop → pin, visitor → landing) so the
    marketing page never flashes on launch */
-html[data-nova-boot="1"] body {
+html[data-nova-boot="1"] body > * {
   visibility: hidden;
+}
+
+html[data-nova-boot="1"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: var(--bg, #0a0e17) url("/icon-512.png") center / 88px 88px no-repeat;
 }
