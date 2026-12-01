@@ -3,11 +3,13 @@
 import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/brandmark";
 import { markOnboarded } from "@/lib/first-run";
-import { bootstrapConnection, writeConnection } from "@/lib/api/bootstrap";
+import { bootstrapConnection, joinByEmail, writeConnection } from "@/lib/api/bootstrap";
 import { clerkCode, friendlyNetworkError } from "@/lib/clerk-errors";
 import { provisionAccount, provisionErrorMessage } from "@/lib/api/provision";
 import { useNet } from "@/lib/net";
 import { usePos } from "@/lib/store";
+import { setSessionUnlocked } from "@/lib/pin";
+import { pullAll } from "@/lib/sync/engine";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useAuth, useSignIn, useClerk } from "@clerk/clerk-react";
@@ -24,7 +26,7 @@ export default function AuthCodeScreen() {
   const sp = useSearchParams();
   const email = sp.get("email") ?? "";
   const isNew = sp.get("new") === "1";
-  const fromParam = sp.get("from") === "connect" ? "connect" : "auth";
+  const fromParam = sp.get("from") ?? "auth";
   const { online } = useNet();
   const { getToken, userId } = useAuth();
   const { signIn } = useSignIn();
@@ -165,6 +167,37 @@ export default function AuthCodeScreen() {
         await clerk.setActive({ session: result.createdSessionId });
       }
       markOnboarded();
+
+      if (fromParam === "join") {
+        const token = await getToken({ template: "supabase" });
+        const uid = userId ?? "";
+        if (!token || !uid) {
+          setError("Could not confirm your session. Try again.");
+          return;
+        }
+        try {
+          const c = await joinByEmail({ access_token: token, user_id: uid, email });
+          await pullAll(c);
+          const name = email.split("@")[0] || "Member";
+          const state = usePos.getState();
+          const member =
+            state.staff.find((row) => row.name.toLowerCase() === name.toLowerCase()) ??
+            state.staff.find((row) => row.role === c.role) ??
+            state.staff[0];
+          if (member) state.setCurrentStaff(member.id);
+          state.updateSettings({
+            shopName: c.org_name || "Business",
+            ownerId: member?.name ?? name,
+          });
+          setSessionUnlocked(true);
+          usePos.getState().toast(`Joined as ${member?.role ?? c.role}`, "ok");
+          router.replace("/home");
+        } catch (joinError) {
+          setError(joinError instanceof Error ? joinError.message : "Could not join this business.");
+        }
+        return;
+      }
+
       usePos.getState().toast(
         isNew ? "Account created — connecting your shop" : "Signed in — connecting your shop",
         "ok",
@@ -177,7 +210,13 @@ export default function AuthCodeScreen() {
           const token = await getToken({ template: "supabase" });
           const uid = userId ?? "";
           if (token && uid) {
-            const c = await bootstrapConnection({ access_token: token, user_id: uid, email, action: "create" });
+            const c = await bootstrapConnection({
+              access_token: token,
+              user_id: uid,
+              email,
+              action: "create",
+              businessType: usePos.getState().settings.businessType,
+            });
             writeConnection(c);
             created = true;
           }
@@ -313,7 +352,15 @@ export default function AuthCodeScreen() {
             variant="ghost"
             size="sm"
             disabled={busy}
-            onClick={() => router.replace(fromParam === "connect" ? "/connect" : "/auth")}
+            onClick={() =>
+              router.replace(
+                fromParam === "join"
+                  ? "/onboarding/join"
+                  : fromParam === "connect"
+                    ? "/connect"
+                    : "/auth",
+              )
+            }
           >
             Change email
           </Button>

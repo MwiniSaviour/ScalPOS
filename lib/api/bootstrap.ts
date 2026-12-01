@@ -10,6 +10,7 @@ export interface SyncConnection {
   access_token: string;
   email?: string;
   org_name?: string;
+  role?: string;
 }
 
 export class BootstrapError extends Error {
@@ -69,11 +70,39 @@ export async function acceptInviteToken(token: string, access_token: string): Pr
   return { org_id: json.org_id, role: json.role ?? "cashier", joined: json.joined ?? true };
 }
 
+export async function joinByEmail(o: {
+  access_token: string;
+  user_id: string;
+  email: string;
+}): Promise<SyncConnection> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+  const res = await fetch(`${url}/functions/v1/join-by-email`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${o.access_token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ email: o.email.trim().toLowerCase() }),
+  });
+  const json = (await res.json().catch(() => ({}))) as {
+    org_id?: string; role?: string; org_name?: string; error?: string;
+  };
+  if (!res.ok || !json.org_id) throw new Error(json.error ?? "Could not join this business");
+  const c: SyncConnection = {
+    org_id: json.org_id,
+    user_id: o.user_id,
+    access_token: o.access_token,
+    email: o.email,
+    org_name: json.org_name ?? json.org_id,
+    role: json.role ?? "cashier",
+  };
+  writeConnection(c);
+  return c;
+}
+
 export async function bootstrapConnection(o: {
   access_token: string;
   user_id: string;
   email?: string | null;
   action?: "create";
+  businessType?: string;
 }): Promise<SyncConnection> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
   const trialStart = readTrialStart();
@@ -82,6 +111,7 @@ export async function bootstrapConnection(o: {
     headers: { Authorization: `Bearer ${o.access_token}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       ...(o.action ? { action: o.action } : {}),
+      ...(o.businessType ? { business_type: o.businessType } : {}),
       ...(trialStart ? { trial_started_at: trialStart } : {}),
     }),
   });

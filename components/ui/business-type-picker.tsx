@@ -5,7 +5,6 @@ import {
   Scissors,
   Store,
   UtensilsCrossed,
-  Wallet,
   type LucideIcon,
 } from "lucide-react";
 
@@ -16,12 +15,6 @@ export const BUSINESS_TYPE_OPTIONS: Array<{
   icon: LucideIcon;
 }> = [
   { value: "retail", label: "Retail", example: "Sell goods over the counter", icon: Store },
-  {
-    value: "personal",
-    label: "Personal finance",
-    example: "Track funds, spending and budgets",
-    icon: Wallet,
-  },
   {
     value: "pharmacy",
     label: "Pharmacy",
@@ -68,16 +61,13 @@ export function BusinessTypePicker({
       {showHeading && (
         <div className="mb-3">
           <h2 className="text-[17px] font-semibold tracking-[-0.01em] text-ink">
-            What will you use ScalFin for?
+            Choose your business type
           </h2>
-          <p className="mt-0.5 text-[13px] leading-5 text-ink3">
-            Pick the one that fits best. This sets the words and tools you see.
-          </p>
         </div>
       )}
       <div
         role="radiogroup"
-        aria-label="What will you use ScalFin for?"
+        aria-label="Choose your business type"
         className={cn("grid grid-cols-2 gap-2.5", className)}
       >
         {options.map((option) => {
