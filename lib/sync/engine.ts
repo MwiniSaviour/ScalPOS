@@ -17,6 +17,7 @@ import { getSupabase } from "../api/supabase";
 import { readConnection } from "../api/bootstrap";
 import type { SyncConnection } from "../api/bootstrap";
 import { freshToken } from "../api/session";
+import { chooseToken } from "../api/token-source";
 import type { Staff } from "../staff";
 import type {
   Appointment,
@@ -192,7 +193,8 @@ async function store(): Promise<Store> {
 }
 
 async function sb(): Promise<ReturnType<typeof getSupabase>> {
-  return getSupabase((await freshToken()) ?? undefined);
+  const token = chooseToken(await freshToken(), readConnection()?.access_token);
+  return getSupabase(token ?? undefined);
 }
 
 // ---- push ------------------------------------------------------------------
@@ -1826,7 +1828,8 @@ export async function armSync(conn: SyncConnection) {
     const c = await sb();
     if (c) {
       try {
-        await c.realtime.setAuth((await freshToken()) ?? "");
+        const token = chooseToken(await freshToken(), readConnection()?.access_token);
+        await c.realtime.setAuth(token ?? "");
       } catch {}
     }
     rtOff = mod.subscribe(conn.org_id, [...TABLES], (change) => {
@@ -1845,7 +1848,7 @@ export async function armSync(conn: SyncConnection) {
   // 4. periodic pull + drain while signed in
   timer = window.setInterval(() => {
     void (async () => {
-      if (!(await freshToken())) return;
+      if (!chooseToken(await freshToken(), readConnection()?.access_token)) return;
       try {
         await pullAll(conn);
       } catch (e) {

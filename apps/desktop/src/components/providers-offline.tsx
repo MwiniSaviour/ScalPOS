@@ -3,8 +3,9 @@
 import { Component, useEffect, useState, type ErrorInfo, type ReactNode } from "react"
 import { ClerkProvider, useAuth } from "@clerk/clerk-react"
 import { usePathname, useRouter } from "next/navigation"
-import { registerTokenProvider } from "@pos/api/session"
+import { onTokenReady, registerTokenProvider } from "@pos/api/session"
 import { readConnection, writeConnection } from "@pos/api/bootstrap"
+import { refreshConnectionToken } from "@pos/api/token-source"
 import { bootstrapOrg } from "@/lib/supabase/client"
 import { LocalOrgProvider, CONNECTION_CHANGE_EVENT } from "@/lib/auth/org"
 import { desktopCanBootLocally } from "@/lib/auth/offline-gate"
@@ -17,6 +18,20 @@ const publishableKey = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ?? ""
 
 function TokenBridge() {
   const { isLoaded, isSignedIn, getToken, userId } = useAuth()
+
+  // Keep the stored connection token fresh. Offline billing and image
+  // downloads fall back to it when Clerk has no live token; a token captured
+  // only at connect time expires in ~60s and would 401 forever after.
+  useEffect(
+    () =>
+      onTokenReady((token) => {
+        const current = readConnection()
+        const next = refreshConnectionToken(current, token)
+        if (next !== current && next) writeConnection(next)
+      }),
+    [],
+  )
+
   useEffect(() => {
     if (!isSignedIn) {
       registerTokenProvider(null)

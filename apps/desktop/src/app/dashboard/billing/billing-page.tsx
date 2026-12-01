@@ -21,6 +21,7 @@ import {
 import { cn, formatDate } from "@/lib/utils"
 import { useOrg } from "@/lib/auth/org"
 import { primeEntitlement } from "@/lib/entitlement"
+import { recordSubscriptionState } from "@pos/entitlement"
 
 const CHECKOUT_KEY = "desk-pos-checkout-v1"
 
@@ -57,6 +58,7 @@ export default function BillingPage() {
       // Keep the dashboard gate in step: as soon as the plan is active
       // here, the rest of the app unlocks without a reload.
       primeEntitlement(next, shopId ?? null)
+      recordSubscriptionState(next, shopId ?? null)
     } catch (e) {
       if (e instanceof BillingAuthError) setSessionExpired(true)
       else setError(errorText(e))
@@ -72,6 +74,7 @@ export default function BillingPage() {
         if (alive) {
           setState(s)
           primeEntitlement(s, shopId ?? null)
+          recordSubscriptionState(s, shopId ?? null)
         }
       })
       .catch((e: unknown) => {

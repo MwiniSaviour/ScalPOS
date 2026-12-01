@@ -7,6 +7,7 @@ import { useImageSrc, uploadProductImage } from "@/lib/api/image"
 import { fetchProducts, fetchRecipes, upsertRecipe } from "@/lib/api/data"
 import { hasFeature } from "@/lib/features"
 import { useBusinessType } from "@/lib/terms"
+import { selectImageForSave } from "@/lib/product-image-ref"
 import { cn } from "@/lib/utils"
 import type { Modifier, Product, RecipeLine, Variant } from "@/lib/types"
 
@@ -65,6 +66,7 @@ export function ProductForm({ product, orgId, onSave, onClose }: ProductFormProp
   const [linkValue, setLinkValue] = useState(
     product?.image && !product.image.startsWith("sb-product-images:") ? product.image : "",
   )
+  const [linkEdited, setLinkEdited] = useState(false)
   const [uploading, setUploading] = useState(false)
   const [formError, setFormError] = useState("")
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
@@ -117,16 +119,20 @@ export function ProductForm({ product, orgId, onSave, onClose }: ProductFormProp
     setFormError("")
     setUploading(true)
     try {
+      let ref: string
       if (process.env.NEXT_PUBLIC_OFFLINE_DESKTOP === "1") {
-        const { saveImageBlob } = await import("@pos/image-store")
-        setImage(await saveImageBlob(file))
+        const { processImageFile, saveImageBlob } = await import("@pos/image-store")
+        ref = await saveImageBlob(await processImageFile(file))
       } else {
         if (!orgId) {
           setFormError("Cannot upload images yet — try again after syncing.")
           return
         }
-        setImage(await uploadProductImage(file, orgId))
+        ref = await uploadProductImage(file, orgId)
       }
+      setImage(ref)
+      setLinkValue("")
+      setLinkEdited(false)
     } catch (e) {
       setFormError(e instanceof Error ? e.message : "Image upload failed")
     } finally {
@@ -209,7 +215,7 @@ export function ProductForm({ product, orgId, onSave, onClose }: ProductFormProp
         low_stock_at: lowStockAt.trim() ? parseInt(lowStockAt) : 0,
         category_id: categoryId || null,
         description: description || null,
-        image: linkValue.trim() || image || null,
+        image: selectImageForSave({ image, linkValue, linkEdited }),
         ...(isPharmacy
           ? {
               prescription_only: prescriptionOnly,
@@ -284,6 +290,7 @@ export function ProductForm({ product, orgId, onSave, onClose }: ProductFormProp
                     onClick={() => {
                       setImage("")
                       setLinkValue("")
+                      setLinkEdited(false)
                     }}
                   >
                     <Trash2 size={13} />
@@ -307,7 +314,10 @@ export function ProductForm({ product, orgId, onSave, onClose }: ProductFormProp
               <label className="label">Image link</label>
               <input
                 value={linkValue}
-                onChange={(e) => setLinkValue(e.target.value)}
+                onChange={(e) => {
+                  setLinkValue(e.target.value)
+                  setLinkEdited(true)
+                }}
                 placeholder="https://…"
                 className="input-field"
               />

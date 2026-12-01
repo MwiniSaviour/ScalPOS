@@ -7,6 +7,7 @@ import { BadgeCheck, Clock, Loader2, RefreshCw, ShieldAlert, XCircle } from "luc
 import { BillingAuthError, getSubscription } from "@/lib/api/billing"
 import { useOrg } from "@/lib/auth/org"
 import { primeEntitlement } from "@/lib/entitlement"
+import { recordSubscriptionState } from "@pos/entitlement"
 
 type Phase = "checking" | "confirmed" | "failed" | "unconfirmed" | "expired" | "error"
 
@@ -38,6 +39,7 @@ export default function CallbackScreen() {
           // Push the fresh answer into the gate store so the dashboard
           // unlocks the moment this screen confirms — no reload needed.
           primeEntitlement(s, shop?.id ?? null)
+          recordSubscriptionState(s, shop?.id ?? null)
           if (s.status === "active") {
             if (!alive) return
             setPhase("confirmed")
