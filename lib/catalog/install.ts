@@ -41,9 +41,30 @@ export type InstallOptions = {
   onProgress?: (progress: Progress) => void
 }
 
+export type PosStoreLike = {
+  getState: () => CatalogState & {
+    upsertCategory: CatalogStore["upsertCategory"]
+    upsertProduct: CatalogStore["upsertProduct"]
+    updateSettings: CatalogStore["updateSettings"]
+    toast: CatalogStore["toast"]
+  }
+  setState: CatalogStore["setState"]
+}
+
+export function posCatalogStore(pos: PosStoreLike): CatalogStore {
+  return {
+    getState: () => pos.getState(),
+    setState: (patch) => pos.setState(patch),
+    upsertCategory: (category) => pos.getState().upsertCategory(category),
+    upsertProduct: (product) => pos.getState().upsertProduct(product),
+    updateSettings: (patch) => pos.getState().updateSettings(patch),
+    toast: (message, kind) => pos.getState().toast(message, kind),
+  }
+}
+
 async function defaultStore(): Promise<CatalogStore> {
   const { usePos } = await import("../store.ts")
-  return usePos as unknown as CatalogStore
+  return posCatalogStore(usePos as unknown as PosStoreLike)
 }
 
 async function defaultProcessImage(file: File): Promise<Blob> {
