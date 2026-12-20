@@ -27,8 +27,7 @@ import { RisingCurveInfographic } from "./rising-curve-hero";
 import { InteractiveRegisterDemo } from "./interactive-register-demo";
 import { OutcomesInfographic } from "./outcomes-infographic";
 
-const PLAY_STORE_URL =
-  "https://play.google.com/store/apps/details?id=com.scalmint.pos";
+const MOBILE_DOWNLOAD_URL = "/downloads/scalfin-android.apk";
 const WINDOWS_DOWNLOAD_URL =
   "https://github.com/MwiniSaviour/ScalPOS/releases/latest/download/ScalPOS-win-x64.exe";
 
@@ -289,18 +288,20 @@ export default function LandingScreen() {
             </a>
 
             <a
-              href={PLAY_STORE_URL}
+              href={MOBILE_DOWNLOAD_URL}
+              download="ScalFin-android.apk"
               className="press inline-flex items-center gap-1.5 rounded-lg bg-[#5850ec] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#4f46e5]"
             >
               <Smartphone className="size-4" />
-              Get it on Play Store
+              Download Android app
             </a>
           </div>
 
           {/* Mobile Menu Button */}
           <div className="flex items-center gap-2 md:hidden">
             <a
-              href={PLAY_STORE_URL}
+              href={MOBILE_DOWNLOAD_URL}
+              download="ScalFin-android.apk"
               aria-label="Get ScalFin on Play Store"
               className="press inline-flex items-center gap-1 rounded-lg bg-[#5850ec] px-2.5 py-1.5 text-xs font-semibold text-white"
             >
@@ -370,11 +371,12 @@ export default function LandingScreen() {
               </a>
             </div>
             <a
-              href={PLAY_STORE_URL}
+              href={MOBILE_DOWNLOAD_URL}
+              download="ScalFin-android.apk"
               className="press mt-4 flex items-center justify-center gap-2 rounded-lg bg-[#5850ec] py-2.5 text-xs font-semibold text-white"
             >
               <Smartphone className="size-4" />
-              Get it on Play Store
+              Download Android app
             </a>
             <div className="mt-2.5 grid grid-cols-2 gap-2.5 border-t border-white/10 pt-4">
               <Link
@@ -433,11 +435,12 @@ export default function LandingScreen() {
               className="w-full flex-1 bg-transparent px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
             />
             <a
-              href={PLAY_STORE_URL}
+              href={MOBILE_DOWNLOAD_URL}
+              download="ScalFin-android.apk"
               className="press inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#5850ec] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#4f46e5]"
             >
               <Smartphone className="size-4" />
-              Get it on Play Store
+              Download Android app
             </a>
           </form>
 
@@ -1098,21 +1101,23 @@ export default function LandingScreen() {
               className="w-full flex-1 bg-transparent px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
             />
             <a
-              href={PLAY_STORE_URL}
+              href={MOBILE_DOWNLOAD_URL}
+              download="ScalFin-android.apk"
               className="press inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#5850ec] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#4f46e5]"
             >
               <Smartphone className="size-4" />
-              Get it on Play Store
+              Download Android app
             </a>
           </form>
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-300">
             <a
-              href={PLAY_STORE_URL}
+              href={MOBILE_DOWNLOAD_URL}
+              download="ScalFin-android.apk"
               className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-3 py-2 font-semibold text-white transition-colors hover:bg-white/20"
             >
               <Smartphone className="size-4" />
-              <span>Get it on Play Store</span>
+              <span>Download Android app</span>
             </a>
             <a
               href={WINDOWS_DOWNLOAD_URL}
@@ -1159,11 +1164,12 @@ export default function LandingScreen() {
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <a
-                  href={PLAY_STORE_URL}
+                  href={MOBILE_DOWNLOAD_URL}
+                  download="ScalFin-android.apk"
                   className="inline-flex items-center gap-1.5 rounded-lg border border-line2 px-2.5 py-1.5 font-medium text-ink2 hover:border-accent hover:text-ink"
                 >
                   <Smartphone className="size-3.5" />
-                  Get it on Play Store
+                  Download Android app
                 </a>
                 <a
                   href={WINDOWS_DOWNLOAD_URL}
