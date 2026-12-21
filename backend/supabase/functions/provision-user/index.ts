@@ -15,6 +15,20 @@ const WINDOW_MS = 10 * 60 * 1000;
 const MAX_ATTEMPTS_PER_WINDOW = 10;
 const RETENTION_MS = 2 * 24 * 60 * 60 * 1000;
 
+type ClerkEnvironment = "production" | "test";
+
+function clerkSecretKey(environment: ClerkEnvironment): string {
+  const names =
+    environment === "test"
+      ? ["CLERK_TEST_SECRET_KEYS", "CLERK_TEST_SECRET_KEY"]
+      : ["CLERK_SECRET_KEYS", "CLERK_SECRET_KEY"];
+  for (const name of names) {
+    const value = Deno.env.get(name)?.trim();
+    if (value) return value;
+  }
+  return "";
+}
+
 function clientIp(req: Request): string {
   const forwarded = req.headers.get("x-forwarded-for");
   if (forwarded) return forwarded.split(",")[0].trim();
@@ -36,6 +50,7 @@ Deno.serve(async (req: Request) => {
   const email = String(body?.email ?? "").trim().toLowerCase();
   const password = String(body?.password ?? "");
   const fullName = String(body?.full_name ?? "").trim().slice(0, 120);
+  const clerkEnvironment: ClerkEnvironment = body?.environment === "test" ? "test" : "production";
 
   if (body?.accept_terms !== true) {
     return json({ ok: false, error: "terms_required" }, 400);
@@ -55,17 +70,9 @@ Deno.serve(async (req: Request) => {
   }
 
   const admin = createClient(supabaseUrl, serviceKey);
-  // The project-level CLERK_SECRET_KEY secret is stale (Clerk answers
-  // clerk_key_invalid). The current key lives in the service-role-only
-  // app_config table until the edge secret can be rotated.
-  const { data: configRow } = await admin
-    .from("app_config")
-    .select("value")
-    .eq("key", "clerk_secret_key")
-    .limit(1);
-  const clerkKey = configRow?.[0]?.value ?? Deno.env.get("CLERK_SECRET_KEY");
+  const clerkKey = clerkSecretKey(clerkEnvironment);
   if (!clerkKey) {
-    console.error("provision-user: clerk key not configured");
+    console.error(`provision-user: clerk key not configured for ${clerkEnvironment}`);
     return json({ ok: false, error: "not_configured" }, 500);
   }
   const ip = clientIp(req);

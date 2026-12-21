@@ -20,7 +20,7 @@ function TokenBridge() {
     }
     registerTokenProvider(async () => {
       try {
-        return (await getToken({ template: "supabase" })) ?? null
+        return (await getToken()) ?? null
       } catch {
         return null
       }

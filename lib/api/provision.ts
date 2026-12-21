@@ -1,5 +1,8 @@
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
+const clerkEnvironment = (process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ?? "").startsWith("pk_test_")
+  ? "test"
+  : "production";
 
 export type ProvisionError =
   | "invalid_email"
@@ -44,6 +47,7 @@ export async function provisionAccount(input: {
         password: input.password,
         full_name: input.fullName ?? "",
         accept_terms: true,
+        environment: clerkEnvironment,
       }),
       signal: AbortSignal.timeout(20_000),
     });

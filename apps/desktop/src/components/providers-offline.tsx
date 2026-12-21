@@ -41,7 +41,7 @@ function TokenBridge() {
     }
     const provider = async () => {
       try {
-        return (await getToken({ template: "supabase" })) ?? null
+        return (await getToken()) ?? null
       } catch {
         return null
       }

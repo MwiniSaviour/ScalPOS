@@ -207,7 +207,7 @@ export default function AuthCodeScreen() {
         // the owner account and immediately bootstrap the new shop onto it.
         let created = false;
         try {
-          const token = await getToken({ template: "supabase" });
+          const token = await getToken();
           const uid = userId ?? "";
           if (token && uid) {
             const c = await bootstrapConnection({

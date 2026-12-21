@@ -104,7 +104,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
         heading: "Changes to these terms",
         body: [
           "We may update these terms as the service changes or as the law requires. Where a change materially reduces what you receive under a paid plan, we will give at least 14 days' notice in the app before it takes effect.",
-          "Continuing to use ScalFin after an update means you accept the revised terms. Previous versions are available on request from support@scalmint.com.",
+          "Continuing to use ScalFin after an update means you accept the revised terms. Previous versions are available on request from scalfin-support@scalmint.com.",
         ],
       },
       {
@@ -118,13 +118,13 @@ export const LEGAL_DOCS: LegalDoc[] = [
       {
         heading: "Governing law and disputes",
         body: [
-          "These terms are governed by the laws of the Republic of Ghana. If a dispute arises, contact support@scalmint.com first and we will aim to resolve it within 30 days. If it cannot be resolved amicably, the courts of Ghana have exclusive jurisdiction.",
+          "These terms are governed by the laws of the Republic of Ghana. If a dispute arises, contact scalfin-support@scalmint.com first and we will aim to resolve it within 30 days. If it cannot be resolved amicably, the courts of Ghana have exclusive jurisdiction.",
         ],
       },
       {
         heading: "Contact",
         body: [
-          "ScalFin is operated by ScalMint, Accra, Ghana. Questions about these terms: support@scalmint.com. Website: https://pos.scalmint.com. Android app: https://play.google.com/store/apps/details?id=com.scalmint.pos.",
+          "ScalFin is operated by ScalMint, Accra, Ghana. Questions about these terms: scalfin-support@scalmint.com. Website: https://pos.scalmint.com. Android app: https://play.google.com/store/apps/details?id=com.scalmint.pos.",
         ],
       },
     ],
@@ -209,7 +209,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
       {
         heading: "Your rights",
         body: [
-          "Subject to Ghana's Data Protection Act, you may request access to your personal data, ask us to correct inaccurate data, ask us to delete data, object to certain processing, or withdraw consent where we rely on consent. Send requests to support@scalmint.com or use https://pos.scalmint.com/data-deletion.",
+          "Subject to Ghana's Data Protection Act, you may request access to your personal data, ask us to correct inaccurate data, ask us to delete data, object to certain processing, or withdraw consent where we rely on consent. Send requests to scalfin-support@scalmint.com or use https://pos.scalmint.com/data-deletion.",
           "You may complain to the Data Protection Commission of Ghana if you are dissatisfied with our response. We ask that you contact us first so we have an opportunity to resolve the matter.",
         ],
       },
@@ -235,7 +235,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
       {
         heading: "Contact",
         body: [
-          "Data controller: ScalMint, Accra, Ghana. For privacy questions, access requests or deletion requests, email support@scalmint.com. Data Protection Commission registration details will be published here once issued.",
+          "Data controller: ScalMint, Accra, Ghana. For privacy questions, access requests or deletion requests, email scalfin-support@scalmint.com. Data Protection Commission registration details will be published here once issued.",
         ],
       },
     ],
@@ -281,14 +281,14 @@ export const LEGAL_DOCS: LegalDoc[] = [
       {
         heading: "Refund window",
         body: [
-          "Within seven days of a payment, you may request a full refund for that payment if the service did not perform as described. Email support@scalmint.com with the app name, payment date and the issue. Refunds are returned through Paystack to the original payment method where possible.",
+          "Within seven days of a payment, you may request a full refund for that payment if the service did not perform as described. Email scalfin-support@scalmint.com with the app name, payment date and the issue. Refunds are returned through Paystack to the original payment method where possible.",
           "After seven days, we do not refund unused time. Your paid period continues until its expiry date, so you keep the access you paid for.",
         ],
       },
       {
         heading: "Cancellation",
         body: [
-          "You may cancel at any time in the app or by emailing support@scalmint.com. Cancelling does not trigger a future charge because renewal is manual. Your current paid period runs to its expiry date unless these terms provide otherwise.",
+          "You may cancel at any time in the app or by emailing scalfin-support@scalmint.com. Cancelling does not trigger a future charge because renewal is manual. Your current paid period runs to its expiry date unless these terms provide otherwise.",
           "Cancelling a plan does not delete your app or records. Export a backup before your paid access ends if you need a portable copy.",
         ],
       },
@@ -308,7 +308,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
       {
         heading: "Questions",
         body: [
-          "Billing and refund questions: support@scalmint.com. ScalFin is operated by ScalMint, Accra, Ghana. Website: https://pos.scalmint.com.",
+          "Billing and refund questions: scalfin-support@scalmint.com. ScalFin is operated by ScalMint, Accra, Ghana. Website: https://pos.scalmint.com.",
         ],
       },
     ],
