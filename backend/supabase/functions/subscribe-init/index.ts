@@ -9,6 +9,14 @@ const PRICES: Record<string, number> = {
 
 const AFFILIATE_CODE_RE = /^SCAL-[A-Z0-9]{8}$/;
 
+function envValue(names: readonly string[]): string {
+  for (const name of names) {
+    const value = Deno.env.get(name)?.trim();
+    if (value) return value;
+  }
+  return "";
+}
+
 function randomSuffix(len = 10): string {
   const alphabet = "abcdefghijklmnopqrstuvwxyz0123456789";
   let out = "";
@@ -82,13 +90,36 @@ Deno.serve(async (req: Request) => {
     return json({ error: "only the shop owner can manage billing" }, 403);
   }
 
-  const secretKey = Deno.env.get("PAYSTACK_SECRET_KEY");
+  const testPaystack = user.environment === "test";
+  const secretKey = envValue(
+    testPaystack
+      ? ["PAYSTACK_TEST_SECRET_KEYS", "PAYSTACK_TEST_SECRET_KEY"]
+      : ["PAYSTACK_SECRET_KEYS", "PAYSTACK_SECRET_KEY"],
+  );
   if (!secretKey) {
-    return json({ error: "server not configured: PAYSTACK_SECRET_KEY required" }, 500);
+    return json(
+      {
+        error: `server not configured: ${
+          testPaystack ? "PAYSTACK_TEST_SECRET_KEYS" : "PAYSTACK_SECRET_KEYS"
+        } required`,
+      },
+      500,
+    );
   }
-  const publicKey = Deno.env.get("PAYSTACK_PUBLIC_KEY") ?? Deno.env.get("NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY");
+  const publicKey = envValue(
+    testPaystack
+      ? ["PAYSTACK_TEST_PUBLIC_KEY", "NEXT_PUBLIC_PAYSTACK_TEST_PUBLIC_KEY"]
+      : ["PAYSTACK_PUBLIC_KEY", "NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY"],
+  );
   if (!publicKey) {
-    return json({ error: "server not configured: PAYSTACK_PUBLIC_KEY required" }, 500);
+    return json(
+      {
+        error: `server not configured: ${
+          testPaystack ? "PAYSTACK_TEST_PUBLIC_KEY" : "PAYSTACK_PUBLIC_KEY"
+        } required`,
+      },
+      500,
+    );
   }
 
   let subId = "";
@@ -123,10 +154,12 @@ Deno.serve(async (req: Request) => {
   const siteUrl = Deno.env.get("SITE_URL") ?? "https://pos.scalmint.com";
   const planCode =
     renewal === "auto"
-      ? plan === "enterprise"
-        ? Deno.env.get("PAYSTACK_PLAN_ENTERPRISE")
-        : Deno.env.get("PAYSTACK_PLAN_STANDARD")
-      : undefined;
+      ? envValue(
+          plan === "enterprise"
+            ? [testPaystack ? "PAYSTACK_TEST_PLAN_ENTERPRISE" : "PAYSTACK_PLAN_ENTERPRISE"]
+            : [testPaystack ? "PAYSTACK_TEST_PLAN_STANDARD" : "PAYSTACK_PLAN_STANDARD"],
+        )
+      : "";
   const metadata: Record<string, unknown> = {
     org_id: membership.org_id,
     plan,

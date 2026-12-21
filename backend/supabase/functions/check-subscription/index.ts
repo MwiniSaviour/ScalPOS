@@ -6,7 +6,13 @@ const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
 const TRIAL_MS = 7 * DAY_MS;
 
-
+function envValue(names: readonly string[]): string {
+  for (const name of names) {
+    const value = Deno.env.get(name)?.trim();
+    if (value) return value;
+  }
+  return "";
+}
 
 type VerifyResult =
   | { state: "paid"; data: { amount?: number; channel?: string; paid_at?: string; reference?: string } }
@@ -48,7 +54,6 @@ Deno.serve(async (req: Request) => {
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  const secretKey = Deno.env.get("PAYSTACK_SECRET_KEY");
   if (!supabaseUrl || !serviceKey) {
     return json({ error: "server not configured: SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY required" }, 500);
   }
@@ -57,6 +62,14 @@ Deno.serve(async (req: Request) => {
   if (!user) {
     return json({ error: "invalid session" }, 401);
   }
+
+  const testPaystack = user.environment === "test";
+  const secretKey = envValue(
+    testPaystack
+      ? ["PAYSTACK_TEST_SECRET_KEYS", "PAYSTACK_TEST_SECRET_KEY"]
+      : ["PAYSTACK_SECRET_KEYS", "PAYSTACK_SECRET_KEY"],
+  );
+  const secretName = testPaystack ? "PAYSTACK_TEST_SECRET_KEYS" : "PAYSTACK_SECRET_KEYS";
 
   const admin = createClient(supabaseUrl, serviceKey);
 
@@ -160,7 +173,7 @@ Deno.serve(async (req: Request) => {
     pendingOpen = true;
     if (!secretKey) {
       if (!active) {
-        return json({ error: "server not configured: PAYSTACK_SECRET_KEY required" }, 500);
+        return json({ error: `server not configured: ${secretName} required` }, 500);
       }
     } else {
       const verified = await verifyWithPaystack(secretKey, pending.paystack_ref);
@@ -194,7 +207,7 @@ Deno.serve(async (req: Request) => {
             .update({ status: "expired" })
             .eq("org_id", orgId)
             .eq("status", "active")
-            .ne("id", pending.id);
+            .neq("id", pending.id);
           return json({
             org_id: orgId,
             plan: pending.plan,
@@ -258,7 +271,7 @@ Deno.serve(async (req: Request) => {
         .update({ status: "expired" })
         .eq("org_id", orgId)
         .eq("status", "active")
-        .ne("id", stalePaid.id);
+        .neq("id", stalePaid.id);
       return json({
         org_id: orgId,
         plan: stalePaid.plan,

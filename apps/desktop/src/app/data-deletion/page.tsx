@@ -46,11 +46,11 @@ export default function DataDeletionPage() {
                 <li>Tell us the business or app name, and whether you want one app or the whole account deleted.</li>
               </ol>
               <a
-                href="mailto:support@scalmint.com?subject=Data%20deletion%20request"
+                href="mailto:scalfin-support@scalmint.com?subject=Data%20deletion%20request"
                 className="btn-primary mt-4"
               >
                 <Mail className="size-[17px]" />
-                Email support@scalmint.com
+                Email scalfin-support@scalmint.com
               </a>
             </div>
           </div>

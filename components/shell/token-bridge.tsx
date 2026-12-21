@@ -14,7 +14,7 @@ function TokenBridge() {
     }
     registerTokenProvider(async () => {
       try {
-        return (await getToken({ template: "supabase" })) ?? null;
+        return (await getToken()) ?? null;
       } catch (e) {
         console.warn("[nova] supabase token mint failed", e);
         return null;

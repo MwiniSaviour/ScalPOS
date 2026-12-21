@@ -55,5 +55,5 @@
 ## Company
 
 ScalFin is operated by ScalMint (www.scalmint.com), Accra, Ghana. Support:
-support@scalmint.com. Android app:
+scalfin-support@scalmint.com. Android app:
 https://play.google.com/store/apps/details?id=com.scalmint.pos

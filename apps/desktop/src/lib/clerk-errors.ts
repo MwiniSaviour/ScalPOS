@@ -41,6 +41,7 @@ const FRIENDLY: Record<string, string> = {
   form_param_format_invalid: "Check the email address and try again.",
   form_email_address_invalid: "Check the email address and try again.",
   network_failure: "Network problem. Check your connection and try again.",
+  action_blocked: "We couldn't verify this browser. Try again in a different browser or network.",
 }
 
 // Clerk internals ("is unknow", internal_error) must never reach the user —

@@ -45,3 +45,27 @@ enabled = true
 port = 54324
 smtp_port = 54325
 pop3_port = 54326
+
+# Clerk JWTs are not Supabase-signed. Each function verifies Clerk tokens or
+# authenticates webhooks/public signup itself, so bypass the Supabase gateway
+# JWT check and deploy with these settings.
+[functions.accept-invite]
+verify_jwt = false
+
+[functions.bootstrap-org]
+verify_jwt = false
+
+[functions.check-subscription]
+verify_jwt = false
+
+[functions.invite-member]
+verify_jwt = false
+
+[functions.paystack-webhook]
+verify_jwt = false
+
+[functions.provision-user]
+verify_jwt = false
+
+[functions.subscribe-init]
+verify_jwt = false

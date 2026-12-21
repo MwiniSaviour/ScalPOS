@@ -48,6 +48,20 @@ function json(body: unknown, status = 200): Response {
   });
 }
 
+function paystackSecretKeys(): string[] {
+  const keys: string[] = [];
+  for (const name of [
+    "PAYSTACK_SECRET_KEYS",
+    "PAYSTACK_SECRET_KEY",
+    "PAYSTACK_TEST_SECRET_KEYS",
+    "PAYSTACK_TEST_SECRET_KEY",
+  ]) {
+    const value = Deno.env.get(name)?.trim();
+    if (value && !keys.includes(value)) keys.push(value);
+  }
+  return keys;
+}
+
 interface PaystackEvent {
   event?: string;
   data?: {
@@ -103,19 +117,28 @@ Deno.serve(async (req: Request) => {
       return json({ error: "invalid signature" }, 401);
     }
   } else {
-    const secretKey = Deno.env.get("PAYSTACK_SECRET_KEY");
-    if (!secretKey) {
-      return json({ error: "server not configured: PAYSTACK_SECRET_KEY required" }, 500);
+    const secretKeys = paystackSecretKeys();
+    if (secretKeys.length === 0) {
+      return json(
+        { error: "server not configured: PAYSTACK_SECRET_KEYS or PAYSTACK_TEST_SECRET_KEYS required" },
+        500,
+      );
     }
 
-    const signatureHeader = req.headers.get("x-paystack-signature") ?? "";
-    let expected = "";
+    const signatureHeader = (req.headers.get("x-paystack-signature") ?? "").toLowerCase();
+    let valid = false;
     try {
-      expected = await hmacHex("SHA-512", secretKey, raw);
+      for (const secretKey of secretKeys) {
+        const expected = await hmacHex("SHA-512", secretKey, raw);
+        if (expected && safeEqualHex(signatureHeader, expected)) {
+          valid = true;
+          break;
+        }
+      }
     } catch {
       return json({ error: "signature computation failed" }, 500);
     }
-    if (!expected || !safeEqualHex(signatureHeader.toLowerCase(), expected)) {
+    if (!valid) {
       return json({ error: "invalid signature" }, 401);
     }
   }
@@ -172,7 +195,7 @@ Deno.serve(async (req: Request) => {
     .update({ status: "expired" })
     .eq("org_id", sub.org_id)
     .eq("status", "active")
-    .ne("id", subId);
+    .neq("id", subId);
 
   return json({ received: true });
 });

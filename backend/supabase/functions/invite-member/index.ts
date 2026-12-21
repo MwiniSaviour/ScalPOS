@@ -1,6 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { verifyClerkToken } from "./clerk.ts";
+import { clerkSecretKey, verifyClerkToken } from "./clerk.ts";
 import { preflight, json } from "./cors.ts";
 
 const enc = new TextEncoder();
@@ -134,15 +134,12 @@ Deno.serve(async (req: Request) => {
   // Send a Clerk-native invitation when configured. The redirect carries the
   // signed org/role token so the invitee joins the correct shop after sign-up.
   let emailed = false;
-  // The project-level CLERK_SECRET_KEY secret is stale (Clerk answers
-  // clerk_key_invalid), so prefer the current key from app_config.
-  const { data: clerkKeyRow } = await admin
-    .from("app_config")
-    .select("value")
-    .eq("key", "clerk_secret_key")
-    .limit(1);
-  const clerkKey = clerkKeyRow?.[0]?.value ?? Deno.env.get("CLERK_SECRET_KEY");
-  if (clerkKey) {
+  // Match the Clerk instance that issued the caller's session so production
+  // invitations never go out through the preview/development instance.
+  const clerkKey = clerkSecretKey(user.environment);
+  if (!clerkKey) {
+    console.warn(`clerk invite skipped: no secret configured for ${user.environment}`);
+  } else {
     try {
       const res = await fetch("https://api.clerk.com/v1/invitations", {
         method: "POST",

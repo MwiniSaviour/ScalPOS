@@ -277,7 +277,7 @@ export default function ConnectScreen() {
     if (!isSignedIn || !userId) return;
     let cancelled = false;
     void (async () => {
-      const token = await getToken({ template: "supabase" });
+      const token = await getToken();
       if (cancelled) return;
       setSessionUserId(userId);
       setSessionToken(token ?? null);
@@ -410,7 +410,7 @@ export default function ConnectScreen() {
 
   async function supabaseToken(): Promise<string | null> {
     try {
-      const t = await getToken({ template: "supabase" });
+      const t = await getToken();
       return t ?? sessionToken;
     } catch {
       console.warn("[nova] supabase token mint failed");

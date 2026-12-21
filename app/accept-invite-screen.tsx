@@ -30,7 +30,7 @@ export default function AcceptInviteScreen() {
       setBusy(true);
       setError(null);
       try {
-        const access_token = await getToken({ template: "supabase" });
+        const access_token = await getToken();
         if (!access_token) throw new Error("session token unavailable — retry");
         const r = await acceptInviteToken(token, access_token);
         const conn = await bootstrapConnection({ access_token, user_id: userId });

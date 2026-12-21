@@ -156,7 +156,7 @@ export function OrgProvider({ children }: { children: React.ReactNode }) {
       if (!userId || busy.current) return
       busy.current = true
       try {
-        const token = await getToken({ template: "supabase" })
+        const token = await getToken()
         if (!token) throw new Error("Your session expired. Sign in again.")
         const res = await bootstrapOrg(create, token, businessType)
         if (res.status === "no_shop") {
