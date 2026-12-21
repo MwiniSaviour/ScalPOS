@@ -15,6 +15,7 @@ import { appChrome } from "@/lib/appchrome";
 import { hasPin, sessionUnlocked, subscribeLock } from "@/lib/pin";
 import { useHasOnboarded } from "@/lib/first-run";
 import { shouldRevealApp } from "@/lib/boot";
+import { useEntitlement } from "@/lib/entitlement";
 
 /** paints the window chrome (decor + bar zones) — no-op when unsupported */
 async function applyBarColor(color: string): Promise<void> {
@@ -74,8 +75,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className={cn("mx-auto min-h-dvh max-w-[440px] sm:border-x sm:border-line", hasTabBar && "pb-[calc(var(--nova-sab)+136px)]")}>
       <SubscriptionGate>
         <PinGate>{children}</PinGate>
-        <ChromeGate isLanding={false} />
       </SubscriptionGate>
+      <ChromeGate isLanding={false} />
     </div>
   );
 }
@@ -94,6 +95,7 @@ function ChromeGate({
   const hydrated = usePos((s) => s.hydrated);
   const theme = usePos((s) => s.settings.theme);
   const hydrate = usePos((s) => s.rehydrate);
+  const lockedEntitlement = useEntitlement((s) => s.status === "locked");
 
   useEffect(() => {
     hydrate();
@@ -151,9 +153,10 @@ function ChromeGate({
   }, [theme, hydrated, isLanding, legal, route, onboarded]);
 
   if (!hydrated) return null;
-  if (isLanding || legal || locked) {
-    // locked (PIN screen up) or landing: no tab bar / sync pill — chrome only
-    // returns once the app is unlocked
+  if (isLanding || legal || locked || lockedEntitlement) {
+    // Locked (PIN or subscription), landing or legal: no tab bar / sync pill.
+    // This controller still renders and clears the native boot flag — otherwise
+    // an expired app would stay frozen on the splash icon forever.
     return <Toaster />;
   }
   return (

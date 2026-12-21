@@ -242,10 +242,6 @@ export default function MoreScreen() {
                   sub={`${businessTypeLabel(business.businessType)} · ${business.email || "No email added"}`}
                   onClick={() => {
                     if (active) return;
-                    if (locked) {
-                      toast("This app's subscription has ended — renew it first", "warn");
-                      return;
-                    }
                     switchBusiness(business.id);
                   }}
                 />

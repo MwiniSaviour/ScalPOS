@@ -1,14 +1,20 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Toaster } from "@/components/ui/toaster";
 import { readConnection } from "@/lib/api/bootstrap";
+import {
+  activeId,
+  listBusinesses,
+  switchBusiness,
+  updateBusinessSubscription,
+  type BusinessProfile,
+} from "@/lib/businesses";
 import { useEntitlement } from "@/lib/entitlement";
 import { dateShort } from "@/lib/format";
 import { usePos } from "@/lib/store";
-import { CloudOff, Download, LockKeyhole, RefreshCw } from "lucide-react";
+import { CloudOff, Download, LockKeyhole, PiggyBank, RefreshCw, Store } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 /**
  * Full-app wall shown once the 7-day trial ends without an active plan.
@@ -20,7 +26,22 @@ export function SubscriptionLock() {
   const expiresAt = useEntitlement((s) => s.expiresAt);
   const refreshing = useEntitlement((s) => s.refreshing);
   const refresh = useEntitlement((s) => s.refresh);
+  const plan = useEntitlement((s) => s.plan);
   const [connected] = useState(() => readConnection() !== null);
+  const [{ lockedName, others }] = useState(() => {
+    const id = activeId();
+    const rows = listBusinesses();
+    return {
+      lockedName: rows.find((row) => row.id === id)?.name ?? "This app",
+      others: rows.filter(
+        (row) => row.id !== id && row.subscription?.status !== "locked",
+      ),
+    };
+  });
+
+  useEffect(() => {
+    updateBusinessSubscription(activeId(), { status: "locked", plan, expiresAt });
+  }, [plan, expiresAt]);
 
   async function retry() {
     await refresh(true);
@@ -45,8 +66,8 @@ export function SubscriptionLock() {
           {expiresAt
             ? `The 7-day trial ended ${dateShort(expiresAt)}. `
             : ""}
-          Your data is still safe on this device. Subscribe to keep using all your apps —
-          business, personal finance, or both.
+          Your data is still safe on this device. Subscribe to keep using {lockedName}, or
+          switch to one of your other profiles.
         </p>
 
         <div className="mt-6 rounded-2xl border border-line bg-surface p-4 text-left">
@@ -65,6 +86,34 @@ export function SubscriptionLock() {
             keep working here.
           </p>
         </div>
+
+        {others.length > 0 && (
+          <div className="mt-4 rounded-2xl border border-line bg-surface p-4 text-left">
+            <p className="text-[15px] font-semibold text-ink">Switch profile</p>
+            <p className="mt-1 text-[12px]/5 text-ink3">
+              {lockedName} is locked until you subscribe. Your other profiles are unaffected.
+            </p>
+            <div className="mt-3 flex flex-col gap-2">
+              {others.map((business: BusinessProfile) => (
+                <Button
+                  key={business.id}
+                  variant="secondary"
+                  block
+                  icon={
+                    business.businessType === "personal" ? (
+                      <PiggyBank className="size-4" />
+                    ) : (
+                      <Store className="size-4" />
+                    )
+                  }
+                  onClick={() => switchBusiness(business.id)}
+                >
+                  Open {business.name}
+                </Button>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="mt-4 flex flex-col gap-2.5">
           <Button
@@ -96,7 +145,6 @@ export function SubscriptionLock() {
           </Button>
         </div>
       </div>
-      <Toaster />
     </div>
   );
 }
