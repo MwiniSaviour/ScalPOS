@@ -169,7 +169,7 @@ export default function AuthCodeScreen() {
       markOnboarded();
 
       if (fromParam === "join") {
-        const token = await getToken({ template: "supabase" });
+        const token = await getToken();
         const uid = userId ?? "";
         if (!token || !uid) {
           setError("Could not confirm your session. Try again.");
