@@ -78,7 +78,7 @@ Deno.serve(async (req: Request) => {
   const requestedOrg = typeof body?.org_id === "string" ? body.org_id : "";
   const { data: memberships, error: memErr } = await admin
     .from("memberships")
-    .select("org_id,email")
+    .select("org_id")
     .eq("user_id", user.id)
     .is("deleted_at", null)
     .order("created_at", { ascending: true })
@@ -93,28 +93,6 @@ Deno.serve(async (req: Request) => {
     return json({ error: "not a member of that shop" }, 403);
   }
   const orgId = memberRow?.org_id as string | undefined;
-  const email = (user.email ?? memberRow?.email ?? "").toLowerCase();
-
-  // Test-phase licences: comped by email so a tester keeps access even if
-  // they recreate their shop. Managed by the service role only.
-  if (email) {
-    const { data: tester } = await admin
-      .from("testers")
-      .select("expires_at")
-      .eq("email", email)
-      .maybeSingle();
-    const until = tester?.expires_at ? new Date(tester.expires_at as string).getTime() : NaN;
-    if (Number.isFinite(until) && until > Date.now()) {
-      return json({
-        org_id: orgId,
-        plan: "enterprise",
-        status: "active",
-        renewal: "manual",
-        expires_at: tester!.expires_at,
-        tester: true,
-      });
-    }
-  }
 
   if (!orgId) {
     return json({ plan: null, status: "none" });

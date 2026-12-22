@@ -48,6 +48,45 @@ export function clerkSecretKey(environment: ClerkEnvironment): string {
     : envValue(["CLERK_SECRET_KEYS", "CLERK_SECRET_KEY"]);
 }
 
+const EMAIL_CACHE_TTL_MS = 60_000;
+const EMAIL_CACHE = new Map<string, { email: string | null; expiresAt: number }>();
+
+async function clerkPrimaryEmail(
+  userId: string,
+  environment: ClerkEnvironment,
+): Promise<string | null> {
+  const cacheKey = `${environment}:${userId}`;
+  const cached = EMAIL_CACHE.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) return cached.email;
+
+  const secret = clerkSecretKey(environment);
+  if (!secret) return null;
+
+  try {
+    const res = await fetch(`https://api.clerk.com/v1/users/${encodeURIComponent(userId)}`, {
+      headers: { Authorization: `Bearer ${secret}` },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return null;
+    const user = (await res.json()) as {
+      primary_email_address_id?: string | null;
+      email_addresses?: Array<{
+        id?: string;
+        email_address?: string;
+        verification?: { status?: string };
+      }>;
+    };
+    const addresses = Array.isArray(user.email_addresses) ? user.email_addresses : [];
+    const primary = addresses.find((a) => a.id === user.primary_email_address_id) ?? addresses[0];
+    const raw = typeof primary?.email_address === "string" ? primary.email_address.trim().toLowerCase() : "";
+    const email = raw && primary?.verification?.status === "verified" ? raw : null;
+    EMAIL_CACHE.set(cacheKey, { email, expiresAt: Date.now() + EMAIL_CACHE_TTL_MS });
+    return email;
+  } catch {
+    return null;
+  }
+}
+
 export type ClerkUser = {
   id: string;
   email: string | null;
@@ -68,9 +107,14 @@ export async function verifyClerkToken(req: Request): Promise<ClerkUser | null> 
       });
       if (payload.role !== "authenticated") return null;
       if (typeof payload.sub !== "string" || !payload.sub) return null;
+      const claimEmail =
+        typeof payload.email === "string" && payload.email.trim()
+          ? payload.email.trim().toLowerCase()
+          : null;
+      const email = claimEmail ?? (await clerkPrimaryEmail(payload.sub, environment));
       return {
         id: payload.sub,
-        email: typeof payload.email === "string" ? payload.email : null,
+        email,
         claims: payload,
         environment,
       };

@@ -31,7 +31,6 @@ const TRIAL_MS = 7 * 24 * 60 * 60 * 1000;
 async function orgEntitled(
   admin: SupabaseClient,
   orgId: string,
-  testerEmail: string,
 ): Promise<boolean> {
   const { data: sub } = await admin
     .from("subscriptions")
@@ -41,18 +40,6 @@ async function orgEntitled(
     .eq("status", "active")
     .limit(1);
   if (sub && sub.length > 0) return true;
-
-  try {
-    const { data: tester } = await admin
-      .from("testers")
-      .select("email")
-      .eq("email", testerEmail)
-      .gt("expires_at", new Date().toISOString())
-      .limit(1);
-    if (tester && tester.length > 0) return true;
-  } catch {
-    // testers table absent until 0011 lands: treat as no match
-  }
 
   const { data: org } = await admin
     .from("orgs")
@@ -124,8 +111,8 @@ Deno.serve(async (req: Request) => {
     return json({ org_id: payload.org_id, role: existing[0].role, joined: false }, 200);
   }
 
-  // cloud/team features are gated: trialing, active enterprise, or tester only
-  const entitled = await orgEntitled(admin, payload.org_id, (user.email ?? "").toLowerCase());
+  // cloud/team features are gated: trialing or active enterprise only
+  const entitled = await orgEntitled(admin, payload.org_id);
   if (!entitled) {
     return json({ error: "enterprise_required" }, 403);
   }

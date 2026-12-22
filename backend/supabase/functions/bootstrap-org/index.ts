@@ -15,12 +15,7 @@ Deno.serve(async (req: Request) => {
     return json({ error: "invalid session" }, 401);
   }
   const body = await req.json().catch(() => ({}));
-  const action =
-    body?.action === "create"
-      ? "create"
-      : body?.action === "create-demo"
-        ? "create-demo"
-        : "connect";
+  const action = body?.action === "create" ? "create" : "connect";
 
   const admin = createClient(
     Deno.env.get("SUPABASE_URL")!,
@@ -36,31 +31,23 @@ Deno.serve(async (req: Request) => {
     .is("deleted_at", null);
   const orgIds = (memRows ?? []).map((r) => r.org_id);
   let realOrgId: string | null = null;
-  let demoOrgId: string | null = null;
   if (orgIds.length > 0) {
     const { data: orgRows } = await admin
       .from("orgs")
       .select("id, name")
       .in("id", orgIds);
     for (const o of orgRows ?? []) {
-      if (o.name && o.name.startsWith(DEMO_PREFIX)) {
-        if (!demoOrgId) demoOrgId = o.id;
-      } else if (!realOrgId) {
-        realOrgId = o.id;
-      }
+      if (o.name && o.name.startsWith(DEMO_PREFIX)) continue;
+      if (!realOrgId) realOrgId = o.id;
     }
   }
-  if (action === "create-demo") {
-    if (demoOrgId) {
-      return json({ org_id: demoOrgId, created: false });
-    }
-  } else if (realOrgId) {
+  if (realOrgId) {
     return json({ org_id: realOrgId, created: false });
   }
 
   // Role-based: only an explicit owner action creates a new shop. Everyone
   // else must be invited — never auto-create a personal org here.
-  if (action !== "create" && action !== "create-demo") {
+  if (action !== "create") {
     return json(
       {
         error: "no_shop",
@@ -70,29 +57,12 @@ Deno.serve(async (req: Request) => {
     );
   }
 
-  const isDemo = action === "create-demo";
   const localPart = user.email ? user.email.split("@")[0] : "me";
-  const shopName = isDemo
-    ? `${DEMO_PREFIX}${localPart}'s shop`
-    : user.email
-      ? `${localPart}'s shop`
-      : "My shop";
+  const shopName = user.email ? `${localPart}'s shop` : "My shop";
 
+  // The trial anchor is server-now (orgs.created_at); never trust a device
+  // clock or a trial anchor carried over from a previous account.
   const insertRow: Record<string, unknown> = { name: shopName };
-  if (!isDemo) {
-    // Persist the client's trial start (0011 entitlement enforcement),
-    // clamped to server now so a skewed device clock can't extend the
-    // 7-day trial window.
-    const trialRaw = body?.trial_started_at;
-    if (typeof trialRaw === "string") {
-      const trialAt = Date.parse(trialRaw);
-      if (Number.isFinite(trialAt)) {
-        insertRow.trial_started_at = new Date(
-          Math.min(trialAt, Date.now()),
-        ).toISOString();
-      }
-    }
-  }
   // Owner's shop type chosen at signup (0012) tailors the app: receipts,
   // terms, and the defaults each screen starts from. Lives on the settings
   // row, not the org row.
@@ -124,7 +94,7 @@ Deno.serve(async (req: Request) => {
   // seed a default settings row
   await admin.from("settings").insert({
     org_id: org.id,
-    shop_name: isDemo ? `Demo · ${localPart}'s shop` : shopName,
+    shop_name: shopName,
     business_type: chosenType,
   });
 
