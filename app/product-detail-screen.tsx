@@ -7,6 +7,7 @@ import { Confirm } from "@/components/ui/confirm";
 import { EmptyState } from "@/components/ui/emptystate";
 import { Input, SearchBar } from "@/components/ui/input";
 import { NumberPad } from "@/components/ui/numberpad";
+import { Popover } from "@/components/ui/popover";
 import { ScreenHeader } from "@/components/shell/screenheader";
 import { ProductArt } from "@/components/ui/productart";
 import { Sheet } from "@/components/ui/sheet";
@@ -17,9 +18,9 @@ import { dateShort, dateTime, timeOf } from "@/lib/format";
 import { CURRENCY_SYMBOL, fmtMoney, parsePrice } from "@/lib/money";
 import { useNow } from "@/lib/now";
 import { usePos, useSettings } from "@/lib/store";
-import type { Batch, StockReason } from "@/lib/types";
+import type { Batch, StockMove, StockReason } from "@/lib/types";
 import { cn, hueColor } from "@/lib/ui";
-import { ArrowDownToLine, ArrowUpFromLine, ArrowUpDown, ChevronRight, CircleCheck, Layers, Package, Pencil, Plus, Trash2, TriangleAlert, UtensilsCrossed } from "lucide-react";
+import { ArrowDownToLine, ArrowUpFromLine, ArrowUpDown, ChevronRight, CircleCheck, Layers, Minus, Package, Pencil, Plus, Trash2, TriangleAlert, UtensilsCrossed } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState, type ReactNode } from "react";
@@ -78,6 +79,7 @@ export default function ProductDetailScreen() {
   const [adjQty, setAdjQty] = useState("");
   const [adjReason, setAdjReason] = useState<StockReason | null>(null);
   const [adjNote, setAdjNote] = useState("");
+  const [selectedMove, setSelectedMove] = useState<StockMove | null>(null);
   const [batchOpen, setBatchOpen] = useState(false);
   const [editBatch, setEditBatch] = useState<Batch | null>(null);
   const [batchNo, setBatchNo] = useState("");
@@ -496,7 +498,12 @@ export default function ProductDetailScreen() {
               const ref = m.ref ?? "";
               const showRef = ref !== "" && ref !== (batchNo ? `batch ${batchNo}` : "");
               return (
-                <div key={m.id} className="flex items-center gap-3 px-4 py-3.5 hover:bg-surface2/50">
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => setSelectedMove(m)}
+                  className="flex w-full items-center gap-3 px-4 py-3.5 text-left hover:bg-surface2/50 focus-visible:outline-none focus-visible:bg-surface2/50"
+                >
                   <span
                     className={cn(
                       "flex size-9 shrink-0 items-center justify-center rounded-xl",
@@ -506,30 +513,76 @@ export default function ProductDetailScreen() {
                     {m.qty > 0 ? <ArrowUpFromLine className="size-[17px]" /> : <ArrowDownToLine className="size-[17px]" />}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[17px] font-semibold leading-tight text-ink">
+                    <p className="truncate text-[15px] font-semibold leading-tight text-ink">
                       {moveLabel[m.reason]}
-                      {batchNo && <span className="ml-1.5 text-[14px] font-medium text-ink2">{batchNo}</span>}
+                      {batchNo && <span className="ml-1.5 text-[12px] font-medium text-ink2">{batchNo}</span>}
                     </p>
-                    <p className="mt-0.5 truncate text-[14px] text-ink3">{showRef ? ref : "—"}</p>
+                    <p className="mt-0.5 truncate text-[12px] text-ink3">{showRef ? ref : "—"}</p>
                   </div>
                   <div className="shrink-0 text-right">
                     <p
                       className={cn(
-                        "tabnum text-[17px] font-bold",
+                        "tabnum text-[15px] font-bold",
                         m.qty > 0 ? "text-accent" : m.qty < 0 ? "text-danger" : "text-ink3",
                       )}
                     >
                       {m.qty > 0 ? "+" : ""}
                       {m.qty}
                     </p>
-                    <p className="text-[14px] text-ink3">{timeOf(m.t)} · {dateShort(m.t)}</p>
+                    <p className="tabnum text-[12px] text-ink3">{timeOf(m.t)} · {dateShort(m.t)}</p>
                   </div>
-                </div>
+                </button>
               );
             })
           )}
         </Card>
       </section>
+
+      <Popover open={selectedMove !== null} onClose={() => setSelectedMove(null)}>
+        {selectedMove && (
+          <div className="flex flex-col gap-3">
+            <div className="flex items-center gap-3 pr-8">
+              <span
+                className={cn(
+                  "flex size-9 shrink-0 items-center justify-center rounded-xl",
+                  selectedMove.qty > 0 ? "bg-accentsoft text-accent" : selectedMove.qty < 0 ? "bg-danger/10 text-danger" : "bg-ink2/10 text-ink2",
+                )}
+              >
+                {selectedMove.qty > 0 ? <ArrowUpFromLine className="size-[17px]" /> : <ArrowDownToLine className="size-[17px]" />}
+              </span>
+              <div className="min-w-0">
+                <p className="text-[15px] font-semibold leading-tight text-ink">
+                  {moveLabel[selectedMove.reason]}
+                  {selectedMove.batchId && batchNoById.get(selectedMove.batchId) && (
+                    <span className="ml-1.5 text-[12px] font-medium text-ink2">
+                      {batchNoById.get(selectedMove.batchId)}
+                    </span>
+                  )}
+                </p>
+                <p
+                  className={cn(
+                    "tabnum mt-0.5 text-[13px] font-bold",
+                    selectedMove.qty > 0 ? "text-accent" : selectedMove.qty < 0 ? "text-danger" : "text-ink3",
+                  )}
+                >
+                  {selectedMove.qty > 0 ? "+" : ""}
+                  {selectedMove.qty} {product.unit}
+                </p>
+              </div>
+            </div>
+            <div className="rounded-xl border border-line/70 bg-surface2 px-3.5 py-3 text-[13px]">
+              <div className="flex justify-between gap-3">
+                <span className="text-ink3">When</span>
+                <span className="tabnum text-right text-ink2">{timeOf(selectedMove.t)} · {dateShort(selectedMove.t)}</span>
+              </div>
+              <div className="mt-2 border-t border-line/70 pt-2">
+                <span className="text-ink3">Reference</span>
+                <p className="mt-0.5 break-words text-ink2">{selectedMove.ref || "—"}</p>
+              </div>
+            </div>
+          </div>
+        )}
+      </Popover>
 
       <Sheet
         open={adjOpen}
@@ -543,10 +596,10 @@ export default function ProductDetailScreen() {
       >
         <div className="flex gap-1.5 pb-3">
           <Chip active={adjMode === "add"} onClick={() => setAdjMode("add")} className="flex-1 justify-center">
-            <ArrowUpFromLine className="size-4" /> Add stock
+            <Plus className="size-4" /> Add
           </Chip>
-          <Chip active={adjMode === "remove"} onClick={() => setAdjMode("remove")} className="flex-1 justify-center">
-            <ArrowDownToLine className="size-4" /> Remove stock
+          <Chip active={adjMode === "remove"} color="#f4586e" onClick={() => setAdjMode("remove")} className="flex-1 justify-center">
+            <Minus className="size-4" /> Remove
           </Chip>
         </div>
 
