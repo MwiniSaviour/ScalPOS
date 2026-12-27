@@ -45,6 +45,38 @@ Deno.serve(async (req: Request) => {
     return json({ org_id: realOrgId, created: false });
   }
 
+  // Production migration: adopt an owner membership that was created under a
+  // different Clerk instance for the same verified email.
+  if (user.email) {
+    const { data: emailRows } = await admin
+      .from("memberships")
+      .select("org_id")
+      .ilike("email", user.email)
+      .eq("role", "owner")
+      .is("deleted_at", null)
+      .limit(10);
+    const candidateIds = (emailRows ?? []).map((r) => r.org_id);
+    if (candidateIds.length > 0) {
+      const { data: orgRows } = await admin
+        .from("orgs")
+        .select("id, name")
+        .in("id", candidateIds);
+      const adopt = (orgRows ?? []).find(
+        (o) => !(o.name && o.name.startsWith(DEMO_PREFIX)),
+      );
+      if (adopt) {
+        await admin
+          .from("memberships")
+          .update({ user_id: user.id, email: user.email })
+          .eq("org_id", adopt.id)
+          .eq("role", "owner")
+          .is("deleted_at", null)
+          .ilike("email", user.email);
+        return json({ org_id: adopt.id, created: false, relinked: true });
+      }
+    }
+  }
+
   // Role-based: only an explicit owner action creates a new shop. Everyone
   // else must be invited — never auto-create a personal org here.
   if (action !== "create") {
