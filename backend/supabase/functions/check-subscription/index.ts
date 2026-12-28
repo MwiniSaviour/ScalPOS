@@ -86,9 +86,44 @@ Deno.serve(async (req: Request) => {
   if (memErr) {
     return json({ error: memErr.message }, 500);
   }
+  let membershipRows = memberships ?? [];
+
+  // Production migration: adopt an owner membership created under a different
+  // Clerk instance for the same verified email, so signing in never strands
+  // the user on a cached "no shop" lock state.
+  if (membershipRows.length === 0 && user.email) {
+    const { data: byEmail } = await admin
+      .from("memberships")
+      .select("org_id")
+      .ilike("email", user.email)
+      .eq("role", "owner")
+      .is("deleted_at", null)
+      .limit(10);
+    const candidateIds = (byEmail ?? []).map((r) => r.org_id);
+    if (candidateIds.length > 0) {
+      const { data: orgRows } = await admin
+        .from("orgs")
+        .select("id, name")
+        .in("id", candidateIds);
+      const adopt = (orgRows ?? []).find(
+        (o) => !(o.name && o.name.startsWith("Demo — ")),
+      );
+      if (adopt) {
+        await admin
+          .from("memberships")
+          .update({ user_id: user.id, email: user.email })
+          .eq("org_id", adopt.id)
+          .eq("role", "owner")
+          .is("deleted_at", null)
+          .ilike("email", user.email);
+        membershipRows = [{ org_id: adopt.id }];
+      }
+    }
+  }
+
   const memberRow = requestedOrg
-    ? (memberships ?? []).find((m) => m.org_id === requestedOrg)
-    : (memberships ?? [])[0];
+    ? membershipRows.find((m) => m.org_id === requestedOrg)
+    : membershipRows[0];
   if (requestedOrg && !memberRow) {
     return json({ error: "not a member of that shop" }, 403);
   }
