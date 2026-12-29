@@ -2,6 +2,7 @@ appId: com.scalmint.pos.desktop
 productName: ScalFin
 artifactName: "ScalFin-win-${arch}.${ext}"
 asar: false
+publish: null
 directories:
   output: release
   buildResources: electron-build

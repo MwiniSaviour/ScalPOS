@@ -47,6 +47,11 @@ test("edge Clerk verification trusts only issuers from the environment", () => {
       /CLERK_SECRET_KEYS/,
       `${dir}/clerk.ts must resolve the production Clerk secret key name`,
     );
+    assert.match(
+      source,
+      /api\.clerk\.com\/v1\/users\//,
+      `${dir}/clerk.ts must resolve a missing email claim through the Clerk Backend API`,
+    );
   }
 });
 
