@@ -9,7 +9,13 @@ export const metadata: Metadata = {
   description: "Offline-first POS and personal finance manager for everyone",
   applicationName: "ScalFin",
   manifest: "/manifest.json",
-  icons: [{ rel: "icon", url: "/favicon.png", type: "image/png" }],
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
+      { url: "/favicon.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   keywords: [
     "ScalFin", "ScalPOS", "point of sale", "POS", "personal finance", "budgeting",
     "savings goals", "offline-first", "barcode scanning", "receipts", "inventory",
