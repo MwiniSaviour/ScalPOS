@@ -29,7 +29,7 @@ import { OutcomesInfographic } from "./outcomes-infographic";
 
 const MOBILE_DOWNLOAD_URL = "/downloads/scalfin-android.apk";
 const WINDOWS_DOWNLOAD_URL =
-  "https://github.com/MwiniSaviour/ScalPOS/releases/latest/download/ScalFin-win-x64.exe";
+  "https://pos.scalmint.com/downloads/scalfin-windows.exe";
 
 export default function LandingScreen() {
   const router = useRouter();
