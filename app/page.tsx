@@ -3,7 +3,9 @@
 import { Suspense, useEffect, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { Capacitor } from "@capacitor/core";
-import LandingScreen from "@/components/landing/landing-screen";
+import LandingScreen, {
+  CAPACITOR_LINKS,
+} from "@/apps/desktop/src/components/landing/landing-screen";
 
 export default function Page() {
   return (
@@ -33,5 +35,5 @@ function RootRoute() {
     if (native) router.replace("/home");
   }, [native, router]);
   if (native) return null;
-  return <LandingScreen />;
+  return <LandingScreen links={CAPACITOR_LINKS} />;
 }

@@ -1,10 +1,12 @@
 import { Suspense } from "react";
-import LandingScreen from "@/components/landing/landing-screen";
+import LandingScreen, {
+  CAPACITOR_LINKS,
+} from "@/apps/desktop/src/components/landing/landing-screen";
 
 export default function Page() {
   return (
     <Suspense fallback={null}>
-      <LandingScreen />
+      <LandingScreen links={CAPACITOR_LINKS} />
     </Suspense>
   );
 }
