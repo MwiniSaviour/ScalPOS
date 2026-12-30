@@ -1,8 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   BarChart3,
@@ -19,16 +18,18 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { FAQ_ITEMS, PLANS } from "./landing-data";
+import { RisingCurveChart } from "./rising-curve-chart";
 
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.scalmint.pos";
 const WINDOWS_DOWNLOAD_URL = "https://pos.scalmint.com/downloads/scalfin-windows.exe";
 const WINDOWS_INSTALLER_SHA256 =
   "cdbf0629e313535543d224271e67c3f0bf0cb769cddca8dc89b209e6a71fe5f1";
+const CONTACT_EMAIL = "support@scalmint.com";
+const CONTACT_HREF = `mailto:${CONTACT_EMAIL}`;
 const ICON_STROKE = 1.75;
 
 export type LandingLinks = {
   login: string;
-  register: string;
   billing: string;
   mobileHref: string;
   mobileLabel: string;
@@ -37,7 +38,6 @@ export type LandingLinks = {
 
 const DEFAULT_LINKS: LandingLinks = {
   login: "/auth/login",
-  register: "/auth/register",
   billing: "/dashboard/billing",
   mobileHref: PLAY_STORE_URL,
   mobileLabel: "Get it on Play Store",
@@ -45,7 +45,6 @@ const DEFAULT_LINKS: LandingLinks = {
 
 export const CAPACITOR_LINKS: LandingLinks = {
   login: "/auth",
-  register: "/auth",
   billing: "/billing",
   mobileHref: "/downloads/scalfin-android.apk",
   mobileLabel: "Download Android APK",
@@ -61,8 +60,70 @@ const NAV_LINK =
 const FOOTER_LINK =
   "rounded-lg text-sm text-[#42584d] transition-colors duration-150 hover:text-[#047857] motion-reduce:transition-none";
 const SOCIAL_BUTTON = `inline-flex size-10 items-center justify-center rounded-xl border border-[#0b3b2e]/10 text-[#42584d] transition-colors duration-150 hover:border-[#047857]/35 hover:bg-[#f3faf6] hover:text-[#047857] motion-reduce:transition-none ${FOCUS_RING}`;
-const APP_BADGE =
-  "inline-flex items-center gap-2 rounded-xl border border-[#0b3b2e]/10 bg-[#f6faf7] px-3 py-2 text-xs font-semibold text-[#0b241b] transition-colors duration-150 hover:border-[#047857]/35 hover:bg-white motion-reduce:transition-none";
+const APP_LINK = `inline-flex h-10 items-center gap-2 rounded-xl border border-[#0b3b2e]/10 bg-[#f6faf7] px-2.5 pr-3 text-xs font-semibold text-[#0b241b] transition-colors duration-150 hover:border-[#047857]/35 hover:bg-white motion-reduce:transition-none ${FOCUS_RING}`;
+
+type OtherApp = {
+  readonly name: string;
+  readonly href: string;
+  readonly icon: string;
+};
+
+const OTHER_APPS: readonly OtherApp[] = [
+  {
+    name: "ScalMart",
+    href: "https://scalmart.scalmint.com",
+    icon: "/landing/apps/scalmart.png",
+  },
+  {
+    name: "ScalDive",
+    href: "https://scaldive.scalmint.com",
+    icon: "/landing/apps/scaldive.svg",
+  },
+  {
+    name: "Margin",
+    href: "https://study.scalmint.com",
+    icon: "/landing/apps/margin.png",
+  },
+  {
+    name: "Operasch",
+    href: "https://operasch.scalmint.com",
+    icon: "/landing/apps/operasch.png",
+  },
+];
+
+type SocialLink = {
+  readonly label: string;
+  readonly href: string;
+  readonly path: string;
+};
+
+const SOCIAL_LINKS: readonly SocialLink[] = [
+  {
+    label: "X (Twitter)",
+    href: "https://x.com/NewtonMwi82427",
+    path: "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/saviour-l78",
+    path: "M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/mwininewton?igsh=MTRzYjAyMjRubXE3",
+    path: "M17 2H7a5 5 0 0 0-5 5v10a5 5 0 0 0 5 5h10a5 5 0 0 0 5-5V7a5 5 0 0 0-5-5zm-5 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm5.5-10.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z",
+  },
+  {
+    label: "Facebook",
+    href: "https://web.facebook.com/profile.php?id=61593517587443",
+    path: "M24 12.073c0-6.627-5.373-12-12-12S0 5.446 0 12.073c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z",
+  },
+  {
+    label: "WhatsApp",
+    href: "https://wa.me/233552703858",
+    path: "M20.52 3.449C18.22 1.16 15.245-.013 12.02-.013 5.79-.013.778 5 .778 11.23c0 1.977.518 3.908 1.5 5.607L.5 23.5l6.84-1.762a11.7 11.7 0 005.68 1.45h.005c6.23 0 11.245-5.01 11.25-11.24 0-3.005-1.17-5.83-3.29-7.95zm-8.5 17.94h-.008a9.7 9.7 0 01-4.93-1.35l-.35-.21-4.06 1.045 1.08-3.96-.23-.41a9.68 9.68 0 01-1.48-5.17c0-5.36 4.37-9.73 9.74-9.73 2.6 0 5.04 1.01 6.88 2.85a9.66 9.66 0 012.85 6.88c0 5.37-4.37 9.73-9.74 9.73zm5.34-7.28c-.29-.145-1.72-.85-1.99-.945-.27-.098-.465-.146-.66.146-.197.292-.757.946-.928 1.14-.17.194-.34.218-.633.073-.292-.146-1.233-.455-2.348-1.45-.87-.774-1.456-1.728-1.626-2.02-.17-.292-.018-.45.128-.596.131-.13.292-.34.438-.51.146-.17.194-.292.292-.486.097-.194.049-.365-.024-.51-.073-.146-.66-1.593-.904-2.178-.238-.574-.48-.496-.66-.506h-.563c-.194 0-.51.073-.777.365-.268.292-1.025 1-1.025 2.44s1.05 2.828 1.197 3.022c.146.194 2.07 3.16 5.02 4.43.7.303 1.247.485 1.673.62.7.223 1.337.192 1.84.116.56-.084 1.72-.703 1.964-1.382.243-.68.243-1.26.17-1.382-.073-.122-.268-.194-.56-.34z",
+  },
+];
 
 const HIGHLIGHTS: { icon: LucideIcon; title: string; body: string }[] = [
   {
@@ -89,22 +150,11 @@ const OFFLINE_POINTS = [
 ];
 
 export default function LandingScreen({ links = DEFAULT_LINKS }: { links?: LandingLinks }) {
-  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [signupValue, setSignupValue] = useState("");
   const year = new Date().getFullYear();
 
   function closeMenu() {
     setMenuOpen(false);
-  }
-
-  function handleSignup(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const value = signupValue.trim();
-    const key = value.includes("@") ? "email" : "business";
-    const query = value ? `?${new URLSearchParams({ [key]: value }).toString()}` : "";
-    closeMenu();
-    router.push(`${links.register}${query}`);
   }
 
   return (
@@ -239,28 +289,25 @@ export default function LandingScreen({ links = DEFAULT_LINKS }: { links?: Landi
                 personal finance on mobile.
               </p>
 
-              <form
-                onSubmit={handleSignup}
-                className="mx-auto mt-8 flex max-w-xl flex-col gap-2 rounded-2xl border border-[#0b3b2e]/10 bg-white p-2 shadow-[0_20px_50px_-28px_rgba(4,120,87,0.4)] sm:flex-row sm:items-center"
-              >
-                <label htmlFor="hero-signup" className="sr-only">
-                  Email address or business name
-                </label>
-                <input
-                  id="hero-signup"
-                  name="signup"
-                  type="text"
-                  autoComplete="email"
-                  value={signupValue}
-                  onChange={(event) => setSignupValue(event.target.value)}
-                  placeholder="Enter your email or business name"
-                  className="h-12 min-w-0 flex-1 rounded-xl bg-transparent px-4 text-[15px] text-[#0b241b] outline-none placeholder:text-[#5c7166] focus-visible:ring-2 focus-visible:ring-[#047857]/35"
-                />
-                <button type="submit" className={`${PRIMARY_BUTTON} w-full sm:w-auto`}>
-                  Start free
-                  <ArrowRight className="size-4" strokeWidth={ICON_STROKE} />
-                </button>
-              </form>
+              <div className="mt-8 flex flex-col items-center gap-3">
+                <a href={CONTACT_HREF} className={`${PRIMARY_BUTTON} px-7`}>
+                  <Mail className="size-4" strokeWidth={ICON_STROKE} />
+                  Contact
+                </a>
+                <p className="text-sm text-[#42584d]">
+                  Email{" "}
+                  <a
+                    href={CONTACT_HREF}
+                    className={`rounded-lg font-medium text-[#047857] underline-offset-4 transition-colors duration-150 hover:text-[#065f46] hover:underline motion-reduce:transition-none ${FOCUS_RING}`}
+                  >
+                    {CONTACT_EMAIL}
+                  </a>
+                </p>
+              </div>
+            </div>
+
+            <div className="mx-auto mt-12 max-w-6xl sm:mt-16">
+              <RisingCurveChart />
             </div>
 
             <div className="mx-auto mt-12 max-w-5xl sm:mt-14">
@@ -443,17 +490,17 @@ export default function LandingScreen({ links = DEFAULT_LINKS }: { links?: Landi
                     ))}
                   </ul>
 
-                  <Link
-                    href={links.register}
+                  <a
+                    href={CONTACT_HREF}
                     className={`mt-8 ${
                       plan.recommended
                         ? PRIMARY_BUTTON
                         : SECONDARY_BUTTON
                     } w-full sm:w-auto sm:self-start`}
                   >
-                    Start free
+                    Contact
                     <ArrowRight className="size-4" strokeWidth={ICON_STROKE} />
-                  </Link>
+                  </a>
                 </article>
               ))}
             </div>
@@ -501,14 +548,14 @@ export default function LandingScreen({ links = DEFAULT_LINKS }: { links?: Landi
               Ready for a faster counter?
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-[#42584d] sm:text-lg">
-              Start free for 7 days, then choose one plan for each app you use.
+              Questions about plans or setup? Email us and we will help you get started.
             </p>
 
             <div className="mt-8 flex justify-center">
-              <Link href={links.register} className={`${PRIMARY_BUTTON} px-7`}>
-                Start free
+              <a href={CONTACT_HREF} className={`${PRIMARY_BUTTON} px-7`}>
+                Contact
                 <ArrowRight className="size-4" strokeWidth={ICON_STROKE} />
-              </Link>
+              </a>
             </div>
 
             <div className="mx-auto mt-10 flex max-w-2xl flex-col gap-3 sm:flex-row sm:justify-center">
@@ -564,32 +611,6 @@ export default function LandingScreen({ links = DEFAULT_LINKS }: { links?: Landi
               <p className="mt-4 max-w-xs text-sm leading-6 text-[#42584d]">
                 Offline-first point of sale and personal finance for Ghanaian businesses.
               </p>
-              <div className="mt-6 flex items-center gap-2">
-                <a
-                  href="mailto:scalfin-support@scalmint.com"
-                  aria-label="Email ScalFin support"
-                  className={SOCIAL_BUTTON}
-                >
-                  <Mail className="size-[18px]" strokeWidth={ICON_STROKE} />
-                </a>
-                <a
-                  href={WINDOWS_DOWNLOAD_URL}
-                  aria-label="Download ScalFin for Windows"
-                  className={SOCIAL_BUTTON}
-                >
-                  <MonitorDown className="size-[18px]" strokeWidth={ICON_STROKE} />
-                </a>
-                <a
-                  href={links.mobileHref}
-                  aria-label={links.mobileLabel}
-                  target={links.mobileDownload ? undefined : "_blank"}
-                  rel={links.mobileDownload ? undefined : "noopener noreferrer"}
-                  download={links.mobileDownload ? "ScalFin-android.apk" : undefined}
-                  className={SOCIAL_BUTTON}
-                >
-                  <Smartphone className="size-[18px]" strokeWidth={ICON_STROKE} />
-                </a>
-              </div>
             </div>
 
             <nav aria-label="Explore" className="md:col-span-2">
@@ -648,9 +669,9 @@ export default function LandingScreen({ links = DEFAULT_LINKS }: { links?: Landi
                   </Link>
                 </li>
                 <li>
-                  <Link href={links.register} className={`${FOOTER_LINK} ${FOCUS_RING}`}>
-                    Start free
-                  </Link>
+                  <a href={CONTACT_HREF} className={`${FOOTER_LINK} ${FOCUS_RING}`}>
+                    Contact
+                  </a>
                 </li>
                 <li>
                   <Link href={links.billing} className={`${FOOTER_LINK} ${FOCUS_RING}`}>
@@ -672,70 +693,93 @@ export default function LandingScreen({ links = DEFAULT_LINKS }: { links?: Landi
                 </li>
                 <li>
                   <a
-                    href="mailto:scalfin-support@scalmint.com"
-                    className={`inline-flex items-start gap-2.5 break-all rounded-lg transition-colors duration-150 hover:text-[#047857] motion-reduce:transition-none ${FOCUS_RING}`}
+                    href={CONTACT_HREF}
+                    className={`inline-flex items-start gap-2.5 rounded-lg transition-colors duration-150 hover:text-[#047857] motion-reduce:transition-none ${FOCUS_RING}`}
                   >
                     <Mail
                       className="mt-0.5 size-4 shrink-0 text-[#047857]"
                       strokeWidth={ICON_STROKE}
                     />
-                    <span>scalfin-support@scalmint.com</span>
+                    <span>
+                      support@<wbr />
+                      scalmint.com
+                    </span>
                   </a>
                 </li>
               </ul>
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col gap-6 border-t border-[#0b3b2e]/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-[#4c6257]">
+          <div className="mt-12 border-t border-[#0b3b2e]/10 pt-6">
+            <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+              <div>
+                <p className="text-xs font-semibold tracking-[0.14em] text-[#4c6257] uppercase">
+                  Other ScalMint apps
+                </p>
+                <div
+                  className="mt-3 flex flex-wrap items-center gap-2"
+                  role="group"
+                  aria-label="Other ScalMint apps"
+                >
+                  {OTHER_APPS.map((app) => (
+                    <a
+                      key={app.name}
+                      href={app.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${app.name} (opens in a new tab)`}
+                      className={APP_LINK}
+                    >
+                      <span className="flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-[8px] border border-[#0b3b2e]/10 bg-white">
+                        <img
+                          src={app.icon}
+                          alt=""
+                          width={28}
+                          height={28}
+                          className="size-full object-cover"
+                        />
+                      </span>
+                      <span>{app.name}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:flex lg:flex-col lg:items-end">
+                <p className="text-xs font-semibold tracking-[0.14em] text-[#4c6257] uppercase">
+                  Follow ScalMint
+                </p>
+                <div
+                  className="mt-3 flex flex-wrap items-center gap-2"
+                  role="group"
+                  aria-label="ScalMint on social media"
+                >
+                  {SOCIAL_LINKS.map((social) => (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`ScalMint on ${social.label}`}
+                      className={SOCIAL_BUTTON}
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                        className="size-[18px]"
+                        fill="currentColor"
+                      >
+                        <path d={social.path} />
+                      </svg>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <p className="mt-8 text-xs text-[#4c6257]">
               © {year} ScalMint. All rights reserved.
             </p>
-
-            <div
-              className="flex flex-wrap items-center gap-2"
-              role="group"
-              aria-label="Other ScalFin apps"
-            >
-              <a
-                href={WINDOWS_DOWNLOAD_URL}
-                aria-label="Download ScalFin POS for Windows"
-                className={`${APP_BADGE} ${FOCUS_RING}`}
-              >
-                <MonitorDown className="size-4 text-[#047857]" strokeWidth={ICON_STROKE} />
-                <span className="leading-tight">
-                  ScalFin POS
-                  <span className="block text-[10px] font-medium text-[#4c6257]">Windows</span>
-                </span>
-              </a>
-              <a
-                href={links.mobileHref}
-                aria-label={links.mobileLabel}
-                target={links.mobileDownload ? undefined : "_blank"}
-                rel={links.mobileDownload ? undefined : "noopener noreferrer"}
-                download={links.mobileDownload ? "ScalFin-android.apk" : undefined}
-                className={`${APP_BADGE} ${FOCUS_RING}`}
-              >
-                <Smartphone className="size-4 text-[#047857]" strokeWidth={ICON_STROKE} />
-                <span className="leading-tight">
-                  ScalFin Mobile
-                  <span className="block text-[10px] font-medium text-[#4c6257]">Android</span>
-                </span>
-              </a>
-              <a
-                href={links.mobileHref}
-                aria-label="Get ScalFin Personal Finance on mobile"
-                target={links.mobileDownload ? undefined : "_blank"}
-                rel={links.mobileDownload ? undefined : "noopener noreferrer"}
-                download={links.mobileDownload ? "ScalFin-android.apk" : undefined}
-                className={`${APP_BADGE} ${FOCUS_RING}`}
-              >
-                <WalletCards className="size-4 text-[#047857]" strokeWidth={ICON_STROKE} />
-                <span className="leading-tight">
-                  Personal Finance
-                  <span className="block text-[10px] font-medium text-[#4c6257]">Mobile</span>
-                </span>
-              </a>
-            </div>
           </div>
         </div>
       </footer>
